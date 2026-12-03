@@ -3,29 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <!-- Preserved 5-minute Smart TV Meta Refresh -->
     <meta http-equiv="refresh" content="300">
-    <title>Enterprise Sales Terminal - Top Performers</title>
-    
+    <title>Bangkok Escape — Top 5 Championship Display</title>
+
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Luxury Resort & Aviation Typography: Fraunces (Editorial Display) + Plus Jakarta Sans + JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700;900&family=Space+Grotesk:wght@400;500;700;900&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
-                        'sans': ['"Outfit"', 'sans-serif'],
-                        'mono': ['"Space Grotesk"', 'monospace'],
-                    },
-                    colors: {
-                        'fin-dark': '#030508',       
-                        'fin-panel': '#0A0F1A',      
-                        'fin-cyan': '#00F0FF',       
-                        'fin-gold': '#FFD700',
-                        'reward-kashmir': '#87CEEB',
-                        'reward-wayanad': '#2ECC71'
+                        'sans': ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        'serif': ['"Fraunces"', 'Georgia', 'serif'],
+                        'mono': ['"JetBrains Mono"', 'monospace'],
                     }
                 }
             }
@@ -33,429 +30,1497 @@
     </script>
 
     <style>
-        body, html {
-            background-color: #030508;
-            color: #ffffff;
-            height: 100vh; height: 100dvh;
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            background-color: #061A26;
+            color: #FFFDF8;
             width: 100vw;
-            margin: 0; padding: 0;
-            overflow: hidden; 
+            height: 100vh;
+            height: 100dvh;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
             overscroll-behavior: none;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
             -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
         }
 
-        /* Ambient Cyber Background Animations */
-        @keyframes aurora-1 { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(-5vw, 5vh) scale(1.1); } }
-        @keyframes aurora-2 { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(5vw, -5vh) scale(1.15); } }
-
-        /* General Card Styles */
-        .glass-panel {
-            background: linear-gradient(145deg, rgba(10, 15, 26, 0.7) 0%, rgba(5, 8, 15, 0.9) 100%);
-            backdrop-filter: blur(2vh); -webkit-backdrop-filter: blur(2vh);
-            border: 1px solid rgba(0, 240, 255, 0.1);
-            border-radius: 2vh;
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
         }
 
-        /* STRICT Typography bounds to prevent overlapping/wrapping */
-        .header-title { font-size: 4.5vh; letter-spacing: 0.15em; font-weight: 900; line-height: 1; }
-        .currency-symbol { font-weight: 400; opacity: 0.6; margin-right: 0.5vh; font-size: 0.8em; }
-        
-        .avatar-img { 
-            width: 100%; height: 100%; 
-            object-fit: cover; 
+        /* =====================================================================
+           TROPICAL SUNSET FALLBACK GRADIENT (VISIBLE WHILE HD VIDEOS STREAM)
+           ===================================================================== */
+        .tropical-fallback-bg {
+            background:
+                radial-gradient(ellipse 80% 55% at 22% 18%, rgba(251, 191, 36, 0.34) 0%, rgba(251, 113, 133, 0.14) 45%, transparent 75%),
+                radial-gradient(ellipse 75% 60% at 80% 78%, rgba(20, 184, 166, 0.36) 0%, rgba(14, 116, 144, 0.18) 50%, transparent 80%),
+                linear-gradient(160deg, #0A2538 0%, #093244 45%, #0B1F2E 100%);
+        }
+
+        /* =====================================================================
+           DUAL CROSSFADING BEACH VIBE BACKGROUND VIDEOS
+           ===================================================================== */
+        .beach-video-layer {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            transition: opacity 2.2s ease-in-out;
+            pointer-events: none;
+            filter: saturate(1.16) contrast(1.04) brightness(0.92);
+        }
+
+        /* Warm Golden-Hour & Deep Lagoon Atmospheric Veil (Keeps beach clearly visible + text crisp) */
+        .coastal-scrim {
+            background:
+                radial-gradient(ellipse 75% 48% at 20% 8%, rgba(253, 186, 116, 0.22) 0%, transparent 65%),
+                radial-gradient(ellipse 70% 55% at 85% 92%, rgba(13, 148, 136, 0.22) 0%, transparent 65%),
+                linear-gradient(180deg, rgba(5, 22, 34, 0.56) 0%, rgba(4, 24, 38, 0.38) 46%, rgba(4, 18, 30, 0.68) 100%);
+        }
+
+        /* Gentle Tropical Breeze Swaying Palm Frond Silhouettes */
+        @keyframes palmBreezeLeft {
+            0%, 100% { transform: rotate(0deg) translateX(0px); }
+            50%      { transform: rotate(2.6deg) translateX(8px); }
+        }
+        @keyframes palmBreezeRight {
+            0%, 100% { transform: rotate(0deg) translateX(0px); }
+            50%      { transform: rotate(-2.8deg) translateX(-8px); }
+        }
+        .palm-sway-left {
+            transform-origin: top left;
+            animation: palmBreezeLeft 7.5s ease-in-out infinite;
+        }
+        .palm-sway-right {
+            transform-origin: top right;
+            animation: palmBreezeRight 8.5s ease-in-out infinite;
+        }
+
+        /* =====================================================================
+           MATHEMATICALLY LOCKED 1920x1080 BROADCAST STAGE (ZERO OVERFLOW)
+           ===================================================================== */
+        #stage-root {
+            position: fixed;
+            left: 50%;
+            top: 50%;
+            width: 1920px;
+            height: 1080px;
+            transform-origin: center center;
+            transform: translate(-50%, -50%) scale(1);
+            will-change: transform;
+            z-index: 10;
+            padding: 22px 36px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        /* =====================================================================
+           CRYSTAL COASTAL GLASS SURFACES (TRANSLUCENT SO OCEAN SHINES THROUGH)
+           ===================================================================== */
+        .resort-glass {
+            background: linear-gradient(150deg, rgba(7, 26, 40, 0.56) 0%, rgba(4, 17, 28, 0.70) 100%);
+            backdrop-filter: blur(18px) saturate(145%);
+            -webkit-backdrop-filter: blur(18px) saturate(145%);
+            border: 1px solid rgba(255, 248, 232, 0.22);
+            box-shadow:
+                0 18px 42px -14px rgba(2, 12, 20, 0.62),
+                inset 0 1px 0 rgba(255, 250, 235, 0.24);
+        }
+
+        .flight-ribbon-glass {
+            background: linear-gradient(90deg, rgba(6, 26, 40, 0.64) 0%, rgba(9, 41, 56, 0.52) 50%, rgba(22, 28, 38, 0.64) 100%);
+            backdrop-filter: blur(16px) saturate(150%);
+            -webkit-backdrop-filter: blur(16px) saturate(150%);
+            border: 1px solid rgba(253, 224, 150, 0.28);
+            box-shadow:
+                0 14px 36px -12px rgba(2, 12, 20, 0.54),
+                inset 0 1px 0 rgba(255, 255, 255, 0.20);
+        }
+
+        /* =====================================================================
+           TIERED CHAMPIONSHIP PODIUM ARCHITECTURE (#2 | #1 | #3 & #4 | #5)
+           ===================================================================== */
+        @property --gold-angle {
+            syntax: '<angle>';
+            initial-value: 0deg;
+            inherits: false;
+        }
+        @keyframes rotateGoldBeam {
+            0%   { --gold-angle: 0deg; }
+            100% { --gold-angle: 360deg; }
+        }
+
+        /* Center #1 Elevated Champion Podium with Rotating Liquid-Gold Rim */
+        .podium-champ-shell {
+            position: relative;
+            border-radius: 34px;
+            padding: 2px;
+            background: conic-gradient(
+                from var(--gold-angle),
+                rgba(254, 240, 138, 0.95) 0deg,
+                rgba(245, 158, 11, 0.55) 70deg,
+                rgba(45, 212, 191, 0.60) 160deg,
+                rgba(255, 255, 255, 0.25) 235deg,
+                rgba(253, 224, 71, 0.95) 360deg
+            );
+            animation: rotateGoldBeam 8s linear infinite;
+            box-shadow:
+                0 32px 72px -18px rgba(2, 12, 22, 0.80),
+                0 0 65px -16px rgba(251, 191, 36, 0.42);
+        }
+
+        .podium-champ-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            border-radius: 32px;
+            background:
+                radial-gradient(ellipse 90% 48% at 50% 0%, rgba(251, 191, 36, 0.28) 0%, rgba(251, 146, 60, 0.08) 46%, transparent 72%),
+                radial-gradient(ellipse 80% 40% at 50% 100%, rgba(45, 212, 191, 0.16) 0%, transparent 70%),
+                linear-gradient(175deg, rgba(10, 32, 47, 0.66) 0%, rgba(5, 19, 30, 0.80) 100%);
+            backdrop-filter: blur(22px) saturate(155%);
+            -webkit-backdrop-filter: blur(22px) saturate(155%);
+            box-shadow: inset 0 1.5px 0 rgba(255, 251, 235, 0.36);
+            overflow: hidden;
+        }
+
+        /* Stepped Flanking Podium Pillars (#2 & #3) */
+        .podium-step-card {
+            position: relative;
+            border-radius: 30px;
+            background: linear-gradient(172deg, rgba(8, 29, 44, 0.58) 0%, rgba(4, 17, 28, 0.76) 100%);
+            backdrop-filter: blur(18px) saturate(150%);
+            -webkit-backdrop-filter: blur(18px) saturate(150%);
+            border: 1px solid rgba(255, 248, 232, 0.22);
+            box-shadow:
+                0 24px 54px -16px rgba(2, 12, 20, 0.72),
+                inset 0 1.5px 0 rgba(255, 255, 255, 0.24);
+            overflow: hidden;
+        }
+
+        /* Lower Tier Challenger Deck Cards (#4 & #5) */
+        .tier2-card {
+            position: relative;
+            border-radius: 24px;
+            background: linear-gradient(145deg, rgba(8, 29, 44, 0.56) 0%, rgba(4, 17, 28, 0.74) 100%);
+            backdrop-filter: blur(16px) saturate(148%);
+            -webkit-backdrop-filter: blur(16px) saturate(148%);
+            border: 1px solid rgba(255, 248, 232, 0.20);
+            box-shadow:
+                0 18px 42px -14px rgba(2, 12, 20, 0.66),
+                inset 0 1px 0 rgba(255, 255, 255, 0.22);
+            overflow: hidden;
+        }
+
+        /* Subtle Architectural Rank Numeral Watermark Etched Behind Portraits */
+        .rank-watermark {
+            position: absolute;
+            font-family: 'Fraunces', Georgia, serif;
+            font-weight: 800;
+            line-height: 1;
+            pointer-events: none;
+            user-select: none;
+            letter-spacing: -0.04em;
+        }
+
+        @keyframes slowHaloSpin {
+            0%   { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .halo-spin {
+            animation: slowHaloSpin 20s linear infinite;
+        }
+
+        /* =====================================================================
+           WARM SUNLIT TYPOGRAPHY GRADIENTS & PORTRAIT FIT
+           ===================================================================== */
+        .text-sunset-gold {
+            background: linear-gradient(92deg, #FFF7D6 0%, #FDE047 38%, #FDBA74 72%, #FDA4AF 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .text-champagne-money {
+            background: linear-gradient(180deg, #FFFFFF 0%, #FEF3C7 45%, #F59E0B 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            filter: drop-shadow(0 6px 18px rgba(245, 158, 11, 0.35));
+        }
+
+        .avatar-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
             object-position: top center;
+            display: block;
         }
 
-        /* Animations */
-        @keyframes fadeUp { 0% { opacity: 0; transform: translateY(2vh); } 100% { opacity: 1; transform: translateY(0); } }
-        .anim-fade-up { animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
-        @keyframes tickerScroll { 0% { transform: translateX(100vw); } 100% { transform: translateX(-100%); } }
-        .animate-ticker { animation: tickerScroll 25s linear infinite; will-change: transform; white-space: nowrap; }
-        @keyframes shimmer-sweep { 0% { transform: translateX(-150%) skewX(-20deg); } 100% { transform: translateX(200%) skewX(-20deg); } }
-
-        /* Holographic scanning line for revenue panel */
-        @keyframes scan-line { 0% { left: -10%; opacity: 0; } 50% { opacity: 1; } 100% { left: 110%; opacity: 0; } }
-        .animate-scan {
-            position: absolute; top: 0; bottom: 0; width: 2vh;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.8), transparent);
-            transform: skewX(-20deg);
-            animation: scan-line 4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        /* =====================================================================
+           RESORT MOTION & SHIMMER ANIMATIONS
+           ===================================================================== */
+        @keyframes floatEnter {
+            0%   { opacity: 0; transform: translateY(18px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        .anim-enter {
+            animation: floatEnter 0.72s cubic-bezier(0.16, 1, 0.3, 1) backwards;
         }
 
-        /* BULLETPROOF PING-PONG ANIMATION (Fixed Transform Overwrite) */
-        @keyframes travel-pingpong {
-            0%, 5% { left: 0%; transform: translateY(-50%) scaleX(1); }
-            45%, 50% { left: calc(100% - 6vh); transform: translateY(-50%) scaleX(1); }
-            50.1%, 55% { left: calc(100% - 6vh); transform: translateY(-50%) scaleX(-1); }
-            95%, 100% { left: 0%; transform: translateY(-50%) scaleX(-1); }
+        @keyframes sunlightSweep {
+            0%        { transform: translateX(-160%) skewX(-22deg); }
+            24%, 100% { transform: translateX(340%) skewX(-22deg); }
         }
-        
-        /* Flight Bobbing Animation */
-        @keyframes plane-bob {
+        .sunlight-sheen {
+            position: absolute;
+            inset: 0;
+            width: 30%;
+            background: linear-gradient(90deg, transparent, rgba(255, 246, 214, 0.14), transparent);
+            animation: sunlightSweep 7s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes waveShimmer {
+            0%   { transform: translateX(-120%); }
+            100% { transform: translateX(320%); }
+        }
+        .wave-bar::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            width: 34%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+            animation: waveShimmer 2.8s ease-in-out infinite;
+        }
+
+        @keyframes gentleFloat {
             0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-1vh); }
+            50%      { transform: translateY(-4px); }
         }
-        .plane-wrapper { animation: plane-bob 1.5s ease-in-out infinite; transform-origin: center; }
+        .float-bob {
+            animation: gentleFloat 2.8s ease-in-out infinite;
+        }
 
-        /* Bus Bumping Animation */
-        @keyframes bus-bump {
-            0%, 100% { transform: translateY(0) rotate(0deg); }
-            25% { transform: translateY(-0.2vh) rotate(-1deg); }
-            50% { transform: translateY(0.1vh) rotate(1deg); }
-            75% { transform: translateY(-0.2vh) rotate(1deg); }
+        @keyframes tickerRoll {
+            0%   { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
         }
-        .bus-wrapper { animation: bus-bump 0.4s linear infinite; transform-origin: bottom center; }
+        .ticker-track {
+            display: flex;
+            width: max-content;
+            animation: tickerRoll 36s linear infinite;
+            will-change: transform;
+        }
 
-        /* Ambient effects */
-        @keyframes frost-pulse {
-            0% { box-shadow: 0 0 2vh rgba(135, 206, 235, 0.4), inset 0 0 1vh rgba(135, 206, 235, 0.2); }
-            100% { box-shadow: 0 0 4vh rgba(135, 206, 235, 0.8), inset 0 0 2vh rgba(135, 206, 235, 0.6); }
+        @keyframes bannerDrop {
+            0%        { opacity: 0; transform: translate(-50%, -140%); }
+            10%, 88%  { opacity: 1; transform: translate(-50%, 0); }
+            100%      { opacity: 0; transform: translate(-50%, -140%); }
         }
-        .snow-layer {
-            position: absolute; top: -10%; left: 0; right: 0; bottom: 0;
-            background-image: 
-                radial-gradient(0.3vh 0.3vh at 10% 10%, #fff, transparent), 
-                radial-gradient(0.4vh 0.4vh at 30% 20%, #fff, transparent), 
-                radial-gradient(0.2vh 0.2vh at 50% 30%, #fff, transparent),
-                radial-gradient(0.5vh 0.5vh at 70% 15%, #fff, transparent),
-                radial-gradient(0.3vh 0.3vh at 90% 25%, #fff, transparent);
-            background-size: 100% 100%;
-            animation: snow-anim 8s linear infinite;
-            opacity: 0.5; pointer-events: none; z-index: 1;
+        .lead-banner-active {
+            animation: bannerDrop 6.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
-        @keyframes snow-anim { 0% { transform: translateY(0); } 100% { transform: translateY(20vh); } }
-
-        .forest-layer {
-            position: absolute; bottom: 0; left: 0; right: 0; height: 50%;
-            background: radial-gradient(ellipse at bottom, rgba(46, 204, 113, 0.15) 0%, transparent 70%);
-            pointer-events: none; z-index: 1;
-            animation: breathe-gold 4s alternate infinite;
-        }
-        @keyframes breathe-gold { 0% { opacity: 0.5; } 100% { opacity: 1; } }
     </style>
 </head>
-<body class="antialiased text-white flex flex-col h-screen w-screen overflow-hidden bg-[#030508]">
+<body class="tropical-fallback-bg select-none">
 
-    <!-- Hidden Keep-Awake Video Element -->
+    <!-- PRESERVED: Hidden Keep-Awake Video Element for Smart TVs -->
     <video id="tv-keep-awake" loop muted playsinline style="position: absolute; width: 1px; height: 1px; opacity: 0.01; pointer-events: none; z-index: -1;"></video>
 
-    <!-- Cyber Aurora Background -->
-    <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden" style="background: #030508;">
-        <div class="absolute top-[-20%] left-[-10%] w-[60vw] h-[70vh] rounded-full blur-[15vh] mix-blend-screen opacity-40" style="background: rgba(0, 110, 255, 0.4); animation: aurora-1 20s ease-in-out infinite alternate; will-change: transform;"></div>
-        <div class="absolute bottom-[-20%] right-[-10%] w-[70vw] h-[80vh] rounded-full blur-[15vh] mix-blend-screen opacity-30" style="background: rgba(0, 240, 255, 0.2); animation: aurora-2 25s ease-in-out infinite alternate; will-change: transform;"></div>
-        <div class="absolute inset-0 opacity-20" style="background-image: linear-gradient(rgba(0, 240, 255, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 240, 255, 0.05) 1px, transparent 1px); background-size: 4vh 4vh;"></div>
+    <!-- =========================================================================
+         LIVE CROSSFADING THAILAND / TROPICAL BEACH VIBE BACKGROUND VIDEO ENGINE
+         ========================================================================= -->
+    <div id="beach-video-backdrop" class="fixed inset-0 z-0 overflow-hidden pointer-events-none">
+        <video id="beach-video-a" class="beach-video-layer opacity-100" autoplay muted loop playsinline preload="auto"></video>
+        <video id="beach-video-b" class="beach-video-layer opacity-0" autoplay muted loop playsinline preload="auto"></video>
+
+        <!-- Golden-Hour & Turquoise Lagoon Scrim -->
+        <div class="coastal-scrim absolute inset-0"></div>
+
+        <!-- Gentle Swaying Tropical Palm Silhouettes in Upper Corners -->
+        <svg class="palm-sway-left absolute -top-[20px] -left-[20px] w-[34vw] max-w-[540px] opacity-[0.22]" viewBox="0 0 400 260" fill="none">
+            <path d="M-10,10 C90,22 185,55 295,125 C220,75 135,52 45,45 Z" fill="#03131E"/>
+            <path d="M-10,0 C110,-8 235,12 365,68 C265,36 160,26 40,26 Z" fill="#03131E"/>
+            <path d="M-10,25 C70,60 140,122 215,220 C162,145 100,92 18,62 Z" fill="#03131E"/>
+            <path d="M5,42 C52,96 92,165 128,255 C96,178 60,120 12,78 Z" fill="#03131E"/>
+        </svg>
+        <svg class="palm-sway-right absolute -top-[20px] -right-[20px] w-[34vw] max-w-[540px] opacity-[0.22]" viewBox="0 0 400 260" fill="none">
+            <path d="M410,10 C310,22 215,55 105,125 C180,75 265,52 355,45 Z" fill="#03131E"/>
+            <path d="M410,0 C290,-8 165,12 35,68 C135,36 240,26 360,26 Z" fill="#03131E"/>
+            <path d="M410,25 C330,60 260,122 185,220 C238,145 300,92 382,62 Z" fill="#03131E"/>
+            <path d="M395,42 C348,96 308,165 272,255 C304,178 340,120 388,78 Z" fill="#03131E"/>
+        </svg>
     </div>
 
-    <!-- Header Section -->
-    <header class="flex-none flex justify-between items-center z-10 h-[11vh] px-[4vh] bg-gradient-to-r from-[#03060C] via-[#0A1224] to-[#03060C] border-b border-[rgba(0,240,255,0.15)] shadow-[0_1vh_2vh_rgba(0,0,0,0.8)] relative">
-        <div class="absolute bottom-0 left-0 right-0 h-[0.2vh] bg-gradient-to-r from-transparent via-[#00F0FF] to-transparent opacity-60"></div>
-        
-        <div class="flex items-center w-1/4 h-full py-[2vh]">
-            <img src="https://lh3.googleusercontent.com/d/1OLed4fFngR-yUPNwI-CRtMVh6EuZ9lC8" 
-                 alt="Company Logo" class="h-full w-auto object-contain drop-shadow-[0_0_1vh_rgba(255,255,255,0.2)]"
-                 onerror="this.onerror=null; this.outerHTML='<div class=&quot;text-[1.2vh] font-bold text-[#00F0FF]&quot;>LOGO BLOCKED</div>';">
+    <!-- SUNLIT OCEAN BREEZE PARTICLES CANVAS -->
+    <canvas id="breeze-canvas" class="fixed inset-0 z-[1] pointer-events-none w-full h-full"></canvas>
+
+    <!-- CELEBRATION CONFETTI CANVAS -->
+    <canvas id="confetti-canvas" class="fixed inset-0 z-50 pointer-events-none w-full h-full"></canvas>
+
+    <!-- =========================================================================
+         LOCKED 1920x1080 BROADCAST STAGE (SCALES PROPORTIONALLY — ZERO OVERFLOW)
+         Padding: 22px top + 22px bottom = 44px
+         Row 1 (Header):                  76px
+         Gap:                             15px
+         Row 2 (Live BLR->BKK Flight):    84px
+         Gap:                             15px
+         Row 3 (2-Tier Podium Board):    778px (Upper #2|#1|#3: 556px + Gap 20px + Lower #4|#5: 202px)
+         Gap:                             15px
+         Row 4 (Sunset Ticker):           53px
+         TOTAL HEIGHT:                  1080px EXACTLY
+         ========================================================================= -->
+    <div id="stage-root">
+
+        <!-- AUTOMATIC LEAD-CHANGE BROADCAST BANNER -->
+        <div id="lead-change-toast"
+             class="hidden absolute top-[108px] left-1/2 -translate-x-1/2 z-50 px-10 py-4 rounded-full bg-gradient-to-r from-amber-300 via-yellow-100 to-teal-300 text-slate-950 font-extrabold text-[22px] tracking-wide shadow-[0_18px_50px_rgba(251,191,36,0.55)] flex items-center gap-3 whitespace-nowrap">
+            <span>👑</span>
+            <span id="lead-change-text">NEW #1 LEADER TAKES THE BANGKOK CROWN!</span>
         </div>
 
-        <div class="w-1/2 flex flex-col justify-center items-center h-full pt-[0.5vh]">
-            <h1 class="font-sans header-title text-transparent bg-clip-text bg-gradient-to-b from-[#FFFFFF] via-[#E2E8F0] to-[#8A9FB8] uppercase flex items-center gap-[1.5vh] drop-shadow-[0_0_1vh_rgba(255,255,255,0.3)] text-center whitespace-nowrap">
-                TOP 5 PERFORMERS
-            </h1>
-            <div class="flex items-center gap-[1.5vh] mt-[0.5vh]">
-                <div class="w-[1vh] h-[1vh] rounded-full bg-[#00F0FF] shadow-[0_0_1vh_#00F0FF] animate-pulse"></div>
-                <span id="header-month" class="font-mono text-[2vh] tracking-[0.3em] text-[#00F0FF] uppercase font-bold drop-shadow-[0_0_0.5vh_rgba(0,240,255,0.5)]">LOADING MONTH...</span>
-                <div class="w-[1vh] h-[1vh] rounded-full bg-[#00F0FF] shadow-[0_0_1vh_#00F0FF] animate-pulse"></div>
+        <!-- =====================================================================
+             ROW 1: COASTAL EXECUTIVE HEADER BAR (1848px x 76px)
+             ===================================================================== -->
+        <header class="resort-glass w-full h-[76px] rounded-[20px] px-[24px] flex items-center justify-between gap-[20px] shrink-0 relative overflow-hidden">
+            <div class="absolute top-0 inset-x-[15%] h-[1.5px] bg-gradient-to-r from-transparent via-amber-200/80 to-transparent"></div>
+
+            <!-- Left: Brand Logo & Title -->
+            <div class="flex items-center gap-[16px] min-w-0">
+                <div class="h-[48px] px-[13px] py-[6px] rounded-[13px] bg-white/95 shadow-lg flex items-center justify-center shrink-0">
+                    <img src="https://lh3.googleusercontent.com/d/1OLed4fFngR-yUPNwI-CRtMVh6EuZ9lC8"
+                         referrerpolicy="no-referrer"
+                         alt="Company Logo"
+                         class="h-full w-auto object-contain"
+                         onerror="this.onerror=null; this.outerHTML='<span class=&quot;font-serif font-bold text-[17px] tracking-wider text-slate-950&quot;>ENTERPRISE</span>';">
+                </div>
+
+                <div class="h-[36px] w-[1px] bg-amber-100/20 shrink-0"></div>
+
+                <div class="flex flex-col justify-center">
+                    <div class="flex items-center gap-[12px]">
+                        <h1 class="font-serif font-extrabold text-[31px] leading-none tracking-tight text-white whitespace-nowrap">
+                            Top 5 <span class="text-sunset-gold">Performers</span>
+                        </h1>
+                        <span id="header-month"
+                              class="px-[12px] py-[3px] rounded-full bg-amber-300/15 border border-amber-200/40 font-mono font-bold text-[11px] uppercase tracking-[0.16em] text-amber-100 whitespace-nowrap">
+                            DECEMBER 2026
+                        </span>
+                    </div>
+                    <div class="flex items-center gap-[8px] mt-[4px]">
+                        <span class="relative flex h-[7px] w-[7px] shrink-0">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-300 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-[7px] w-[7px] bg-teal-300"></span>
+                        </span>
+                        <span id="sync-status"
+                              class="font-mono font-semibold text-[11px] uppercase tracking-[0.16em] text-teal-100/85 whitespace-nowrap">
+                            ROAD TO BANGKOK • LIVE ENTERPRISE SYNC
+                        </span>
+                    </div>
+                </div>
             </div>
-        </div>
 
-        <div class="flex items-center justify-end w-1/4 gap-[1.5vh]">
-            <div class="font-mono text-right flex flex-col items-end justify-center bg-[#050A14] border border-[#00F0FF]/20 px-[2vh] py-[0.8vh] rounded-md backdrop-blur-sm min-w-[12vh] shadow-[inset_0_0_1vh_rgba(0,240,255,0.05)]">
-                <div id="live-clock" class="text-[2.2vh] font-bold text-[#00F0FF] tracking-wider whitespace-nowrap">00:00 AM</div>
-                <div id="live-date" class="text-[1.2vh] tracking-widest text-white/50 uppercase mt-[0.1vh] whitespace-nowrap">Loading...</div>
+            <!-- Center: Top 5 Pool & Boarding Countdown -->
+            <div class="flex items-center gap-[12px] shrink-0">
+                <div class="h-[52px] px-[18px] rounded-[14px] bg-white/[0.06] border border-white/15 flex flex-col justify-center items-end min-w-[196px]">
+                    <span class="font-mono text-[9.5px] font-bold uppercase tracking-[0.16em] text-teal-100/75 leading-none">
+                        Top 5 Revenue Pool
+                    </span>
+                    <span id="kpi-top5-total"
+                          class="font-mono font-extrabold text-[22px] text-teal-200 leading-none mt-[4px] tabular-nums whitespace-nowrap">
+                        ₹0
+                    </span>
+                </div>
+
+                <div class="h-[52px] px-[20px] rounded-[14px] bg-gradient-to-r from-amber-400/20 via-rose-400/15 to-teal-400/20 border border-amber-200/40 flex flex-col justify-center min-w-[264px]">
+                    <span class="font-mono text-[9.5px] font-bold uppercase tracking-[0.16em] text-amber-100/90 leading-none">
+                        December Takeoff Countdown
+                    </span>
+                    <div id="december-countdown"
+                         class="font-mono font-extrabold text-[22px] text-white leading-none mt-[4px] tabular-nums whitespace-nowrap">
+                        00D : 00H : 00M : 00S
+                    </div>
+                </div>
             </div>
-            <button id="fullscreen-btn" class="text-[#00F0FF]/40 hover:text-[#00F0FF] transition-all duration-300 p-[1.2vh] rounded-md border border-[#00F0FF]/20 bg-[#050A14] backdrop-blur-sm shrink-0">
-                <svg class="w-[2.5vh] h-[2.5vh]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l5-5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path></svg>
-            </button>
-        </div>
-    </header>
 
-    <!-- LEFT/RIGHT SIDE-BY-SIDE LAYOUT -->
-    <main class="flex-1 w-full relative z-10 flex flex-row gap-[2.5vh] min-h-0 p-[2.5vh]">
-        
-        <div id="loader" class="absolute inset-0 flex flex-col items-center justify-center z-50 bg-[#030508] transition-opacity duration-700">
-            <div class="flex gap-[1vh] mb-[2vh]">
-                <div class="w-[1vh] h-[4vh] bg-[#00F0FF] animate-[pulse_1s_infinite]"></div>
-                <div class="w-[1vh] h-[6vh] bg-[#00F0FF] animate-[pulse_1s_infinite_0.2s]"></div>
-                <div class="w-[1vh] h-[3vh] bg-[#00F0FF] animate-[pulse_1s_infinite_0.4s]"></div>
+            <!-- Right: Beach Scene Switcher, TV Awake, Clock & Controls -->
+            <div class="flex items-center gap-[10px] shrink-0">
+                <button id="scene-switch-btn" title="Switch Tropical Beach Backdrop"
+                        class="h-[40px] px-[13px] rounded-[11px] bg-teal-400/15 hover:bg-teal-400/28 border border-teal-200/40 active:scale-95 transition-all flex items-center gap-[7px] cursor-pointer">
+                    <span class="text-[15px]">🌊</span>
+                    <span id="scene-label" class="font-mono font-bold text-[10.5px] uppercase tracking-[0.12em] text-teal-100 whitespace-nowrap">
+                        TROPICAL SHORE
+                    </span>
+                </button>
+
+                <div class="h-[40px] px-[11px] rounded-[11px] bg-emerald-400/15 border border-emerald-300/35 flex items-center gap-[6px]"
+                     title="TV Keep-Awake Audio Heartbeat Active">
+                    <span class="w-[7px] h-[7px] rounded-full bg-emerald-300 animate-pulse"></span>
+                    <span class="font-mono font-bold text-[10.5px] tracking-[0.12em] uppercase text-emerald-200 whitespace-nowrap">
+                        TV AWAKE
+                    </span>
+                </div>
+
+                <div class="text-right leading-none min-w-[112px] pl-[4px]">
+                    <div id="live-clock" class="font-mono font-extrabold text-[20px] text-white tabular-nums whitespace-nowrap">00:00 AM</div>
+                    <div id="live-date" class="font-semibold text-[10.5px] uppercase tracking-[0.14em] text-amber-100/70 mt-[3px] whitespace-nowrap">Loading...</div>
+                </div>
+
+                <button id="celebrate-btn" title="Celebrate Winner"
+                        class="w-[40px] h-[40px] rounded-[11px] bg-amber-300/20 hover:bg-amber-300/35 border border-amber-200/45 active:scale-95 transition-all flex items-center justify-center text-amber-200 shrink-0 cursor-pointer">
+                    <svg class="w-[19px] h-[19px]" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94A5.01 5.01 0 0011 15.9V19H7v2h10v-2h-4v-3.1a5.01 5.01 0 003.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"/>
+                    </svg>
+                </button>
+
+                <button id="fullscreen-btn" title="Toggle Fullscreen TV Mode"
+                        class="w-[40px] h-[40px] rounded-[11px] bg-white/[0.08] hover:bg-white/[0.18] border border-white/20 hover:border-amber-200/55 active:scale-95 transition-all flex items-center justify-center text-white shrink-0 cursor-pointer">
+                    <svg class="w-[19px] h-[19px]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l5-5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path>
+                    </svg>
+                </button>
             </div>
-            <p class="font-mono text-[1.5vh] tracking-widest text-[#00F0FF] uppercase">Connecting to Enterprise Data...</p>
-        </div>
+        </header>
 
-        <!-- LEFT SIDE: Ranks 1 and 2 (Stacked top to bottom) -->
-        <div class="w-[55%] h-full grid grid-rows-2 gap-[2.5vh] min-h-0" id="top-tier-slot">
-            <!-- Injected via JS -->
-        </div>
+        <!-- =====================================================================
+             ROW 2: LIVE ANIMATED BENGALURU (BLR) ✈ BANGKOK (BKK) FLIGHT TRACKER
+             Dimensions: 1848px x 84px
+             ===================================================================== -->
+        <section class="flight-ribbon-glass w-full h-[84px] rounded-[20px] px-[28px] flex items-center justify-between gap-[24px] shrink-0 relative overflow-hidden">
+            <div class="absolute bottom-0 inset-x-[8%] h-[1.5px] bg-gradient-to-r from-teal-300/60 via-amber-200/75 to-rose-300/60"></div>
 
-        <!-- RIGHT SIDE: Contenders Ranks 3, 4, 5 (Stacked top to bottom) -->
-        <div class="w-[45%] h-full grid grid-rows-3 gap-[2vh] min-h-0" id="contenders-slot">
-            <!-- Injected via JS -->
-        </div>
-        
-    </main>
-
-    <!-- Footer Ticker -->
-    <footer class="flex-none z-10 h-[6.5vh] bg-gradient-to-b from-[#080C14] to-[#020305] border-t border-[rgba(0,240,255,0.1)] flex items-center overflow-hidden relative shadow-[0_-1vh_2vh_rgba(0,0,0,0.8)]">
-        <div class="absolute top-0 left-0 right-0 h-[0.1vh] bg-gradient-to-r from-transparent via-[#00F0FF] to-transparent opacity-40"></div>
-        <div class="flex items-center w-full relative z-10 font-mono text-[2vh] uppercase tracking-widest text-white/70">
-            <div id="footer-ticker" class="animate-ticker flex items-center gap-[4vh]">
-                <span class="flex items-center gap-[1vh]">LOADING SECURE FEED...</span>
+            <!-- Departure: BENGALURU (BLR) -->
+            <div class="flex items-center gap-[14px] w-[264px] shrink-0">
+                <div class="w-[50px] h-[50px] rounded-[14px] bg-teal-400/20 border border-teal-200/45 flex flex-col items-center justify-center shrink-0 shadow-lg">
+                    <span class="font-mono font-extrabold text-[17px] leading-none text-teal-100">BLR</span>
+                    <span class="font-mono font-bold text-[8.5px] uppercase tracking-wider text-teal-200/80 mt-[2px]">IND</span>
+                </div>
+                <div class="leading-tight">
+                    <div class="font-mono font-bold text-[10px] uppercase tracking-[0.18em] text-teal-200/85">DEPARTURE</div>
+                    <div class="font-bold text-[20px] text-white tracking-tight mt-[1px]">Bengaluru</div>
+                    <div class="font-mono text-[10.5px] text-slate-300/80">Kempegowda Intl • 3H 45M</div>
+                </div>
             </div>
-        </div>
-    </footer>
+
+            <!-- Live Flying Jet Flight Arc -->
+            <div class="flex-1 h-full relative flex flex-col items-center justify-center min-w-0">
+                <div class="absolute top-[6px] left-1/2 -translate-x-1/2 z-10 px-[15px] py-[2px] rounded-full bg-[#061C2B]/80 border border-amber-200/35 flex items-center gap-[9px] shadow-md">
+                    <span class="font-mono font-bold text-[10.5px] uppercase tracking-[0.16em] text-teal-200">NON-STOP FLIGHT</span>
+                    <span class="text-amber-200/40">•</span>
+                    <span id="flight-passenger-tag" class="font-mono font-extrabold text-[11.5px] uppercase tracking-[0.14em] text-amber-200 whitespace-nowrap">
+                        CURRENT LEADER: LOADING...
+                    </span>
+                    <span class="text-amber-200/40">•</span>
+                    <span class="font-mono font-bold text-[10.5px] uppercase tracking-[0.14em] text-rose-200 whitespace-nowrap">2,489 KM</span>
+                </div>
+
+                <!-- Interactive Real-Time Flying Airplane SVG -->
+                <svg id="live-flight-svg" class="w-full h-[74px] mt-[10px] overflow-visible" viewBox="0 0 1120 74" fill="none">
+                    <defs>
+                        <linearGradient id="contrailGrad" x1="0" y1="0" x2="1120" y2="0" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#2DD4BF"/>
+                            <stop offset="52%" stop-color="#FDE047"/>
+                            <stop offset="100%" stop-color="#FB7185"/>
+                        </linearGradient>
+                        <filter id="jetGlow" x="-40%" y="-40%" width="180%" height="180%">
+                            <feGaussianBlur stdDeviation="3.5" result="blur"/>
+                            <feMerge>
+                                <feMergeNode in="blur"/>
+                                <feMergeNode in="SourceGraphic"/>
+                            </feMerge>
+                        </filter>
+                    </defs>
+
+                    <!-- Faint Soft Cloud Wisps Along Route -->
+                    <g opacity="0.22" fill="#FFFDF5">
+                        <ellipse cx="265" cy="48" rx="34" ry="8"/>
+                        <ellipse cx="285" cy="44" rx="22" ry="7"/>
+                        <ellipse cx="560" cy="54" rx="44" ry="9"/>
+                        <ellipse cx="585" cy="49" rx="26" ry="7"/>
+                        <ellipse cx="865" cy="46" rx="36" ry="8"/>
+                        <ellipse cx="888" cy="42" rx="22" ry="6"/>
+                    </g>
+
+                    <!-- Full Dashed Guide Arc (BLR to BKK) -->
+                    <path id="flight-guide-path"
+                          d="M 28 56 Q 560 -20 1092 56"
+                          stroke="rgba(255, 248, 224, 0.24)"
+                          stroke-width="2"
+                          stroke-dasharray="6 7"
+                          stroke-linecap="round"
+                          fill="none"/>
+
+                    <!-- Glowing Active Contrail Following Directly Behind the Flying Jet -->
+                    <path id="flight-contrail-path"
+                          d="M 28 56 Q 560 -20 1092 56"
+                          stroke="url(#contrailGrad)"
+                          stroke-width="3.5"
+                          stroke-linecap="round"
+                          fill="none"
+                          filter="url(#jetGlow)"/>
+
+                    <!-- Departure & Destination Beacon Nodes -->
+                    <circle cx="28" cy="56" r="10" fill="rgba(45, 212, 191, 0.22)"/>
+                    <circle cx="28" cy="56" r="5" fill="#2DD4BF"/>
+                    <circle cx="1092" cy="56" r="11" fill="rgba(253, 224, 71, 0.25)"/>
+                    <circle cx="1092" cy="56" r="5.5" fill="#FDE047"/>
+
+                    <!-- Mid-Route Label -->
+                    <text x="560" y="69" text-anchor="middle" fill="rgba(255,248,225,0.52)" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" letter-spacing="3">
+                        OVER THE BAY OF BENGAL • THAILAND BEACH BOUND
+                    </text>
+
+                    <!-- THE FLYING WIDE-BODY AIRPLANE (Positioned & Rotated Smoothly by JS 60fps) -->
+                    <g id="flying-jet" transform="translate(28, 56)" filter="url(#jetGlow)">
+                        <!-- Soft Engine Exhaust Halo -->
+                        <ellipse cx="-18" cy="0" rx="14" ry="4" fill="rgba(253, 224, 71, 0.45)"/>
+                        <!-- Crisp Top-Down Commercial Jet Silhouette Pointing +X (Right) -->
+                        <path d="M 22 0 C 18 -2.8 11 -3.2 4 -3.2 L -4 -17.5 L -9.5 -17.5 L -5.5 -3.2 L -14 -2.5 L -18.5 -8.5 L -22 -8.5 L -19.5 0 L -22 8.5 L -18.5 8.5 L -14 2.5 L -5.5 3.2 L -9.5 17.5 L -4 17.5 L 4 3.2 C 11 3.2 18 2.8 22 0 Z"
+                              fill="#FFFDF5"
+                              stroke="#FDE047"
+                              stroke-width="0.9"/>
+                    </g>
+                </svg>
+            </div>
+
+            <!-- Arrival: BANGKOK & BEACHES (BKK) -->
+            <div class="flex items-center justify-end gap-[14px] w-[264px] shrink-0 text-right">
+                <div class="leading-tight">
+                    <div class="font-mono font-bold text-[10px] uppercase tracking-[0.18em] text-amber-200/90">DESTINATION</div>
+                    <div class="font-bold text-[20px] text-amber-100 tracking-tight mt-[1px]">Bangkok Coast</div>
+                    <div class="font-mono text-[10.5px] text-rose-200/85">Suvarnabhumi • Thailand 🇹🇭</div>
+                </div>
+                <div class="w-[50px] h-[50px] rounded-[14px] bg-gradient-to-br from-amber-300/30 to-rose-400/25 border border-amber-200/55 flex flex-col items-center justify-center shrink-0 shadow-lg">
+                    <span class="font-mono font-extrabold text-[17px] leading-none text-amber-100">BKK</span>
+                    <span class="font-mono font-bold text-[8.5px] uppercase tracking-wider text-amber-200/85 mt-[2px]">THA</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             ROW 3: 2-TIER CHAMPIONSHIP PODIUM BOARD (1848px x 778px)
+             Upper Tier (556px): Elevated 3-Step Podium (#2 Left | #1 Center | #3 Right)
+             Lower Tier (202px): 2-Column Challengers Deck (#4 Left | #5 Right)
+             ===================================================================== -->
+        <main class="w-full h-[778px] flex flex-col gap-[20px] relative shrink-0">
+
+            <!-- Initial Data Sync Overlay -->
+            <div id="loader" class="absolute inset-0 flex flex-col items-center justify-center z-40 rounded-[28px] bg-[#061A26]/92 backdrop-blur-xl transition-opacity duration-700">
+                <div class="relative w-[74px] h-[74px] mb-[20px]">
+                    <div class="absolute inset-0 rounded-full border-[3px] border-white/15"></div>
+                    <div class="absolute inset-0 rounded-full border-[3px] border-t-amber-300 border-r-teal-300 border-b-rose-300 animate-spin"></div>
+                </div>
+                <p class="font-mono text-[17px] font-bold tracking-[0.26em] text-amber-100 uppercase">
+                    Syncing Live Bangkok Standings...
+                </p>
+            </div>
+
+            <!-- UPPER TIER: STEPPED 3-PILLAR PODIUM (#2 | #1 | #3) — 1848px x 556px -->
+            <section id="podium-tier-slot" class="w-full h-[556px] flex items-end justify-between gap-[28px] shrink-0">
+                <!-- Injected via JS: Rank #2 (Left), Rank #1 (Elevated Center), Rank #3 (Right) -->
+            </section>
+
+            <!-- LOWER TIER: CHALLENGERS DECK (#4 & #5) — 1848px x 202px -->
+            <section id="challengers-tier-slot" class="w-full h-[202px] grid grid-cols-2 gap-[28px] shrink-0">
+                <!-- Injected via JS: Rank #4 (Left), Rank #5 (Right) -->
+            </section>
+
+        </main>
+
+        <!-- =====================================================================
+             ROW 4: SUNSET HORIZON LIVE TICKER (1848px x 53px)
+             ===================================================================== -->
+        <footer class="resort-glass w-full h-[53px] rounded-[16px] px-[20px] flex items-center overflow-hidden shrink-0">
+            <div class="flex-none pr-[16px] mr-[16px] border-r border-amber-100/20 flex items-center">
+                <span class="px-[12px] py-[4px] rounded-[9px] bg-gradient-to-r from-amber-300 via-yellow-200 to-teal-300 text-slate-950 font-mono font-black text-[11.5px] uppercase tracking-[0.16em] shadow-md whitespace-nowrap">
+                    🏝️ LIVE PULSE
+                </span>
+            </div>
+            <div class="flex-1 overflow-hidden relative">
+                <div id="footer-ticker" class="ticker-track items-center gap-[34px] text-[16px] font-semibold text-amber-50/95">
+                    <span>LOADING SECURE ENTERPRISE FEED...</span>
+                </div>
+            </div>
+        </footer>
+
+    </div>
 
     <script>
-        // Clocks and Tickers
-        setInterval(() => {
+        // =========================================================================
+        // 0. PROPORTIONAL 1920x1080 STAGE SCALER (100% FIT ON ANY MONITOR OR TV)
+        // =========================================================================
+        function fitStageToViewport() {
+            const stage = document.getElementById('stage-root');
+            if (!stage) return;
+            const vw = window.innerWidth;
+            const vh = window.innerHeight;
+            const scale = Math.min(vw / 1920, vh / 1080);
+            stage.style.transform = `translate(-50%, -50%) scale(${scale})`;
+        }
+
+        fitStageToViewport();
+        window.addEventListener('resize', fitStageToViewport);
+        window.addEventListener('orientationchange', fitStageToViewport);
+        document.addEventListener('fullscreenchange', () => {
+            fitStageToViewport();
+            setTimeout(fitStageToViewport, 120);
+        });
+
+        // =========================================================================
+        // 1. REAL TROPICAL BEACH & OCEAN BREEZE HD VIDEO REEL (DUAL CROSSFADE)
+        // =========================================================================
+        const BEACH_VIDEO_REEL = [
+            {
+                title: 'TROPICAL SHORE',
+                url: 'https://cdn.coverr.co/videos/coverr-a-panoramic-view-of-a-beach-9962/1080p.mp4'
+            },
+            {
+                title: 'SUNSET OCEAN FLIGHT',
+                url: 'https://assets.mixkit.co/videos/44370/44370-720.mp4'
+            },
+            {
+                title: 'TURQUOISE WAVES',
+                url: 'https://assets.mixkit.co/videos/48525/48525-720.mp4'
+            },
+            {
+                title: 'BLUE LAGOON BREEZE',
+                url: 'https://assets.mixkit.co/videos/51483/51483-720.mp4'
+            },
+            {
+                title: 'COASTAL TIDE',
+                url: 'https://assets.mixkit.co/videos/7271/7271-720.mp4'
+            }
+        ];
+
+        let currentBeachIdx = 0;
+        let activeVideoSlot = 'a';
+        let beachCycleTimer = null;
+
+        function playBeachScene(index) {
+            const vidA = document.getElementById('beach-video-a');
+            const vidB = document.getElementById('beach-video-b');
+            const labelEl = document.getElementById('scene-label');
+            if (!vidA || !vidB) return;
+
+            currentBeachIdx = ((index % BEACH_VIDEO_REEL.length) + BEACH_VIDEO_REEL.length) % BEACH_VIDEO_REEL.length;
+            const scene = BEACH_VIDEO_REEL[currentBeachIdx];
+
+            const incoming = activeVideoSlot === 'a' ? vidB : vidA;
+            const outgoing = activeVideoSlot === 'a' ? vidA : vidB;
+
+            incoming.muted = true;
+            incoming.loop = true;
+            incoming.playsInline = true;
+            incoming.src = scene.url;
+
+            const onCanPlay = () => {
+                incoming.removeEventListener('canplay', onCanPlay);
+                incoming.play().catch(() => {});
+                incoming.classList.remove('opacity-0');
+                incoming.classList.add('opacity-100');
+                outgoing.classList.remove('opacity-100');
+                outgoing.classList.add('opacity-0');
+                activeVideoSlot = activeVideoSlot === 'a' ? 'b' : 'a';
+                if (labelEl) labelEl.innerText = scene.title;
+            };
+
+            const onError = () => {
+                incoming.removeEventListener('error', onError);
+                // Seamlessly skip to next working beach clip without blanking
+                setTimeout(() => playBeachScene(currentBeachIdx + 1), 1500);
+            };
+
+            incoming.addEventListener('canplay', onCanPlay, { once: true });
+            incoming.addEventListener('error', onError, { once: true });
+            incoming.load();
+        }
+
+        function initBeachVideoReel() {
+            const vidA = document.getElementById('beach-video-a');
+            const labelEl = document.getElementById('scene-label');
+            if (!vidA) return;
+
+            const firstScene = BEACH_VIDEO_REEL[0];
+            vidA.muted = true;
+            vidA.loop = true;
+            vidA.playsInline = true;
+            vidA.src = firstScene.url;
+            vidA.play().catch(() => {});
+            if (labelEl) labelEl.innerText = firstScene.title;
+
+            vidA.addEventListener('error', () => {
+                playBeachScene(1);
+            }, { once: true });
+
+            // Crossfade to a fresh coastal beach angle every 24 seconds
+            beachCycleTimer = setInterval(() => {
+                playBeachScene(currentBeachIdx + 1);
+            }, 24000);
+        }
+
+        // =========================================================================
+        // 2. LIVE 60FPS ANIMATED BENGALURU (BLR) -> BANGKOK (BKK) FLYING JET
+        //    Uses exact Quadratic Bezier interpolation + tangent rotation so it
+        //    flies smoothly across EVERY browser and Smart TV!
+        // =========================================================================
+        function initFlyingJetAnimation() {
+            const jetEl = document.getElementById('flying-jet');
+            const contrailEl = document.getElementById('flight-contrail-path');
+            if (!jetEl || !contrailEl) return;
+
+            // Exact curve control points matching <path d="M 28 56 Q 560 -20 1092 56">
+            const p0 = { x: 28,   y: 56  };
+            const p1 = { x: 560,  y: -20 };
+            const p2 = { x: 1092, y: 56  };
+
+            let pathLength = 1080;
+            try {
+                pathLength = contrailEl.getTotalLength();
+                contrailEl.style.strokeDasharray = `${pathLength}`;
+            } catch (e) {}
+
+            const FLIGHT_DURATION_MS = 9000;  // Smooth 9-second cruise BLR -> BKK
+            const HOLD_PAUSE_MS = 1400;       // Brief touch-down glow at Bangkok before next takeoff
+            const CYCLE_MS = FLIGHT_DURATION_MS + HOLD_PAUSE_MS;
+
+            let startTime = null;
+
+            function animateFlight(ts) {
+                if (!startTime) startTime = ts;
+                const elapsed = (ts - startTime) % CYCLE_MS;
+
+                let rawT = Math.min(1, elapsed / FLIGHT_DURATION_MS);
+                // Smooth takeoff & gentle descent easing
+                const t = rawT < 0.5
+                    ? 2 * rawT * rawT
+                    : 1 - Math.pow(-2 * rawT + 2, 2) / 2;
+
+                // Quadratic Bezier Position
+                const oneMinusT = 1 - t;
+                const x = (oneMinusT * oneMinusT * p0.x) + (2 * oneMinusT * t * p1.x) + (t * t * p2.x);
+                const y = (oneMinusT * oneMinusT * p0.y) + (2 * oneMinusT * t * p1.y) + (t * t * p2.y);
+
+                // Exact Curve Tangent for Realistic Pitch Angle
+                const dx = 2 * oneMinusT * (p1.x - p0.x) + 2 * t * (p2.x - p1.x);
+                const dy = 2 * oneMinusT * (p1.y - p0.y) + 2 * t * (p2.y - p1.y);
+                const angleDeg = Math.atan2(dy, dx) * (180 / Math.PI);
+
+                // Fade gently at very end of landing hold
+                let opacity = 1;
+                if (elapsed > FLIGHT_DURATION_MS) {
+                    const fadeProgress = (elapsed - FLIGHT_DURATION_MS) / HOLD_PAUSE_MS;
+                    opacity = Math.max(0, 1 - fadeProgress * 1.4);
+                } else if (rawT < 0.06) {
+                    opacity = rawT / 0.06;
+                }
+
+                jetEl.setAttribute('transform', `translate(${x.toFixed(2)}, ${y.toFixed(2)}) rotate(${angleDeg.toFixed(2)})`);
+                jetEl.style.opacity = opacity.toFixed(3);
+
+                // Contrail grows seamlessly right behind the flying jet
+                contrailEl.style.strokeDashoffset = `${(pathLength * (1 - t)).toFixed(2)}`;
+                contrailEl.style.opacity = (opacity * 0.92).toFixed(3);
+
+                requestAnimationFrame(animateFlight);
+            }
+
+            requestAnimationFrame(animateFlight);
+        }
+
+        // =========================================================================
+        // 3. WARM SUNLIT OCEAN BREEZE SPARKLE PARTICLES (LIGHTWEIGHT 60FPS)
+        // =========================================================================
+        function initBreezeCanvas() {
+            const canvas = document.getElementById('breeze-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let width = 0, height = 0;
+
+            function resize() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            }
+            resize();
+            window.addEventListener('resize', resize);
+
+            const tones = [
+                '254, 243, 199', // Warm Sunlight
+                '253, 224, 71',  // Golden Sand
+                '153, 246, 228', // Sea Foam Turquoise
+                '254, 205, 211'  // Sunset Coral
+            ];
+
+            const motes = Array.from({ length: 42 }, () => ({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                r: 1.2 + Math.random() * 2.4,
+                vx: 0.25 + Math.random() * 0.45, // Drifting gently with the ocean breeze
+                vy: -0.10 - Math.random() * 0.22,
+                phase: Math.random() * Math.PI * 2,
+                alpha: 0.14 + Math.random() * 0.34,
+                rgb: tones[Math.floor(Math.random() * tones.length)]
+            }));
+
+            function render() {
+                ctx.clearRect(0, 0, width, height);
+                for (const m of motes) {
+                    m.x += m.vx;
+                    m.y += m.vy + Math.sin(m.phase) * 0.14;
+                    m.phase += 0.016;
+
+                    if (m.x > width + 12) { m.x = -12; m.y = Math.random() * height; }
+                    if (m.y < -12) { m.y = height + 12; m.x = Math.random() * width; }
+
+                    const a = m.alpha * (0.55 + 0.45 * Math.sin(m.phase * 1.4));
+                    ctx.beginPath();
+                    ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(${m.rgb}, ${a})`;
+                    ctx.fill();
+                }
+                requestAnimationFrame(render);
+            }
+            requestAnimationFrame(render);
+        }
+
+        // =========================================================================
+        // 4. CELEBRATION CONFETTI BURST (ON NEW #1 OR TROPHY CLICK)
+        // =========================================================================
+        let confettiPieces = [];
+        let confettiRunning = false;
+
+        function launchCelebrationBurst() {
+            const canvas = document.getElementById('confetti-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const palette = ['#FDE047', '#F59E0B', '#2DD4BF', '#FB7185', '#38BDF8', '#FFFBEB'];
+            const origins = [
+                { x: canvas.width * 0.28, y: canvas.height * 0.44 },
+                { x: canvas.width * 0.50, y: canvas.height * 0.30 },
+                { x: canvas.width * 0.74, y: canvas.height * 0.44 }
+            ];
+
+            origins.forEach((origin, idx) => {
+                const count = idx === 0 ? 80 : 42;
+                for (let i = 0; i < count; i++) {
+                    const angle = Math.random() * Math.PI * 2;
+                    const speed = 3.5 + Math.random() * 11;
+                    confettiPieces.push({
+                        x: origin.x,
+                        y: origin.y,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed - 4.5,
+                        w: 6 + Math.random() * 7,
+                        h: 3.5 + Math.random() * 4,
+                        color: palette[Math.floor(Math.random() * palette.length)],
+                        rot: Math.random() * Math.PI * 2,
+                        vRot: (Math.random() - 0.5) * 0.24,
+                        life: 1.0
+                    });
+                }
+            });
+
+            if (confettiRunning) return;
+            confettiRunning = true;
+
+            function step() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                confettiPieces = confettiPieces.filter(p => p.life > 0.02);
+
+                for (const p of confettiPieces) {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += 0.22;
+                    p.vx *= 0.985;
+                    p.rot += p.vRot;
+                    p.life -= 0.011;
+
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate(p.rot);
+                    ctx.globalAlpha = Math.max(0, p.life);
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                    ctx.restore();
+                }
+
+                if (confettiPieces.length > 0) {
+                    requestAnimationFrame(step);
+                } else {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    confettiRunning = false;
+                }
+            }
+            requestAnimationFrame(step);
+        }
+
+        function triggerLeadChangeBanner(leaderName) {
+            const toast = document.getElementById('lead-change-toast');
+            const textEl = document.getElementById('lead-change-text');
+            if (!toast || !textEl) return;
+            textEl.innerText = `NEW #1 LEADER — ${leaderName.toUpperCase()} TAKES TOP SPOT FOR BANGKOK!`;
+            toast.classList.remove('hidden', 'lead-banner-active');
+            void toast.offsetWidth;
+            toast.classList.add('lead-banner-active');
+            launchCelebrationBurst();
+            setTimeout(() => { toast.classList.add('hidden'); }, 6600);
+        }
+
+        // =========================================================================
+        // 5. LIVE CLOCK, HEADER MONTH & DECEMBER TAKEOFF COUNTDOWN
+        // =========================================================================
+        function updateClockAndCountdown() {
             const now = new Date();
             try {
-                document.getElementById('live-clock').innerText = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true });
-                const options = { weekday: 'short', month: 'short', day: 'numeric' };
-                document.getElementById('live-date').innerText = now.toLocaleDateString('en-US', options);
+                const clockEl = document.getElementById('live-clock');
+                const dateEl = document.getElementById('live-date');
+                if (clockEl) {
+                    clockEl.innerText = now.toLocaleTimeString('en-US', {
+                        hour: 'numeric',
+                        minute: '2-digit',
+                        hour12: true
+                    });
+                }
+                if (dateEl) {
+                    dateEl.innerText = now.toLocaleDateString('en-US', {
+                        weekday: 'short',
+                        month: 'short',
+                        day: 'numeric'
+                    });
+                }
 
                 const month = now.toLocaleString('en-US', { month: 'long' }).toUpperCase();
                 const year = now.getFullYear();
-                const date = now.getDate();
-                
                 const headerMonth = document.getElementById('header-month');
-                if (headerMonth && headerMonth.dataset.month !== month) {
+                if (headerMonth && headerMonth.dataset.month !== `${month}-${year}`) {
                     headerMonth.innerText = `${month} ${year}`;
-                    headerMonth.dataset.month = month;
+                    headerMonth.dataset.month = `${month}-${year}`;
                 }
 
-                let ordinal = "TH";
-                if (date > 3 && date < 21) ordinal = "TH";
-                else {
-                    const lastDigit = date % 10;
-                    if(lastDigit === 1) ordinal = "ST";
-                    else if(lastDigit === 2) ordinal = "ND";
-                    else if(lastDigit === 3) ordinal = "RD";
-                }
+                const target = new Date(year, 11, 31, 23, 59, 59);
+                const diff = Math.max(0, target.getTime() - now.getTime());
+                const days = String(Math.floor(diff / (1000 * 60 * 60 * 24))).padStart(2, '0');
+                const hours = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, '0');
+                const mins = String(Math.floor((diff / (1000 * 60)) % 60)).padStart(2, '0');
+                const secs = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
 
-                const ticker = document.getElementById('footer-ticker');
-                if (ticker && ticker.dataset.updatedForDay != date) {
-                    const dateStr = `LIVE DATA AS OF ${month} ${date}${ordinal}`;
-                    const repeatingText = `
-                        <span class="flex items-center gap-[1.5vh]"><span class="text-[#00F0FF]">■</span> ${dateStr}</span>
-                        <span class="text-white/30">|</span>
-                        <span class="flex items-center gap-[1.5vh] text-[#E2E8F0] tracking-[0.2em] font-bold">MONTH END PROJECTIONS</span>
-                        <span class="text-white/30">|</span>
-                        <span class="flex items-center gap-[1.5vh] text-[#FFD700] tracking-[0.2em] font-bold">TOP 2 QUALIFY FOR EXCLUSIVE TRIPS</span>
-                        <span class="text-white/30">|</span>
-                    `;
-                    ticker.innerHTML = repeatingText.repeat(8);
-                    ticker.dataset.updatedForDay = date; 
+                const countdownEl = document.getElementById('december-countdown');
+                if (countdownEl) {
+                    countdownEl.innerText = `${days}D : ${hours}H : ${mins}M : ${secs}S`;
                 }
             } catch (e) {
-                document.getElementById('live-clock').innerText = now.toTimeString().split(' ')[0];
+                const clockEl = document.getElementById('live-clock');
+                if (clockEl) clockEl.innerText = now.toTimeString().split(' ')[0];
             }
-        }, 1000);
+        }
+        updateClockAndCountdown();
+        setInterval(updateClockAndCountdown, 1000);
 
-        // Hardware TV Force Reload
+        // =========================================================================
+        // 6. PRESERVED SMART TV HARDWARE AUTO-RELOAD & AUDIO KEEP-AWAKE HEARTBEAT
+        // =========================================================================
         const TV_AUTO_RELOAD_MINUTES = 5;
         setTimeout(() => { window.location.reload(); }, TV_AUTO_RELOAD_MINUTES * 60 * 1000);
+
+        let tvAudioCtx = null;
+        let tvHeartbeatInterval = null;
 
         function initTvKeepAlive() {
             try {
                 const AudioContext = window.AudioContext || window.webkitAudioContext;
                 if (!AudioContext) return;
-                const ctx = new AudioContext();
-                setInterval(() => {
-                    if (ctx.state === 'suspended') ctx.resume();
-                    const osc = ctx.createOscillator();
-                    const gain = ctx.createGain();
-                    gain.gain.value = 0.0001;
-                    osc.connect(gain); gain.connect(ctx.destination);
-                    osc.start(); osc.stop(ctx.currentTime + 0.1);
-                }, 25000);
-            } catch (e) { console.log("Audio Heartbeat not supported"); }
+                if (!tvAudioCtx) {
+                    tvAudioCtx = new AudioContext();
+                }
+                if (tvAudioCtx.state === 'suspended') {
+                    tvAudioCtx.resume().catch(() => {});
+                }
+                if (!tvHeartbeatInterval) {
+                    tvHeartbeatInterval = setInterval(() => {
+                        try {
+                            if (tvAudioCtx.state === 'suspended') tvAudioCtx.resume().catch(() => {});
+                            const osc = tvAudioCtx.createOscillator();
+                            const gain = tvAudioCtx.createGain();
+                            gain.gain.value = 0.0001;
+                            osc.connect(gain);
+                            gain.connect(tvAudioCtx.destination);
+                            osc.start();
+                            osc.stop(tvAudioCtx.currentTime + 0.1);
+                        } catch (err) {}
+                    }, 25000);
+                }
+            } catch (e) {
+                console.log("Audio Heartbeat not supported");
+            }
         }
 
-        // Data Config
+        // =========================================================================
+        // 7. PRESERVED GOOGLE SHEETS CONFIG, CSV PARSER & PORTRAIT HELPERS
+        // =========================================================================
         const SHEET_ID = '1zm49yxiWzi8LCrazWa7VMTNQO0f5qPRmY3Sf0ILVyQw';
         const SHEET_NAME_PHOTOS = 'Employee Photo';
         const SHEET_NAME_SALES = 'Sheet2';
         const REFRESH_INTERVAL_MS = 20000;
+
         let previousDataHash = "";
-        let maxSalesBenchmark = 1; 
+        let previousLeaderName = "";
+        let maxSalesBenchmark = 1;
         const loader = document.getElementById('loader');
 
-        window.onerror = function(msg, url, line) {
-            if(loader) {
-                loader.classList.remove('opacity-0', 'hidden');
-                loader.innerHTML = `<div style="color:#ff3333; font-family:monospace; text-align:center; padding:4vh; background:#000;">SYS_ERR: ${msg} (Line ${line})</div>`;
-            }
-        };
-
         function parseCSV(text) {
-            const result = []; let row = []; let inQuotes = false; let currentValue = "";
+            const result = [];
+            let row = [];
+            let inQuotes = false;
+            let currentValue = "";
             for (let i = 0; i < text.length; i++) {
                 const char = text[i];
                 if (char === '"') {
-                    if (inQuotes && text[i+1] === '"') { currentValue += '"'; i++; } 
-                    else { inQuotes = !inQuotes; }
+                    if (inQuotes && text[i + 1] === '"') {
+                        currentValue += '"';
+                        i++;
+                    } else {
+                        inQuotes = !inQuotes;
+                    }
                 } else if (char === ',' && !inQuotes) {
-                    row.push(currentValue); currentValue = "";
+                    row.push(currentValue);
+                    currentValue = "";
                 } else if ((char === '\n' || char === '\r') && !inQuotes) {
-                    if (char === '\r' && text[i+1] === '\n') i++; 
-                    row.push(currentValue); result.push(row); row = []; currentValue = "";
-                } else { currentValue += char; }
+                    if (char === '\r' && text[i + 1] === '\n') i++;
+                    row.push(currentValue);
+                    result.push(row);
+                    row = [];
+                    currentValue = "";
+                } else {
+                    currentValue += char;
+                }
             }
-            if (currentValue || row.length > 0) { row.push(currentValue); result.push(row); }
+            if (currentValue || row.length > 0) {
+                row.push(currentValue);
+                result.push(row);
+            }
             return result;
         }
 
-        function formatRupees(num) {
-            let formatted = "0";
-            try { formatted = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 }).format(num); } 
-            catch(e) { formatted = Math.floor(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
-            return `<span class="currency-symbol">₹</span>${formatted}`;
+        function formatPlainNumber(num) {
+            try {
+                return new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 }).format(Math.round(num));
+            } catch (e) {
+                return Math.floor(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+            }
         }
 
-        function animateValue(element, start, end, duration) {
+        function formatRupees(num, symbolClass = "font-normal text-amber-100/55 mr-[3px]") {
+            return `<span class="${symbolClass}">₹</span>${formatPlainNumber(num)}`;
+        }
+
+        function animateValue(element, start, end, duration, symbolClass) {
             let startTimestamp = null;
             const step = (timestamp) => {
-                if (!document.contains(element)) return; 
+                if (!document.contains(element)) return;
                 if (!startTimestamp) startTimestamp = timestamp;
                 const progress = Math.min((timestamp - startTimestamp) / duration, 1);
-                const easeOut = 1 - Math.pow(1 - progress, 5); 
+                const easeOut = 1 - Math.pow(1 - progress, 5);
                 const currentVal = Math.floor(easeOut * (end - start) + start);
-                element.innerHTML = formatRupees(currentVal);
-                if (progress < 1) window.requestAnimationFrame(step);
-                else element.innerHTML = formatRupees(end); 
+                element.innerHTML = formatRupees(currentVal, symbolClass);
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                } else {
+                    element.innerHTML = formatRupees(end, symbolClass);
+                }
             };
             window.requestAnimationFrame(step);
         }
 
-        function buildTopTierCard(employee, rank) {
-            const initial = employee.name.charAt(0).toUpperCase();
-            const isRank1 = rank === 1;
+        function resolvePhotoSources(rawUrl) {
+            if (!rawUrl) return null;
+            const trimmed = rawUrl.trim();
+            if (!trimmed) return null;
 
-            const rankColor = isRank1 ? '#FFD700' : '#2ECC71';
-            const glowColor = isRank1 ? 'rgba(255, 215, 0, 0.5)' : 'rgba(46, 204, 113, 0.5)';
-            const ambientClass = isRank1 ? 'snow-layer' : 'forest-layer';
-            const rankLabel = isRank1 ? '👑 RANK 1' : '🥈 RANK 2';
+            const driveMatch = trimmed.match(/(?:\/d\/|id=|open\?id=)([\w-]+)/);
+            if (driveMatch && driveMatch[1]) {
+                const fileId = driveMatch[1];
+                return {
+                    primary: `https://drive.google.com/thumbnail?id=${fileId}&sz=s1200-c`,
+                    fallback1: `https://lh3.googleusercontent.com/d/${fileId}=s800`,
+                    fallback2: `https://drive.google.com/uc?export=view&id=${fileId}`
+                };
+            }
+            return { primary: trimmed, fallback1: '', fallback2: '' };
+        }
 
-            const fallbackHTML = `<div class="absolute inset-0 flex items-center justify-center font-sans font-bold text-[8vh]" style="background:linear-gradient(to bottom right, ${rankColor}33, #1A2333); color:${rankColor}80;">${initial}</div>`;
-            
-            const photoHtml = employee.photo 
-                ? `${fallbackHTML}<img src="${employee.photo}" class="avatar-img relative z-10" onerror="this.style.display='none';">`
-                : fallbackHTML;
+        window.handlePortraitFallback = function(img) {
+            const stage = parseInt(img.dataset.fallbackStage || '0', 10);
+            if (stage === 0 && img.dataset.fallback1) {
+                img.dataset.fallbackStage = '1';
+                img.src = img.dataset.fallback1;
+            } else if (stage <= 1 && img.dataset.fallback2) {
+                img.dataset.fallbackStage = '2';
+                img.src = img.dataset.fallback2;
+            } else {
+                img.style.display = 'none';
+            }
+        };
+
+        function buildPortraitHtml(employee, monogramSizePx, monogramBg, monogramTextClass) {
+            const initial = (employee.name || '?').trim().charAt(0).toUpperCase();
+            const fallbackDiv = `
+                <div class="absolute inset-0 flex items-center justify-center font-serif font-extrabold ${monogramTextClass}"
+                     style="background: ${monogramBg}; font-size: ${monogramSizePx}px;">
+                    ${initial}
+                </div>
+            `;
+
+            if (!employee.photoSrc || !employee.photoSrc.primary) {
+                return fallbackDiv;
+            }
+
+            const safePrimary = employee.photoSrc.primary.replace(/"/g, '&quot;');
+            const safeFb1 = (employee.photoSrc.fallback1 || '').replace(/"/g, '&quot;');
+            const safeFb2 = (employee.photoSrc.fallback2 || '').replace(/"/g, '&quot;');
 
             return `
-                <div class="w-full h-full anim-fade-up flex flex-row items-center p-[3vh] relative overflow-hidden gap-[4vh]" style="animation-delay: ${isRank1 ? '0s' : '0.2s'}; border-left: 0.8vh solid ${rankColor}; box-shadow: 0 2vh 4vh rgba(0,0,0,0.8), inset 0 0 4vh ${glowColor.replace('0.5', '0.05')}; background: linear-gradient(90deg, ${glowColor.replace('0.5', '0.15')} 0%, rgba(5, 8, 15, 0.95) 100%); border-radius: 2vh;">
-                    
-                    <div class="${ambientClass}"></div>
+                ${fallbackDiv}
+                <img src="${safePrimary}"
+                     data-fallback1="${safeFb1}"
+                     data-fallback2="${safeFb2}"
+                     data-fallback-stage="0"
+                     referrerpolicy="no-referrer"
+                     alt="${employee.name.replace(/"/g, '&quot;')}"
+                     class="avatar-photo relative z-10"
+                     onerror="handlePortraitFallback(this)">
+            `;
+        }
 
-                    <!-- STRICT SIZE Left Avatar Box -->
-                    <div class="relative w-[26vh] h-[26vh] shrink-0 z-20 flex items-center justify-center rounded-[3vh] shadow-[0_2vh_4vh_rgba(0,0,0,0.9)] bg-[#030508] border-[0.5vh]" style="border-color: ${rankColor}; box-shadow: 0 0 3vh ${glowColor.replace('0.5', '0.2')};">
-                        <div class="w-full h-full rounded-[2.5vh] overflow-hidden bg-[#0A1224] relative">
-                            ${photoHtml}
+        // =========================================================================
+        // 8. 2-TIER CHAMPIONSHIP PODIUM CARD BUILDERS (CLEAN, UNCLUTTERED, LUXURY)
+        // =========================================================================
+
+        // TIER 1 CENTER (680px x 556px): ELEVATED #1 CHAMPION PODIUM
+        function buildPodiumCenterCard(employee, runnerUp) {
+            const lead = runnerUp ? Math.max(0, employee.sales - runnerUp.sales) : employee.sales;
+            const leadPct = runnerUp && runnerUp.sales > 0 ? ((lead / runnerUp.sales) * 100).toFixed(1) : null;
+            const leadBadge = runnerUp && lead > 0
+                ? `▲ +₹${formatPlainNumber(lead)} LEAD${leadPct ? ` (+${leadPct}%)` : ''}`
+                : `CURRENT #1 LEADER`;
+
+            const hasTl = employee.tl && employee.tl !== 'N/A';
+            const hasRm = employee.rm && employee.rm !== 'N/A';
+            const teamMeta = hasTl
+                ? `TL: ${employee.tl}${hasRm ? `  •  RM: ${employee.rm}` : ''}`
+                : `BANGKOK BOUND • TOP PERFORMER`;
+
+            const portraitHtml = buildPortraitHtml(
+                employee,
+                84,
+                'radial-gradient(circle at 30% 25%, rgba(251,191,36,0.42), #082030 80%)',
+                'text-amber-200'
+            );
+
+            return `
+                <article class="podium-champ-shell w-[680px] h-[556px] shrink-0 anim-enter">
+                    <div class="podium-champ-inner px-[34px] pt-[24px] pb-[24px] flex flex-col items-center justify-between text-center">
+                        <div class="sunlight-sheen"></div>
+
+                        <!-- Etched Architectural Numeral Watermark -->
+                        <div class="rank-watermark top-[-16px] left-[22px] text-[158px] text-amber-200/[0.06]">01</div>
+
+                        <!-- 1. Clean Top Crown Crest -->
+                        <div class="w-full flex items-center justify-between relative z-10 shrink-0">
+                            <div class="inline-flex items-center gap-[9px] px-[18px] py-[7px] rounded-full bg-gradient-to-r from-amber-300 via-yellow-100 to-amber-400 text-slate-950 font-mono font-extrabold text-[13.5px] uppercase tracking-[0.16em] shadow-[0_8px_26px_rgba(251,191,36,0.42)]">
+                                <span class="float-bob inline-block text-[16px] leading-none">👑</span>
+                                <span>1ST PLACE • LEADER</span>
+                            </div>
+
+                            <span class="px-[14px] py-[6px] rounded-full bg-emerald-400/20 border border-emerald-300/45 font-mono font-extrabold text-[13px] text-emerald-100 tabular-nums whitespace-nowrap">
+                                ${leadBadge}
+                            </span>
                         </div>
-                    </div>
 
-                    <!-- STRICT SIZE Info Container -->
-                    <div class="flex-1 h-full flex flex-col justify-center gap-[4vh] z-20 min-w-0 py-[0.5vh]">
-                        
-                        <div class="w-full flex flex-col items-start min-w-0 shrink-0">
-                            <div class="font-mono text-[2.5vh] font-black tracking-widest uppercase mb-[0.5vh] drop-shadow-md shrink-0" style="color: ${rankColor};">${rankLabel}</div>
-                            <h2 class="font-sans text-[4.5vh] text-white font-black uppercase tracking-wide line-clamp-2 break-words whitespace-normal w-full drop-shadow-lg leading-tight shrink-0 py-[0.5vh]" title="${employee.name}">
-                                ${employee.name}
-                            </h2>
-                        </div>
-
-                        <!-- Revenue Panel -->
-                        <div class="w-full bg-[#0A1224]/90 rounded-[1.2vh] border-[0.2vh] py-[2.5vh] px-[3vh] flex items-center justify-between relative overflow-hidden shrink-0" style="border-color: ${glowColor.replace('0.5', '0.2')}; box-shadow: inset 0 0 2vh ${glowColor.replace('0.5', '0.1')};">
-                            <div class="animate-scan"></div>
-                            <span class="font-mono text-[2.5vh] tracking-[0.1em] uppercase font-bold shrink-0 z-10" style="color: ${rankColor}; opacity: 0.9;">REVENUE</span>
-                            <div class="flex-1 min-w-0 flex justify-end items-center z-10 pl-[2vh]">
-                                <span class="font-mono text-[4.8vh] tracking-tight leading-none text-white font-black drop-shadow-md numeric-counter whitespace-nowrap overflow-visible" data-target-value="${employee.sales}">
-                                    <span class="currency-symbol text-white/50 text-[3.5vh]">₹</span>0
-                                </span>
+                        <!-- 2. Hero Circular Studio Portrait with Orbiting Gold Halo (214px) -->
+                        <div class="relative w-[218px] h-[218px] flex items-center justify-center shrink-0 z-10">
+                            <!-- Ambient Sunlit Aura -->
+                            <div class="absolute inset-[-14px] rounded-full bg-amber-300/20 blur-[26px] pointer-events-none"></div>
+                            <!-- Rotating Dashed Gold Orbital Ring -->
+                            <svg class="halo-spin absolute inset-[-10px] w-[238px] h-[238px] pointer-events-none" viewBox="0 0 240 240" fill="none">
+                                <circle cx="120" cy="120" r="115" stroke="url(#champRingGrad)" stroke-width="1.5" stroke-dasharray="10 10" opacity="0.72"/>
+                                <defs>
+                                    <linearGradient id="champRingGrad" x1="0" y1="0" x2="240" y2="240">
+                                        <stop offset="0%" stop-color="#FEF08A"/>
+                                        <stop offset="50%" stop-color="#F59E0B"/>
+                                        <stop offset="100%" stop-color="#2DD4BF"/>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                            <!-- Sculpted Gold Frame -->
+                            <div class="w-[214px] h-[214px] rounded-full p-[4px] shadow-[0_20px_48px_rgba(2,12,22,0.75)]"
+                                 style="background: linear-gradient(135deg, #FEF08A 0%, #F59E0B 52%, #2DD4BF 100%);">
+                                <div class="w-full h-full rounded-full overflow-hidden bg-[#082030] relative border-[3.5px] border-[#061824]">
+                                    ${portraitHtml}
+                                </div>
                             </div>
                         </div>
-                        
+
+                        <!-- 3. Monumental Champion Name & Team -->
+                        <div class="w-full flex flex-col items-center gap-[5px] relative z-10 shrink-0 px-[8px]">
+                            <h2 class="font-serif font-extrabold text-[40px] text-white tracking-tight leading-[1.08] line-clamp-2 break-words drop-shadow-md"
+                                title="${employee.name}">
+                                ${employee.name}
+                            </h2>
+                            <div class="font-mono font-semibold text-[12.5px] uppercase tracking-[0.16em] text-teal-100/80 truncate max-w-full"
+                                 title="${teamMeta}">
+                                ${teamMeta}
+                            </div>
+                        </div>
+
+                        <!-- 4. Clean Illuminated Revenue Pedestal -->
+                        <div class="w-full rounded-[22px] bg-[#04141F]/55 border border-amber-200/35 px-[24px] py-[16px] flex flex-col items-center justify-center relative z-10 shrink-0 shadow-[inset_0_0_28px_rgba(251,191,36,0.09)]">
+                            <span class="font-mono font-bold text-[11px] uppercase tracking-[0.22em] text-amber-100/75 mb-[4px]">
+                                TOTAL REVENUE
+                            </span>
+                            <div class="font-mono font-extrabold text-[62px] leading-none tracking-tight tabular-nums text-champagne-money numeric-counter whitespace-nowrap"
+                                 data-target-value="${employee.sales}"
+                                 data-symbol-class="font-semibold text-amber-200/75 mr-[4px]">
+                                <span class="font-semibold text-amber-200/75 mr-[4px]">₹</span>0
+                            </div>
+                        </div>
+
+                        <!-- Bottom Illuminated Gold Podium Step Rim -->
+                        <div class="absolute bottom-0 inset-x-[18%] h-[4px] rounded-t-full bg-gradient-to-r from-transparent via-amber-300 to-transparent shadow-[0_0_20px_rgba(251,191,36,0.9)]"></div>
                     </div>
-                </div>
+                </article>
             `;
         }
 
-        // REDESIGNED ROW-BASED LIST CARD for Ranks 3, 4, 5
-        function buildListCard(employee, rank) {
-            const initial = employee.name.charAt(0).toUpperCase();
-            
-            let rankColor, glowColor, borderGlow;
-            if (rank === 3) { rankColor = "#00F0FF"; glowColor = "rgba(0, 240, 255, 0.7)"; borderGlow = "border-[#00F0FF]/40"; }   
-            else if (rank === 4) { rankColor = "#FF8A65"; glowColor = "rgba(255, 138, 101, 0.7)"; borderGlow = "border-[#FF8A65]/40"; }   
-            else { rankColor = "#9B59B6"; glowColor = "rgba(155, 89, 182, 0.6)"; borderGlow = "border-[#9B59B6]/30"; }                    
+        // TIER 1 FLANKS (#2 Left: 556px x 478px | #3 Right: 556px x 442px) — TRUE STEPPED PODIUM
+        function buildPodiumSideCard(employee, rank, leaderSales) {
+            const isSecond = rank === 2;
+            const gap = Math.max(0, leaderSales - employee.sales);
+            const pct = leaderSales > 0 ? Math.min(100, (employee.sales / leaderSales) * 100) : 0;
 
-            const fallbackHTML = `<div class="absolute inset-0 flex items-center justify-center font-sans font-bold text-[6vh]" style="background:#0A1224; color:rgba(255,255,255,0.4);">${initial}</div>`;
-            
-            const photoHtml = employee.photo 
-                ? `${fallbackHTML}<img src="${employee.photo}" class="avatar-img relative z-10" onerror="this.style.display='none';">`
-                : fallbackHTML;
-                
-            const fillPercentage = Math.max(2, (employee.sales / maxSalesBenchmark) * 100);
-            let statusMessage = "IN PURSUIT"; let statusIcon = "⚡";
+            const cfg = isSecond ? {
+                heightClass: 'h-[478px]',
+                portraitSize: 'w-[166px] h-[166px]',
+                nameSize: 'text-[31px]',
+                moneySize: 'text-[44px]',
+                numeral: '02',
+                placeLabel: '2ND PLACE',
+                topGlow: 'radial-gradient(ellipse 85% 48% at 50% 0%, rgba(45, 212, 191, 0.28) 0%, transparent 72%)',
+                borderCol: 'rgba(94, 234, 212, 0.48)',
+                ringGrad: 'linear-gradient(135deg, #CCFBF1 0%, #2DD4BF 55%, #0EA5E9 100%)',
+                barGrad: 'linear-gradient(90deg, #0D9488 0%, #2DD4BF 65%, #CCFBF1 100%)',
+                pillClass: 'bg-teal-300/20 border-teal-200/50 text-teal-100',
+                accentHex: '#2DD4BF',
+                accentText: 'text-teal-200',
+                watermarkCol: 'text-teal-200/[0.07]',
+                monogramBg: 'radial-gradient(circle at 30% 25%, rgba(45,212,191,0.42), #072230 80%)',
+                delay: '0.12s'
+            } : {
+                heightClass: 'h-[442px]',
+                portraitSize: 'w-[148px] h-[148px]',
+                nameSize: 'text-[29px]',
+                moneySize: 'text-[41px]',
+                numeral: '03',
+                placeLabel: '3RD PLACE',
+                topGlow: 'radial-gradient(ellipse 85% 48% at 50% 0%, rgba(251, 113, 133, 0.26) 0%, transparent 72%)',
+                borderCol: 'rgba(253, 164, 175, 0.44)',
+                ringGrad: 'linear-gradient(135deg, #FFE4E6 0%, #FB7185 55%, #FB923C 100%)',
+                barGrad: 'linear-gradient(90deg, #E11D48 0%, #FB7185 65%, #FFE4E6 100%)',
+                pillClass: 'bg-rose-300/20 border-rose-200/50 text-rose-100',
+                accentHex: '#FB7185',
+                accentText: 'text-rose-200',
+                watermarkCol: 'text-rose-200/[0.07]',
+                monogramBg: 'radial-gradient(circle at 30% 25%, rgba(251,113,133,0.40), #1E1324 80%)',
+                delay: '0.20s'
+            };
 
-            // Fully row-based to fix wrapping issues in the right column
+            const gapText = gap > 0 ? `₹${formatPlainNumber(gap)} TO #1` : 'TIED FOR #1!';
+            const portraitHtml = buildPortraitHtml(employee, isSecond ? 64 : 58, cfg.monogramBg, cfg.accentText);
+
             return `
-                <div class="w-full h-full glass-panel flex flex-row items-center justify-between p-[2.5vh] border-l-[0.8vh] relative overflow-hidden shadow-lg min-h-0 gap-[2vh]" style="animation-delay: ${(rank-1) * 0.1}s; border-left-color: ${rankColor}; border-top: transparent;">
-                    
-                    <!-- Rank & Avatar -->
-                    <div class="font-mono text-[4.5vh] font-black drop-shadow-md w-[4.5vh] text-center shrink-0" style="color: ${rankColor};">#${rank}</div>
-                    
-                    <div class="relative w-[15vh] h-[15vh] shrink-0 rounded-[2.5vh] p-[0.4vh] shadow-lg bg-gradient-to-br" style="background: linear-gradient(135deg, ${rankColor}, rgba(255,255,255,0.1));">
-                        <div class="w-full h-full bg-[#030508] rounded-[2.1vh] overflow-hidden relative border border-black/50">
-                            ${photoHtml}
-                        </div>
-                    </div>
-                    
-                    <!-- Details (min-w-0 and line-clamp ensures text NEVER pushes layout out of bounds) -->
-                    <div class="flex flex-col items-start text-left min-w-0 flex-1 justify-center gap-[1vh]">
-                        <h3 class="font-sans text-[3vh] font-bold text-white leading-tight line-clamp-2 break-words whitespace-normal w-full drop-shadow-md py-[0.5vh]" title="${employee.name}">${employee.name}</h3>
+                <article class="podium-step-card w-[556px] ${cfg.heightClass} px-[30px] pt-[20px] pb-[22px] flex flex-col items-center justify-between text-center shrink-0 anim-enter"
+                         style="animation-delay: ${cfg.delay}; border-color: ${cfg.borderCol};">
+
+                    <!-- Luminous Top Rim & Atmospheric Wash -->
+                    <div class="absolute inset-0 pointer-events-none" style="background: ${cfg.topGlow};"></div>
+                    <div class="absolute top-0 inset-x-[16%] h-[3px] rounded-b-full" style="background: ${cfg.ringGrad}; box-shadow: 0 0 18px ${cfg.accentHex};"></div>
+
+                    <!-- Etched Architectural Watermark -->
+                    <div class="rank-watermark top-[-10px] right-[18px] text-[134px] ${cfg.watermarkCol}">${cfg.numeral}</div>
+
+                    <!-- 1. Top Rank & Pace Header -->
+                    <div class="w-full flex items-center justify-between relative z-10 shrink-0">
+                        <span class="px-[14px] py-[5px] rounded-full border font-mono font-extrabold text-[12.5px] uppercase tracking-[0.16em] ${cfg.pillClass}">
+                            #${cfg.numeral} • ${cfg.placeLabel}
+                        </span>
+                        <span class="font-mono font-extrabold text-[13px] tabular-nums ${cfg.accentText}">
+                            ${pct.toFixed(0)}% OF #1
+                        </span>
                     </div>
 
-                    <!-- Revenue (Fixed vertical cutting with leading-normal and padding) -->
-                    <div class="bg-[#050810]/80 border border-white/5 py-[1.5vh] px-[2.5vh] rounded-[1.5vh] flex flex-col items-end justify-center z-10 shrink-0 w-[28vh] min-w-[28vh]">
-                        <div class="font-mono text-[4.5vh] font-bold text-white numeric-counter drop-shadow-md leading-normal whitespace-nowrap overflow-visible py-[0.5vh] w-full text-right" data-target-value="${employee.sales}">
-                            <span class="currency-symbol text-white/30 text-[3vh]">₹</span>0
-                        </div>
-                        <div class="flex items-center justify-end gap-[0.5vh] w-full">
-                            <span class="animate-pulse text-[1.4vh] grayscale" style="filter: brightness(1.5) sepia(1);">${statusIcon}</span>
-                            <span class="font-mono text-[1.4vh] tracking-widest uppercase font-bold truncate text-right shrink-0" style="color: ${rankColor};">${statusMessage}</span>
+                    <!-- 2. Circular Studio Portrait -->
+                    <div class="${cfg.portraitSize} shrink-0 rounded-full p-[3.5px] relative z-10 shadow-2xl"
+                         style="background: ${cfg.ringGrad}; box-shadow: 0 14px 36px rgba(2,12,22,0.68), 0 0 26px ${cfg.accentHex}38;">
+                        <div class="w-full h-full rounded-full overflow-hidden bg-[#061A26] relative border-[3px] border-[#04141E]">
+                            ${portraitHtml}
                         </div>
                     </div>
 
-                    <!-- Market Data Progress Bar -->
-                    <div class="absolute bottom-0 left-0 right-0 h-[0.5vh] bg-white/5">
-                        <div class="volume-fill h-full shadow-[0_0_2vh_${glowColor}]" style="width: 0%; background: ${rankColor}; transition: width 1.5s cubic-bezier(0.2, 0.8, 0.2, 1);" data-target-width="${fillPercentage}%"></div>
+                    <!-- 3. Full Name -->
+                    <h3 class="font-serif font-bold ${cfg.nameSize} text-white tracking-tight leading-[1.1] line-clamp-2 break-words relative z-10 w-full px-[6px]"
+                        title="${employee.name}">
+                        ${employee.name}
+                    </h3>
+
+                    <!-- 4. Revenue, Wave Progress Bar & Exact Gap -->
+                    <div class="w-full flex flex-col items-center gap-[10px] relative z-10 shrink-0">
+                        <div class="font-mono font-extrabold ${cfg.moneySize} text-white leading-none tracking-tight tabular-nums numeric-counter whitespace-nowrap"
+                             data-target-value="${employee.sales}"
+                             data-symbol-class="font-normal text-amber-100/55 mr-[3px]">
+                            <span class="font-normal text-amber-100/55 mr-[3px]">₹</span>0
+                        </div>
+
+                        <div class="w-full flex items-center gap-[14px]">
+                            <div class="flex-1 h-[8px] rounded-full bg-white/12 overflow-hidden relative">
+                                <div class="volume-fill wave-bar relative h-full rounded-full"
+                                     style="width: 0%; background: ${cfg.barGrad}; box-shadow: 0 0 12px ${cfg.accentHex}; transition: width 1.6s cubic-bezier(0.16, 1, 0.3, 1);"
+                                     data-target-width="${Math.max(5, pct).toFixed(1)}%"></div>
+                            </div>
+                            <span class="font-mono font-bold text-[12px] uppercase tracking-[0.08em] ${cfg.accentText} tabular-nums whitespace-nowrap shrink-0">
+                                ${gapText}
+                            </span>
+                        </div>
                     </div>
-                </div>
+                </article>
             `;
         }
 
+        // TIER 2 CHALLENGERS DECK (910px x 202px EACH): RANKS #4 & #5
+        function buildLowerTierCard(employee, rank, leaderSales) {
+            const isFourth = rank === 4;
+            const gap = Math.max(0, leaderSales - employee.sales);
+            const pct = leaderSales > 0 ? Math.min(100, (employee.sales / leaderSales) * 100) : 0;
+
+            const cfg = isFourth ? {
+                numeral: '04',
+                placeLabel: '4TH PLACE',
+                sideGlow: 'radial-gradient(ellipse 55% 120% at 0% 50%, rgba(251, 191, 36, 0.22) 0%, transparent 72%)',
+                borderCol: 'rgba(253, 224, 130, 0.40)',
+                ringGrad: 'linear-gradient(135deg, #FEF08A, #F97316)',
+                barGrad: 'linear-gradient(90deg, #D97706 0%, #FBBF24 65%, #FEF3C7 100%)',
+                pillClass: 'bg-amber-300/18 border-amber-200/45 text-amber-100',
+                accentHex: '#FBBF24',
+                accentText: 'text-amber-200',
+                monogramBg: 'radial-gradient(circle at 30% 25%, rgba(251,191,36,0.36), #1E1A0D 80%)',
+                delay: '0.26s'
+            } : {
+                numeral: '05',
+                placeLabel: '5TH PLACE',
+                sideGlow: 'radial-gradient(ellipse 55% 120% at 0% 50%, rgba(56, 189, 248, 0.22) 0%, transparent 72%)',
+                borderCol: 'rgba(125, 211, 252, 0.40)',
+                ringGrad: 'linear-gradient(135deg, #BAE6FD, #38BDF8)',
+                barGrad: 'linear-gradient(90deg, #0284C7 0%, #38BDF8 65%, #E0F2FE 100%)',
+                pillClass: 'bg-sky-300/18 border-sky-200/45 text-sky-100',
+                accentHex: '#38BDF8',
+                accentText: 'text-sky-200',
+                monogramBg: 'radial-gradient(circle at 30% 25%, rgba(56,189,248,0.36), #091C30 80%)',
+                delay: '0.32s'
+            };
+
+            const portraitHtml = buildPortraitHtml(employee, 52, cfg.monogramBg, cfg.accentText);
+
+            return `
+                <article class="tier2-card w-full h-[202px] px-[28px] py-[20px] flex items-center gap-[22px] anim-enter"
+                         style="animation-delay: ${cfg.delay}; border-color: ${cfg.borderCol};">
+
+                    <!-- Soft Coastal Glow & Left Accent Pillar -->
+                    <div class="absolute inset-0 pointer-events-none" style="background: ${cfg.sideGlow};"></div>
+                    <div class="absolute left-0 top-[22px] bottom-[22px] w-[5px] rounded-r-full"
+                         style="background: ${cfg.ringGrad}; box-shadow: 0 0 14px ${cfg.accentHex};"></div>
+
+                    <!-- 1. Rank Numeral -->
+                    <div class="w-[68px] flex flex-col items-center justify-center shrink-0 relative z-10">
+                        <span class="font-mono font-bold text-[10px] uppercase tracking-[0.18em] text-amber-100/60 leading-none">RANK</span>
+                        <span class="font-mono font-extrabold text-[44px] leading-none mt-[5px] tabular-nums ${cfg.accentText}">
+                            ${cfg.numeral}
+                        </span>
+                    </div>
+
+                    <!-- 2. Circular Portrait (134px) -->
+                    <div class="w-[134px] h-[134px] shrink-0 rounded-full p-[3px] relative z-10 shadow-xl"
+                         style="background: ${cfg.ringGrad}; box-shadow: 0 0 22px ${cfg.accentHex}34;">
+                        <div class="w-full h-full rounded-full overflow-hidden bg-[#061A26] relative border-[2.5px] border-[#04141E]">
+                            ${portraitHtml}
+                        </div>
+                    </div>
+
+                    <!-- 3. Name & Animated Velocity Bar -->
+                    <div class="flex-1 min-w-0 flex flex-col justify-center gap-[10px] relative z-10">
+                        <div class="flex items-center gap-[10px]">
+                            <span class="px-[11px] py-[3px] rounded-full border font-mono font-bold text-[10.5px] uppercase tracking-[0.14em] whitespace-nowrap ${cfg.pillClass}">
+                                ${cfg.placeLabel}
+                            </span>
+                            <span class="font-mono font-extrabold text-[12.5px] tabular-nums ${cfg.accentText} whitespace-nowrap">
+                                ${pct.toFixed(0)}% OF #1
+                            </span>
+                        </div>
+
+                        <h3 class="font-serif font-bold text-[30px] text-white tracking-tight leading-[1.1] line-clamp-2 break-words"
+                            title="${employee.name}">
+                            ${employee.name}
+                        </h3>
+
+                        <div class="w-full h-[8px] rounded-full bg-white/12 overflow-hidden relative">
+                            <div class="volume-fill wave-bar relative h-full rounded-full"
+                                 style="width: 0%; background: ${cfg.barGrad}; box-shadow: 0 0 12px ${cfg.accentHex}; transition: width 1.6s cubic-bezier(0.16, 1, 0.3, 1);"
+                                 data-target-width="${Math.max(5, pct).toFixed(1)}%"></div>
+                        </div>
+                    </div>
+
+                    <!-- 4. Right-Aligned Revenue & Exact Gap -->
+                    <div class="w-[266px] shrink-0 pl-[20px] border-l border-amber-100/18 flex flex-col items-end justify-center text-right gap-[9px] relative z-10">
+                        <div class="font-mono font-extrabold text-[38px] text-white leading-none tracking-tight tabular-nums numeric-counter whitespace-nowrap"
+                             data-target-value="${employee.sales}"
+                             data-symbol-class="font-normal text-amber-100/55 mr-[3px]">
+                            <span class="font-normal text-amber-100/55 mr-[3px]">₹</span>0
+                        </div>
+                        <div class="px-[12px] py-[5px] rounded-[10px] bg-[#041520]/55 border border-white/12 font-mono font-bold text-[11.5px] uppercase tracking-[0.07em] ${cfg.accentText} tabular-nums whitespace-nowrap">
+                            ₹${formatPlainNumber(gap)} TO #1
+                        </div>
+                    </div>
+                </article>
+            `;
+        }
+
+        // =========================================================================
+        // 9. PRESERVED GOOGLE SHEETS DATA FETCH, MERGE & RENDER ENGINE
+        // =========================================================================
         async function fetchAndMergeData() {
             const cb = Date.now();
             const photosUrl = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(SHEET_NAME_PHOTOS)}&z=${cb}`;
             const salesUrl = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(SHEET_NAME_SALES)}&z=${cb}`;
 
             try {
-                const fetchTimeout = new Promise((_, reject) => setTimeout(() => reject(new Error("Enterprise Network Timeout")), 10000));
-                
+                const fetchTimeout = new Promise((_, reject) =>
+                    setTimeout(() => reject(new Error("Enterprise Network Timeout")), 10000)
+                );
+
                 const [photosRes, salesRes] = await Promise.race([
-                    Promise.all([ fetch(photosUrl), fetch(salesUrl) ]),
+                    Promise.all([fetch(photosUrl), fetch(salesUrl)]),
                     fetchTimeout
                 ]);
-                
+
                 if (!photosRes.ok || !salesRes.ok) throw new Error("Secure data access denied.");
 
                 const photosRaw = parseCSV(await photosRes.text());
@@ -463,110 +1528,203 @@
 
                 const exactPhotoMap = new Map();
                 const firstNamePhotoMap = new Map();
-                
+
                 photosRaw.forEach(row => {
                     if (row.length >= 7) {
-                        const fullName = (row[0] || '').trim().toLowerCase();
-                        const photoUrl = (row[6] || '').trim();
-                        if (fullName && photoUrl) {
-                            let cleanUrl = photoUrl;
-                            const driveMatch = photoUrl.match(/(?:\/d\/|id=)([\w-]+)/);
-                            if (driveMatch && driveMatch[1]) cleanUrl = `https://drive.google.com/thumbnail?id=${driveMatch[1]}&sz=s1200-c`;
-                            exactPhotoMap.set(fullName, cleanUrl);
-                            const firstName = fullName.split(/\s+/)[0]; 
-                            if (firstName && !firstNamePhotoMap.has(firstName)) firstNamePhotoMap.set(firstName, cleanUrl);
+                        const fullName = (row[0] || '').trim().toLowerCase().replace(/\s+/g, ' ');
+                        const rawPhotoUrl = (row[6] || '').trim();
+                        const resolved = resolvePhotoSources(rawPhotoUrl);
+                        if (fullName && resolved) {
+                            exactPhotoMap.set(fullName, resolved);
+                            const firstName = fullName.split(' ')[0];
+                            if (firstName && !firstNamePhotoMap.has(firstName)) {
+                                firstNamePhotoMap.set(firstName, resolved);
+                            }
                         }
                     }
                 });
 
                 const mergedData = [];
-                
-                salesRaw.forEach((row) => {
-                    const name = (row[0] || '').toString().trim();
-                    const rawSalesStr = (row[1] || '').toString().trim(); 
-                    const tl = (row[2] || '').toString().trim() || 'N/A'; 
-                    const rm = (row[3] || '').toString().trim() || 'N/A'; 
 
-                    let cleanSalesStr = rawSalesStr.replace(/[^0-9.-]+/g, "");
+                salesRaw.forEach(row => {
+                    const name = (row[0] || '').toString().trim();
+                    const rawSalesStr = (row[1] || '').toString().trim();
+                    const tl = (row[2] || '').toString().trim() || 'N/A';
+                    const rm = (row[3] || '').toString().trim() || 'N/A';
+
+                    const cleanSalesStr = rawSalesStr.replace(/[^0-9.-]+/g, "");
                     const achieved = parseFloat(cleanSalesStr);
-                    
+
                     if (name && !isNaN(achieved) && name.toLowerCase() !== 'employee name') {
-                        const searchNameLower = name.toLowerCase();
-                        const searchFirstName = searchNameLower.split(/\s+/)[0];
-                        const matchedPhoto = exactPhotoMap.get(searchNameLower) || firstNamePhotoMap.get(searchFirstName) || null;
-                        mergedData.push({ name, sales: achieved, tl, rm, photo: matchedPhoto });
+                        const normalized = name.toLowerCase().replace(/\s+/g, ' ');
+                        const firstName = normalized.split(' ')[0];
+                        const matchedPhotoSrc = exactPhotoMap.get(normalized) || firstNamePhotoMap.get(firstName) || null;
+                        mergedData.push({ name, sales: achieved, tl, rm, photoSrc: matchedPhotoSrc });
                     }
                 });
 
                 mergedData.sort((a, b) => b.sales - a.sales);
                 return mergedData.slice(0, 5);
-
             } catch (error) {
                 console.error("Data Sync Error:", error);
                 throw error;
             }
         }
 
+        function updateLiveTicker(data) {
+            const ticker = document.getElementById('footer-ticker');
+            if (!ticker || !data || data.length === 0) return;
+
+            const now = new Date();
+            const month = now.toLocaleString('en-US', { month: 'long' }).toUpperCase();
+            const day = now.getDate();
+            let ordinal = "TH";
+            if (!(day > 3 && day < 21)) {
+                const lastDigit = day % 10;
+                if (lastDigit === 1) ordinal = "ST";
+                else if (lastDigit === 2) ordinal = "ND";
+                else if (lastDigit === 3) ordinal = "RD";
+            }
+
+            const p1 = data[0];
+            const p2 = data[1];
+            const top5Sum = data.reduce((sum, item) => sum + item.sales, 0);
+            const gap = p2 ? Math.max(0, p1.sales - p2.sales) : 0;
+
+            const items = [
+                `<span class="text-teal-200 font-bold">🌊 LIVE DATA AS OF ${month} ${day}${ordinal}</span>`,
+                `<span class="text-amber-200 font-bold">👑 #1 LEADER (BLR → BKK):</span> <span class="text-white font-extrabold uppercase">${p1.name}</span> <span class="font-mono text-amber-200">(₹${formatPlainNumber(p1.sales)})</span>`,
+                p2
+                    ? `<span class="text-rose-200 font-bold">🔥 CLOSE PURSUIT:</span> <span class="text-white font-bold uppercase">${p2.name}</span> is <span class="font-mono text-teal-200 font-bold">₹${formatPlainNumber(gap)}</span> behind #1`
+                    : `<span class="text-teal-200 font-bold">🌴 DECEMBER RACE IS ON</span>`,
+                `<span class="text-emerald-200 font-bold">📊 TOP 5 REVENUE POOL:</span> <span class="font-mono text-white font-bold">₹${formatPlainNumber(top5Sum)}</span>`,
+                `<span class="text-amber-200 font-bold">✈️ DECEMBER GRAND PRIZE:</span> Top #1 Performer flies <span class="text-white font-bold">Bengaluru → Bangkok</span>`
+            ];
+
+            const html = items.map(s => `<span class="whitespace-nowrap">${s}</span><span class="text-amber-100/30">✦</span>`).join('');
+            ticker.innerHTML = html + html;
+        }
+
         function renderLeaderboard(data) {
             if (!data || data.length === 0) return;
 
             const newDataHash = JSON.stringify(data);
-            if (newDataHash === previousDataHash) return; 
+            if (newDataHash === previousDataHash) return;
             previousDataHash = newDataHash;
-            
-            maxSalesBenchmark = data[0].sales;
 
-            const topTierSlot = document.getElementById('top-tier-slot');
-            const contendersSlot = document.getElementById('contenders-slot');
-
-            topTierSlot.innerHTML = ''; 
-            contendersSlot.innerHTML = '';
-
-            if (data[0]) topTierSlot.innerHTML += buildTopTierCard(data[0], 1);
-            if (data[1]) topTierSlot.innerHTML += buildTopTierCard(data[1], 2);
-            
-            for (let i = 2; i < 5; i++) {
-                if (data[i]) contendersSlot.innerHTML += buildListCard(data[i], i + 1);
+            if (previousLeaderName && data[0].name !== previousLeaderName) {
+                triggerLeadChangeBanner(data[0].name);
             }
+            previousLeaderName = data[0].name;
+
+            maxSalesBenchmark = Math.max(1, data[0].sales);
+            const top5Sum = data.reduce((sum, item) => sum + item.sales, 0);
+
+            const kpiEl = document.getElementById('kpi-top5-total');
+            if (kpiEl) {
+                animateValue(kpiEl, 0, top5Sum, 1400, "font-normal text-teal-200/65 mr-[3px]");
+            }
+
+            // Update Live Flight Tracker Leader Callout
+            const passengerTag = document.getElementById('flight-passenger-tag');
+            if (passengerTag && data[0]) {
+                passengerTag.innerText = `CURRENT LEADER: ${data[0].name.toUpperCase()}`;
+            }
+
+            // UPPER TIER: Stepped Podium (#2 Left | #1 Center Elevated | #3 Right)
+            const podiumSlot = document.getElementById('podium-tier-slot');
+            if (podiumSlot) {
+                const leftCard = data[1]
+                    ? buildPodiumSideCard(data[1], 2, maxSalesBenchmark)
+                    : '<div class="w-[556px] shrink-0"></div>';
+                const centerCard = data[0]
+                    ? buildPodiumCenterCard(data[0], data[1])
+                    : '<div class="w-[680px] shrink-0"></div>';
+                const rightCard = data[2]
+                    ? buildPodiumSideCard(data[2], 3, maxSalesBenchmark)
+                    : '<div class="w-[556px] shrink-0"></div>';
+
+                podiumSlot.innerHTML = leftCard + centerCard + rightCard;
+            }
+
+            // LOWER TIER: Challengers Deck (#4 Left | #5 Right)
+            const challengersSlot = document.getElementById('challengers-tier-slot');
+            if (challengersSlot) {
+                let lowerHtml = '';
+                if (data[3]) lowerHtml += buildLowerTierCard(data[3], 4, maxSalesBenchmark);
+                if (data[4]) lowerHtml += buildLowerTierCard(data[4], 5, maxSalesBenchmark);
+                challengersSlot.innerHTML = lowerHtml;
+            }
+
+            updateLiveTicker(data);
 
             setTimeout(() => {
                 document.querySelectorAll('.numeric-counter').forEach(counter => {
-                    const targetValue = parseFloat(counter.getAttribute('data-target-value'));
-                    animateValue(counter, 0, targetValue, 2000); 
+                    const targetValue = parseFloat(counter.getAttribute('data-target-value')) || 0;
+                    const symClass = counter.getAttribute('data-symbol-class') || "font-normal text-amber-100/55 mr-[3px]";
+                    animateValue(counter, 0, targetValue, 1750, symClass);
                 });
 
                 document.querySelectorAll('.volume-fill').forEach((bar, index) => {
-                    setTimeout(() => { bar.style.width = bar.getAttribute('data-target-width'); }, 200 + (index * 150));
+                    setTimeout(() => {
+                        bar.style.width = bar.getAttribute('data-target-width');
+                    }, 150 + index * 120);
                 });
-            }, 100);
+            }, 80);
 
-            if (!loader.classList.contains('hidden')) {
+            if (loader && !loader.classList.contains('hidden')) {
                 loader.classList.add('opacity-0');
-                setTimeout(() => { loader.classList.add('hidden'); }, 700);
+                setTimeout(() => { loader.classList.add('hidden'); }, 650);
             }
         }
 
         async function updateDashboard() {
-            try { renderLeaderboard(await fetchAndMergeData()); } 
-            catch (err) { 
-                if(loader) {
+            const syncEl = document.getElementById('sync-status');
+            try {
+                const data = await fetchAndMergeData();
+                renderLeaderboard(data);
+                if (syncEl) {
+                    const nowStr = new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true });
+                    syncEl.innerText = `TOP 5 SALES LEADERBOARD • SYNCED ${nowStr}`;
+                }
+            } catch (err) {
+                if (syncEl) {
+                    syncEl.innerText = `RECONNECTING TO LIVE ENTERPRISE SHEET...`;
+                }
+                if (!previousDataHash && loader) {
                     loader.classList.remove('opacity-0', 'hidden');
-                    loader.innerHTML = `<div style="color:#00F0FF; font-family:monospace; text-align:center; padding:4vh; background:#030508;">DATA FEED OFFLINE<br>${err.message}</div>`;
+                    loader.innerHTML = `
+                        <div class="resort-glass px-10 py-8 rounded-[22px] text-center max-w-[520px]">
+                            <div class="font-mono text-[14px] font-bold uppercase tracking-[0.22em] text-amber-200 mb-3">DATA FEED OFFLINE</div>
+                            <div class="text-[22px] font-bold text-white">Reconnecting to live Google Sheet...</div>
+                            <div class="text-[14px] text-teal-100/75 mt-2">${err.message}</div>
+                        </div>
+                    `;
                 }
             }
         }
 
-        // Display controls and Wakelocks
+        // =========================================================================
+        // 10. PRESERVED DISPLAY CONTROLS, SCREEN WAKELOCK & TV AUDIO INITIALIZATION
+        // =========================================================================
         let wakeLock = null;
         async function requestWakeLock() {
-            try { if ('wakeLock' in navigator) wakeLock = await navigator.wakeLock.request('screen'); } 
-            catch (err) { }
+            try {
+                if ('wakeLock' in navigator) {
+                    wakeLock = await navigator.wakeLock.request('screen');
+                }
+            } catch (err) {}
         }
 
-        document.addEventListener('DOMContentLoaded', () => {
+        window.onload = function () {
+            fitStageToViewport();
+            initBeachVideoReel();
+            initFlyingJetAnimation();
+            initBreezeCanvas();
             updateDashboard();
             setInterval(() => { updateDashboard(); }, REFRESH_INTERVAL_MS);
-            
+
+            // Preserved 2.5s auto-launch for TV WakeLock, Audio Heartbeat & Fullscreen
             setTimeout(() => {
                 requestWakeLock();
                 initTvKeepAlive();
@@ -574,13 +1732,20 @@
                     if (!document.fullscreenElement) {
                         document.documentElement.requestFullscreen().then(() => {
                             const fsBtn = document.getElementById('fullscreen-btn');
-                            if(fsBtn) fsBtn.classList.add('text-[#00F0FF]', 'bg-[#00F0FF]/10');
+                            if (fsBtn) fsBtn.classList.add('text-amber-200', 'border-amber-200/60');
+                            fitStageToViewport();
                         }).catch(() => {});
                     }
-                } catch(e) {}
+                } catch (e) {}
             }, 2500);
 
-            document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') requestWakeLock(); });
+            document.addEventListener('visibilitychange', () => {
+                if (document.visibilityState === 'visible') {
+                    requestWakeLock();
+                    initTvKeepAlive();
+                    fitStageToViewport();
+                }
+            });
 
             document.body.addEventListener('click', () => {
                 requestWakeLock();
@@ -588,24 +1753,44 @@
                 if (!document.fullscreenElement) {
                     document.documentElement.requestFullscreen().catch(() => {});
                     const fsBtn = document.getElementById('fullscreen-btn');
-                    if(fsBtn) fsBtn.classList.add('text-[#00F0FF]', 'bg-[#00F0FF]/10');
+                    if (fsBtn) fsBtn.classList.add('text-amber-200', 'border-amber-200/60');
                 }
             });
+
+            // Manual Beach Scene Switcher
+            const sceneBtn = document.getElementById('scene-switch-btn');
+            if (sceneBtn) {
+                sceneBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    initTvKeepAlive();
+                    playBeachScene(currentBeachIdx + 1);
+                });
+            }
+
+            const celebrateBtn = document.getElementById('celebrate-btn');
+            if (celebrateBtn) {
+                celebrateBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    initTvKeepAlive();
+                    launchCelebrationBurst();
+                });
+            }
 
             const fullscreenBtn = document.getElementById('fullscreen-btn');
             if (fullscreenBtn) {
                 fullscreenBtn.addEventListener('click', (e) => {
                     e.stopPropagation();
+                    initTvKeepAlive();
                     if (!document.fullscreenElement) {
                         document.documentElement.requestFullscreen().catch(() => {});
-                        fullscreenBtn.classList.add('text-[#00F0FF]', 'bg-[#00F0FF]/10');
+                        fullscreenBtn.classList.add('text-amber-200', 'border-amber-200/60');
                     } else {
                         document.exitFullscreen();
-                        fullscreenBtn.classList.remove('text-[#00F0FF]', 'bg-[#00F0FF]/10');
+                        fullscreenBtn.classList.remove('text-amber-200', 'border-amber-200/60');
                     }
                 });
             }
-        });
+        };
     </script>
 </body>
 </html>
