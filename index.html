@@ -54,17 +54,7 @@
         }
 
         /* =====================================================================
-           TROPICAL SUNSET FALLBACK GRADIENT (VISIBLE WHILE HD VIDEOS STREAM)
-           ===================================================================== */
-        .tropical-fallback-bg {
-            background:
-                radial-gradient(ellipse 80% 55% at 22% 18%, rgba(251, 191, 36, 0.34) 0%, rgba(251, 113, 133, 0.14) 45%, transparent 75%),
-                radial-gradient(ellipse 75% 60% at 80% 78%, rgba(20, 184, 166, 0.36) 0%, rgba(14, 116, 144, 0.18) 50%, transparent 80%),
-                linear-gradient(160deg, #0A2538 0%, #093244 45%, #0B1F2E 100%);
-        }
-
-        /* =====================================================================
-           DUAL CROSSFADING BEACH VIBE BACKGROUND VIDEOS
+           DUAL CROSSFADING BEACH VIBE BACKGROUND VIDEOS (TV HARDWARE DECODER)
            ===================================================================== */
         .beach-video-layer {
             position: fixed;
@@ -73,35 +63,19 @@
             height: 100%;
             object-fit: cover;
             object-position: center;
-            transition: opacity 2.2s ease-in-out;
+            transition: opacity 1.4s ease;
             pointer-events: none;
-            filter: saturate(1.16) contrast(1.04) brightness(0.92);
+            /* No CSS filter on <video> so Smart TVs stay on hardware overlay decoding */
+            transform: translate3d(0, 0, 0);
+            will-change: opacity;
         }
 
-        /* Warm Golden-Hour & Deep Lagoon Atmospheric Veil (Keeps beach clearly visible + text crisp) */
+        /* Warm Golden-Hour & Deep Lagoon Atmospheric Veil */
         .coastal-scrim {
             background:
-                radial-gradient(ellipse 75% 48% at 20% 8%, rgba(253, 186, 116, 0.22) 0%, transparent 65%),
-                radial-gradient(ellipse 70% 55% at 85% 92%, rgba(13, 148, 136, 0.22) 0%, transparent 65%),
-                linear-gradient(180deg, rgba(5, 22, 34, 0.56) 0%, rgba(4, 24, 38, 0.38) 46%, rgba(4, 18, 30, 0.68) 100%);
-        }
-
-        /* Gentle Tropical Breeze Swaying Palm Frond Silhouettes */
-        @keyframes palmBreezeLeft {
-            0%, 100% { transform: rotate(0deg) translateX(0px); }
-            50%      { transform: rotate(2.6deg) translateX(8px); }
-        }
-        @keyframes palmBreezeRight {
-            0%, 100% { transform: rotate(0deg) translateX(0px); }
-            50%      { transform: rotate(-2.8deg) translateX(-8px); }
-        }
-        .palm-sway-left {
-            transform-origin: top left;
-            animation: palmBreezeLeft 7.5s ease-in-out infinite;
-        }
-        .palm-sway-right {
-            transform-origin: top right;
-            animation: palmBreezeRight 8.5s ease-in-out infinite;
+                radial-gradient(ellipse 75% 48% at 20% 8%, rgba(253, 186, 116, 0.20) 0%, transparent 65%),
+                radial-gradient(ellipse 70% 55% at 85% 92%, rgba(13, 148, 136, 0.20) 0%, transparent 65%),
+                linear-gradient(180deg, rgba(5, 22, 34, 0.50) 0%, rgba(4, 24, 38, 0.34) 46%, rgba(4, 18, 30, 0.64) 100%);
         }
 
         /* =====================================================================
@@ -114,7 +88,7 @@
             width: 1920px;
             height: 1080px;
             transform-origin: center center;
-            transform: translate(-50%, -50%) scale(1);
+            transform: translate3d(-50%, -50%, 0) scale(1);
             will-change: transform;
             z-index: 10;
             padding: 22px 36px;
@@ -124,58 +98,41 @@
         }
 
         /* =====================================================================
-           CRYSTAL COASTAL GLASS SURFACES (TRANSLUCENT SO OCEAN SHINES THROUGH)
+           TV-OPTIMIZED COASTAL TRANSLUCENT SURFACES
+           Removed backdrop-filter blur over <video> (the #1 Smart TV lag cause)
            ===================================================================== */
         .resort-glass {
-            background: linear-gradient(150deg, rgba(7, 26, 40, 0.56) 0%, rgba(4, 17, 28, 0.70) 100%);
-            backdrop-filter: blur(18px) saturate(145%);
-            -webkit-backdrop-filter: blur(18px) saturate(145%);
+            background: linear-gradient(150deg, rgba(6, 25, 39, 0.76) 0%, rgba(4, 16, 27, 0.86) 100%);
             border: 1px solid rgba(255, 248, 232, 0.22);
             box-shadow:
-                0 18px 42px -14px rgba(2, 12, 20, 0.62),
-                inset 0 1px 0 rgba(255, 250, 235, 0.24);
+                0 12px 28px -10px rgba(2, 12, 20, 0.55),
+                inset 0 1px 0 rgba(255, 250, 235, 0.22);
         }
 
         .flight-ribbon-glass {
-            background: linear-gradient(90deg, rgba(6, 26, 40, 0.64) 0%, rgba(9, 41, 56, 0.52) 50%, rgba(22, 28, 38, 0.64) 100%);
-            backdrop-filter: blur(16px) saturate(150%);
-            -webkit-backdrop-filter: blur(16px) saturate(150%);
+            background: linear-gradient(90deg, rgba(6, 26, 40, 0.78) 0%, rgba(9, 41, 56, 0.72) 50%, rgba(18, 26, 38, 0.78) 100%);
             border: 1px solid rgba(253, 224, 150, 0.28);
             box-shadow:
-                0 14px 36px -12px rgba(2, 12, 20, 0.54),
-                inset 0 1px 0 rgba(255, 255, 255, 0.20);
+                0 10px 24px -10px rgba(2, 12, 20, 0.48),
+                inset 0 1px 0 rgba(255, 255, 255, 0.18);
         }
 
         /* =====================================================================
            TIERED CHAMPIONSHIP PODIUM ARCHITECTURE (#2 | #1 | #3 & #4 | #5)
            ===================================================================== */
-        @property --gold-angle {
-            syntax: '<angle>';
-            initial-value: 0deg;
-            inherits: false;
-        }
-        @keyframes rotateGoldBeam {
-            0%   { --gold-angle: 0deg; }
-            100% { --gold-angle: 360deg; }
-        }
-
-        /* Center #1 Elevated Champion Podium with Rotating Liquid-Gold Rim */
+        /* Center #1 Elevated Champion Podium (Static Luxury Gold Rim — Zero Repaints) */
         .podium-champ-shell {
             position: relative;
             border-radius: 34px;
             padding: 2px;
-            background: conic-gradient(
-                from var(--gold-angle),
-                rgba(254, 240, 138, 0.95) 0deg,
-                rgba(245, 158, 11, 0.55) 70deg,
-                rgba(45, 212, 191, 0.60) 160deg,
-                rgba(255, 255, 255, 0.25) 235deg,
-                rgba(253, 224, 71, 0.95) 360deg
+            background: linear-gradient(
+                135deg,
+                rgba(254, 240, 138, 0.95) 0%,
+                rgba(245, 158, 11, 0.65) 35%,
+                rgba(45, 212, 191, 0.68) 70%,
+                rgba(253, 224, 71, 0.95) 100%
             );
-            animation: rotateGoldBeam 8s linear infinite;
-            box-shadow:
-                0 32px 72px -18px rgba(2, 12, 22, 0.80),
-                0 0 65px -16px rgba(251, 191, 36, 0.42);
+            box-shadow: 0 22px 48px -14px rgba(2, 12, 22, 0.72);
         }
 
         .podium-champ-inner {
@@ -184,12 +141,10 @@
             height: 100%;
             border-radius: 32px;
             background:
-                radial-gradient(ellipse 90% 48% at 50% 0%, rgba(251, 191, 36, 0.28) 0%, rgba(251, 146, 60, 0.08) 46%, transparent 72%),
-                radial-gradient(ellipse 80% 40% at 50% 100%, rgba(45, 212, 191, 0.16) 0%, transparent 70%),
-                linear-gradient(175deg, rgba(10, 32, 47, 0.66) 0%, rgba(5, 19, 30, 0.80) 100%);
-            backdrop-filter: blur(22px) saturate(155%);
-            -webkit-backdrop-filter: blur(22px) saturate(155%);
-            box-shadow: inset 0 1.5px 0 rgba(255, 251, 235, 0.36);
+                radial-gradient(ellipse 90% 48% at 50% 0%, rgba(251, 191, 36, 0.24) 0%, rgba(251, 146, 60, 0.07) 46%, transparent 72%),
+                radial-gradient(ellipse 80% 40% at 50% 100%, rgba(45, 212, 191, 0.14) 0%, transparent 70%),
+                linear-gradient(175deg, rgba(8, 28, 43, 0.78) 0%, rgba(4, 17, 28, 0.88) 100%);
+            box-shadow: inset 0 1.5px 0 rgba(255, 251, 235, 0.32);
             overflow: hidden;
         }
 
@@ -197,13 +152,11 @@
         .podium-step-card {
             position: relative;
             border-radius: 30px;
-            background: linear-gradient(172deg, rgba(8, 29, 44, 0.58) 0%, rgba(4, 17, 28, 0.76) 100%);
-            backdrop-filter: blur(18px) saturate(150%);
-            -webkit-backdrop-filter: blur(18px) saturate(150%);
+            background: linear-gradient(172deg, rgba(7, 27, 42, 0.74) 0%, rgba(4, 16, 27, 0.86) 100%);
             border: 1px solid rgba(255, 248, 232, 0.22);
             box-shadow:
-                0 24px 54px -16px rgba(2, 12, 20, 0.72),
-                inset 0 1.5px 0 rgba(255, 255, 255, 0.24);
+                0 18px 38px -14px rgba(2, 12, 20, 0.64),
+                inset 0 1.5px 0 rgba(255, 255, 255, 0.22);
             overflow: hidden;
         }
 
@@ -211,13 +164,11 @@
         .tier2-card {
             position: relative;
             border-radius: 24px;
-            background: linear-gradient(145deg, rgba(8, 29, 44, 0.56) 0%, rgba(4, 17, 28, 0.74) 100%);
-            backdrop-filter: blur(16px) saturate(148%);
-            -webkit-backdrop-filter: blur(16px) saturate(148%);
+            background: linear-gradient(145deg, rgba(7, 27, 42, 0.74) 0%, rgba(4, 16, 27, 0.86) 100%);
             border: 1px solid rgba(255, 248, 232, 0.20);
             box-shadow:
-                0 18px 42px -14px rgba(2, 12, 20, 0.66),
-                inset 0 1px 0 rgba(255, 255, 255, 0.22);
+                0 14px 32px -12px rgba(2, 12, 20, 0.58),
+                inset 0 1px 0 rgba(255, 255, 255, 0.20);
             overflow: hidden;
         }
 
@@ -230,14 +181,6 @@
             pointer-events: none;
             user-select: none;
             letter-spacing: -0.04em;
-        }
-
-        @keyframes slowHaloSpin {
-            0%   { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-        .halo-spin {
-            animation: slowHaloSpin 20s linear infinite;
         }
 
         /* =====================================================================
@@ -255,7 +198,6 @@
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
-            filter: drop-shadow(0 6px 18px rgba(245, 158, 11, 0.35));
         }
 
         .avatar-photo {
@@ -267,68 +209,48 @@
         }
 
         /* =====================================================================
-           RESORT MOTION & SHIMMER ANIMATIONS
+           LIGHTWEIGHT GPU-ONLY ANIMATIONS (60FPS ON SMART TVS)
            ===================================================================== */
         @keyframes floatEnter {
-            0%   { opacity: 0; transform: translateY(18px); }
-            100% { opacity: 1; transform: translateY(0); }
+            0%   { opacity: 0; transform: translate3d(0, 14px, 0); }
+            100% { opacity: 1; transform: translate3d(0, 0, 0); }
         }
         .anim-enter {
-            animation: floatEnter 0.72s cubic-bezier(0.16, 1, 0.3, 1) backwards;
-        }
-
-        @keyframes sunlightSweep {
-            0%        { transform: translateX(-160%) skewX(-22deg); }
-            24%, 100% { transform: translateX(340%) skewX(-22deg); }
-        }
-        .sunlight-sheen {
-            position: absolute;
-            inset: 0;
-            width: 30%;
-            background: linear-gradient(90deg, transparent, rgba(255, 246, 214, 0.14), transparent);
-            animation: sunlightSweep 7s ease-in-out infinite;
-            pointer-events: none;
-        }
-
-        @keyframes waveShimmer {
-            0%   { transform: translateX(-120%); }
-            100% { transform: translateX(320%); }
-        }
-        .wave-bar::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            width: 34%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
-            animation: waveShimmer 2.8s ease-in-out infinite;
-        }
-
-        @keyframes gentleFloat {
-            0%, 100% { transform: translateY(0); }
-            50%      { transform: translateY(-4px); }
-        }
-        .float-bob {
-            animation: gentleFloat 2.8s ease-in-out infinite;
+            animation: floatEnter 0.55s cubic-bezier(0.16, 1, 0.3, 1) backwards;
         }
 
         @keyframes tickerRoll {
-            0%   { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
+            0%   { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(-50%, 0, 0); }
         }
         .ticker-track {
             display: flex;
             width: max-content;
-            animation: tickerRoll 36s linear infinite;
+            animation: tickerRoll 38s linear infinite;
             will-change: transform;
         }
 
         @keyframes bannerDrop {
-            0%        { opacity: 0; transform: translate(-50%, -140%); }
-            10%, 88%  { opacity: 1; transform: translate(-50%, 0); }
-            100%      { opacity: 0; transform: translate(-50%, -140%); }
+            0%        { opacity: 0; transform: translate3d(-50%, -140%, 0); }
+            10%, 88%  { opacity: 1; transform: translate3d(-50%, 0, 0); }
+            100%      { opacity: 0; transform: translate3d(-50%, -140%, 0); }
         }
         .lead-banner-active {
             animation: bannerDrop 6.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Hardware-Composited Flying Jet Overlay */
+        #flying-jet-el {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 48px;
+            height: 38px;
+            margin-left: -24px;
+            margin-top: -19px;
+            pointer-events: none;
+            will-change: transform, opacity;
+            transform: translate3d(28px, 56px, 0);
         }
     </style>
 </head>
@@ -341,20 +263,20 @@
          LIVE CROSSFADING THAILAND / TROPICAL BEACH VIBE BACKGROUND VIDEO ENGINE
          ========================================================================= -->
     <div id="beach-video-backdrop" class="fixed inset-0 z-0 overflow-hidden pointer-events-none">
-        <video id="beach-video-a" class="beach-video-layer opacity-100" autoplay muted loop playsinline preload="auto"></video>
-        <video id="beach-video-b" class="beach-video-layer opacity-0" autoplay muted loop playsinline preload="auto"></video>
+        <video id="beach-video-a" class="beach-video-layer opacity-100" autoplay muted loop playsinline preload="metadata"></video>
+        <video id="beach-video-b" class="beach-video-layer opacity-0" autoplay muted loop playsinline preload="none"></video>
 
         <!-- Golden-Hour & Turquoise Lagoon Scrim -->
         <div class="coastal-scrim absolute inset-0"></div>
 
-        <!-- Gentle Swaying Tropical Palm Silhouettes in Upper Corners -->
-        <svg class="palm-sway-left absolute -top-[20px] -left-[20px] w-[34vw] max-w-[540px] opacity-[0.22]" viewBox="0 0 400 260" fill="none">
+        <!-- Static Tropical Palm Silhouettes in Upper Corners (Zero GPU Repaint Cost) -->
+        <svg class="absolute -top-[20px] -left-[20px] w-[32vw] max-w-[500px] opacity-[0.20]" viewBox="0 0 400 260" fill="none">
             <path d="M-10,10 C90,22 185,55 295,125 C220,75 135,52 45,45 Z" fill="#03131E"/>
             <path d="M-10,0 C110,-8 235,12 365,68 C265,36 160,26 40,26 Z" fill="#03131E"/>
             <path d="M-10,25 C70,60 140,122 215,220 C162,145 100,92 18,62 Z" fill="#03131E"/>
             <path d="M5,42 C52,96 92,165 128,255 C96,178 60,120 12,78 Z" fill="#03131E"/>
         </svg>
-        <svg class="palm-sway-right absolute -top-[20px] -right-[20px] w-[34vw] max-w-[540px] opacity-[0.22]" viewBox="0 0 400 260" fill="none">
+        <svg class="absolute -top-[20px] -right-[20px] w-[32vw] max-w-[500px] opacity-[0.20]" viewBox="0 0 400 260" fill="none">
             <path d="M410,10 C310,22 215,55 105,125 C180,75 265,52 355,45 Z" fill="#03131E"/>
             <path d="M410,0 C290,-8 165,12 35,68 C135,36 240,26 360,26 Z" fill="#03131E"/>
             <path d="M410,25 C330,60 260,122 185,220 C238,145 300,92 382,62 Z" fill="#03131E"/>
@@ -362,11 +284,8 @@
         </svg>
     </div>
 
-    <!-- SUNLIT OCEAN BREEZE PARTICLES CANVAS -->
-    <canvas id="breeze-canvas" class="fixed inset-0 z-[1] pointer-events-none w-full h-full"></canvas>
-
-    <!-- CELEBRATION CONFETTI CANVAS -->
-    <canvas id="confetti-canvas" class="fixed inset-0 z-50 pointer-events-none w-full h-full"></canvas>
+    <!-- CELEBRATION CONFETTI CANVAS (HIDDEN & IDLE WHEN NOT CELEBRATING) -->
+    <canvas id="confetti-canvas" class="hidden fixed inset-0 z-50 pointer-events-none w-full h-full"></canvas>
 
     <!-- =========================================================================
          LOCKED 1920x1080 BROADCAST STAGE (SCALES PROPORTIONALLY — ZERO OVERFLOW)
@@ -418,10 +337,7 @@
                         </span>
                     </div>
                     <div class="flex items-center gap-[8px] mt-[4px]">
-                        <span class="relative flex h-[7px] w-[7px] shrink-0">
-                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-300 opacity-75"></span>
-                            <span class="relative inline-flex rounded-full h-[7px] w-[7px] bg-teal-300"></span>
-                        </span>
+                        <span class="inline-flex rounded-full h-[7px] w-[7px] bg-teal-300 shrink-0 shadow-[0_0_8px_#5EEAD4]"></span>
                         <span id="sync-status"
                               class="font-mono font-semibold text-[11px] uppercase tracking-[0.16em] text-teal-100/85 whitespace-nowrap">
                             ROAD TO BANGKOK • LIVE ENTERPRISE SYNC
@@ -465,56 +381,55 @@
 
                 <div class="h-[40px] px-[11px] rounded-[11px] bg-emerald-400/15 border border-emerald-300/35 flex items-center gap-[6px]"
                      title="TV Keep-Awake Audio Heartbeat Active">
-                    <span class="w-[7px] h-[7px] rounded-full bg-emerald-300 animate-pulse"></span>
+                    <span class="w-[7px] h-[7px] rounded-full bg-emerald-300"></span>
                     <span class="font-mono font-bold text-[10.5px] tracking-[0.12em] uppercase text-emerald-200 whitespace-nowrap">
                         TV AWAKE
                     </span>
                 </div>
 
-                <div class="text-right leading-none min-w-[112px] pl-[4px]">
-                    <div id="live-clock" class="font-mono font-extrabold text-[20px] text-white tabular-nums whitespace-nowrap">00:00 AM</div>
-                    <div id="live-date" class="font-semibold text-[10.5px] uppercase tracking-[0.14em] text-amber-100/70 mt-[3px] whitespace-nowrap">Loading...</div>
+                <!-- Live Clock & Date -->
+                <div class="h-[48px] px-[14px] rounded-[12px] bg-white/[0.06] border border-white/15 flex flex-col justify-center items-end min-w-[122px]">
+                    <div id="live-clock" class="font-mono font-extrabold text-[17px] leading-none text-white tabular-nums whitespace-nowrap">00:00 AM</div>
+                    <div id="live-date" class="font-mono font-semibold text-[10px] uppercase tracking-[0.12em] text-amber-100/70 mt-[3px] whitespace-nowrap">Loading...</div>
                 </div>
 
-                <button id="celebrate-btn" title="Celebrate Winner"
-                        class="w-[40px] h-[40px] rounded-[11px] bg-amber-300/20 hover:bg-amber-300/35 border border-amber-200/45 active:scale-95 transition-all flex items-center justify-center text-amber-200 shrink-0 cursor-pointer">
-                    <svg class="w-[19px] h-[19px]" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94A5.01 5.01 0 0011 15.9V19H7v2h10v-2h-4v-3.1a5.01 5.01 0 003.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"/>
-                    </svg>
+                <!-- Celebration Burst Trigger -->
+                <button id="celebrate-btn" title="Celebrate Leader"
+                        class="w-[40px] h-[40px] rounded-[11px] bg-amber-300/15 hover:bg-amber-300/30 border border-amber-200/40 active:scale-95 transition-all flex items-center justify-center text-[17px] cursor-pointer shrink-0">
+                    🏆
                 </button>
 
-                <button id="fullscreen-btn" title="Toggle Fullscreen TV Mode"
-                        class="w-[40px] h-[40px] rounded-[11px] bg-white/[0.08] hover:bg-white/[0.18] border border-white/20 hover:border-amber-200/55 active:scale-95 transition-all flex items-center justify-center text-white shrink-0 cursor-pointer">
-                    <svg class="w-[19px] h-[19px]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l5-5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path>
+                <!-- Fullscreen Toggle -->
+                <button id="fullscreen-btn" title="Toggle Fullscreen"
+                        class="w-[40px] h-[40px] rounded-[11px] bg-white/[0.07] hover:bg-white/[0.16] border border-white/20 text-white/80 hover:text-white active:scale-95 transition-all flex items-center justify-center cursor-pointer shrink-0">
+                    <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                              d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path>
                     </svg>
                 </button>
             </div>
         </header>
 
         <!-- =====================================================================
-             ROW 2: LIVE ANIMATED BENGALURU (BLR) ✈ BANGKOK (BKK) FLIGHT TRACKER
-             Dimensions: 1848px x 84px
+             ROW 2: LIVE ANIMATED BENGALURU (BLR) -> BANGKOK (BKK) FLIGHT TRACKER (1848px x 84px)
              ===================================================================== -->
-        <section class="flight-ribbon-glass w-full h-[84px] rounded-[20px] px-[28px] flex items-center justify-between gap-[24px] shrink-0 relative overflow-hidden">
-            <div class="absolute bottom-0 inset-x-[8%] h-[1.5px] bg-gradient-to-r from-teal-300/60 via-amber-200/75 to-rose-300/60"></div>
-
+        <section class="flight-ribbon-glass w-full h-[84px] rounded-[20px] px-[24px] flex items-center justify-between gap-[20px] shrink-0 relative overflow-hidden">
             <!-- Departure: BENGALURU (BLR) -->
             <div class="flex items-center gap-[14px] w-[264px] shrink-0">
-                <div class="w-[50px] h-[50px] rounded-[14px] bg-teal-400/20 border border-teal-200/45 flex flex-col items-center justify-center shrink-0 shadow-lg">
+                <div class="w-[50px] h-[50px] rounded-[14px] bg-gradient-to-br from-teal-300/30 to-sky-400/25 border border-teal-200/55 flex flex-col items-center justify-center shrink-0 shadow-lg">
                     <span class="font-mono font-extrabold text-[17px] leading-none text-teal-100">BLR</span>
-                    <span class="font-mono font-bold text-[8.5px] uppercase tracking-wider text-teal-200/80 mt-[2px]">IND</span>
+                    <span class="font-mono font-bold text-[8.5px] uppercase tracking-wider text-teal-200/85 mt-[2px]">IND</span>
                 </div>
                 <div class="leading-tight">
-                    <div class="font-mono font-bold text-[10px] uppercase tracking-[0.18em] text-teal-200/85">DEPARTURE</div>
+                    <div class="font-mono font-bold text-[10px] uppercase tracking-[0.18em] text-teal-200/90">DEPARTURE</div>
                     <div class="font-bold text-[20px] text-white tracking-tight mt-[1px]">Bengaluru</div>
-                    <div class="font-mono text-[10.5px] text-slate-300/80">Kempegowda Intl • 3H 45M</div>
+                    <div class="font-mono text-[10.5px] text-teal-100/75">Kempegowda Intl • India 🇮🇳</div>
                 </div>
             </div>
 
-            <!-- Live Flying Jet Flight Arc -->
+            <!-- Live Flying Jet Flight Arc (1:1 Locked 1120x74 Container for Pure GPU Compositing) -->
             <div class="flex-1 h-full relative flex flex-col items-center justify-center min-w-0">
-                <div class="absolute top-[6px] left-1/2 -translate-x-1/2 z-10 px-[15px] py-[2px] rounded-full bg-[#061C2B]/80 border border-amber-200/35 flex items-center gap-[9px] shadow-md">
+                <div class="absolute top-[6px] left-1/2 -translate-x-1/2 z-10 px-[15px] py-[2px] rounded-full bg-[#061C2B]/90 border border-amber-200/35 flex items-center gap-[9px]">
                     <span class="font-mono font-bold text-[10.5px] uppercase tracking-[0.16em] text-teal-200">NON-STOP FLIGHT</span>
                     <span class="text-amber-200/40">•</span>
                     <span id="flight-passenger-tag" class="font-mono font-extrabold text-[11.5px] uppercase tracking-[0.14em] text-amber-200 whitespace-nowrap">
@@ -524,73 +439,61 @@
                     <span class="font-mono font-bold text-[10.5px] uppercase tracking-[0.14em] text-rose-200 whitespace-nowrap">2,489 KM</span>
                 </div>
 
-                <!-- Interactive Real-Time Flying Airplane SVG -->
-                <svg id="live-flight-svg" class="w-full h-[74px] mt-[10px] overflow-visible" viewBox="0 0 1120 74" fill="none">
-                    <defs>
-                        <linearGradient id="contrailGrad" x1="0" y1="0" x2="1120" y2="0" gradientUnits="userSpaceOnUse">
-                            <stop offset="0%" stop-color="#2DD4BF"/>
-                            <stop offset="52%" stop-color="#FDE047"/>
-                            <stop offset="100%" stop-color="#FB7185"/>
-                        </linearGradient>
-                        <filter id="jetGlow" x="-40%" y="-40%" width="180%" height="180%">
-                            <feGaussianBlur stdDeviation="3.5" result="blur"/>
-                            <feMerge>
-                                <feMergeNode in="blur"/>
-                                <feMergeNode in="SourceGraphic"/>
-                            </feMerge>
-                        </filter>
-                    </defs>
+                <!-- Static Flight Path SVG (Zero Per-Frame SVG Repaints) + GPU-Composited Flying Jet -->
+                <div class="relative w-[1120px] h-[74px] mt-[10px] shrink-0">
+                    <svg id="live-flight-svg" class="w-[1120px] h-[74px] block overflow-visible" viewBox="0 0 1120 74" fill="none">
+                        <defs>
+                            <linearGradient id="contrailGrad" x1="0" y1="0" x2="1120" y2="0" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#2DD4BF"/>
+                                <stop offset="52%" stop-color="#FDE047"/>
+                                <stop offset="100%" stop-color="#FB7185"/>
+                            </linearGradient>
+                        </defs>
 
-                    <!-- Faint Soft Cloud Wisps Along Route -->
-                    <g opacity="0.22" fill="#FFFDF5">
-                        <ellipse cx="265" cy="48" rx="34" ry="8"/>
-                        <ellipse cx="285" cy="44" rx="22" ry="7"/>
-                        <ellipse cx="560" cy="54" rx="44" ry="9"/>
-                        <ellipse cx="585" cy="49" rx="26" ry="7"/>
-                        <ellipse cx="865" cy="46" rx="36" ry="8"/>
-                        <ellipse cx="888" cy="42" rx="22" ry="6"/>
-                    </g>
+                        <!-- Faint Soft Cloud Wisps Along Route -->
+                        <g opacity="0.20" fill="#FFFDF5">
+                            <ellipse cx="265" cy="48" rx="34" ry="8"/>
+                            <ellipse cx="285" cy="44" rx="22" ry="7"/>
+                            <ellipse cx="560" cy="54" rx="44" ry="9"/>
+                            <ellipse cx="585" cy="49" rx="26" ry="7"/>
+                            <ellipse cx="865" cy="46" rx="36" ry="8"/>
+                            <ellipse cx="888" cy="42" rx="22" ry="6"/>
+                        </g>
 
-                    <!-- Full Dashed Guide Arc (BLR to BKK) -->
-                    <path id="flight-guide-path"
-                          d="M 28 56 Q 560 -20 1092 56"
-                          stroke="rgba(255, 248, 224, 0.24)"
-                          stroke-width="2"
-                          stroke-dasharray="6 7"
-                          stroke-linecap="round"
-                          fill="none"/>
+                        <!-- Full Luminous Gradient Route Arc (BLR to BKK) -->
+                        <path d="M 28 56 Q 560 -20 1092 56"
+                              stroke="url(#contrailGrad)"
+                              stroke-width="2.5"
+                              stroke-dasharray="8 8"
+                              stroke-linecap="round"
+                              opacity="0.72"
+                              fill="none"/>
 
-                    <!-- Glowing Active Contrail Following Directly Behind the Flying Jet -->
-                    <path id="flight-contrail-path"
-                          d="M 28 56 Q 560 -20 1092 56"
-                          stroke="url(#contrailGrad)"
-                          stroke-width="3.5"
-                          stroke-linecap="round"
-                          fill="none"
-                          filter="url(#jetGlow)"/>
+                        <!-- Departure & Destination Beacon Nodes -->
+                        <circle cx="28" cy="56" r="10" fill="rgba(45, 212, 191, 0.22)"/>
+                        <circle cx="28" cy="56" r="5" fill="#2DD4BF"/>
+                        <circle cx="1092" cy="56" r="11" fill="rgba(253, 224, 71, 0.25)"/>
+                        <circle cx="1092" cy="56" r="5.5" fill="#FDE047"/>
 
-                    <!-- Departure & Destination Beacon Nodes -->
-                    <circle cx="28" cy="56" r="10" fill="rgba(45, 212, 191, 0.22)"/>
-                    <circle cx="28" cy="56" r="5" fill="#2DD4BF"/>
-                    <circle cx="1092" cy="56" r="11" fill="rgba(253, 224, 71, 0.25)"/>
-                    <circle cx="1092" cy="56" r="5.5" fill="#FDE047"/>
+                        <!-- Mid-Route Label -->
+                        <text x="560" y="69" text-anchor="middle" fill="rgba(255,248,225,0.55)" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" letter-spacing="3">
+                            OVER THE BAY OF BENGAL • THAILAND BEACH BOUND
+                        </text>
+                    </svg>
 
-                    <!-- Mid-Route Label -->
-                    <text x="560" y="69" text-anchor="middle" fill="rgba(255,248,225,0.52)" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" letter-spacing="3">
-                        OVER THE BAY OF BENGAL • THAILAND BEACH BOUND
-                    </text>
-
-                    <!-- THE FLYING WIDE-BODY AIRPLANE (Positioned & Rotated Smoothly by JS 60fps) -->
-                    <g id="flying-jet" transform="translate(28, 56)" filter="url(#jetGlow)">
-                        <!-- Soft Engine Exhaust Halo -->
-                        <ellipse cx="-18" cy="0" rx="14" ry="4" fill="rgba(253, 224, 71, 0.45)"/>
-                        <!-- Crisp Top-Down Commercial Jet Silhouette Pointing +X (Right) -->
-                        <path d="M 22 0 C 18 -2.8 11 -3.2 4 -3.2 L -4 -17.5 L -9.5 -17.5 L -5.5 -3.2 L -14 -2.5 L -18.5 -8.5 L -22 -8.5 L -19.5 0 L -22 8.5 L -18.5 8.5 L -14 2.5 L -5.5 3.2 L -9.5 17.5 L -4 17.5 L 4 3.2 C 11 3.2 18 2.8 22 0 Z"
-                              fill="#FFFDF5"
-                              stroke="#FDE047"
-                              stroke-width="0.9"/>
-                    </g>
-                </svg>
+                    <!-- Pure GPU-Composited Flying Airplane (Moves via translate3d + rotate, Zero SVG Filter Lag) -->
+                    <div id="flying-jet-el">
+                        <svg width="48" height="38" viewBox="-26 -19 50 38" fill="none">
+                            <!-- Clean Tapered Contrail Wake Behind Jet -->
+                            <ellipse cx="-16" cy="0" rx="11" ry="3.2" fill="rgba(253, 224, 71, 0.42)"/>
+                            <!-- Crisp Wide-Body Commercial Jet Silhouette -->
+                            <path d="M 22 0 C 18 -2.8 11 -3.2 4 -3.2 L -4 -17.5 L -9.5 -17.5 L -5.5 -3.2 L -14 -2.5 L -18.5 -8.5 L -22 -8.5 L -19.5 0 L -22 8.5 L -18.5 8.5 L -14 2.5 L -5.5 3.2 L -9.5 17.5 L -4 17.5 L 4 3.2 C 11 3.2 18 2.8 22 0 Z"
+                                  fill="#FFFDF5"
+                                  stroke="#FDE047"
+                                  stroke-width="0.9"/>
+                        </svg>
+                    </div>
+                </div>
             </div>
 
             <!-- Arrival: BANGKOK & BEACHES (BKK) -->
@@ -615,7 +518,7 @@
         <main class="w-full h-[778px] flex flex-col gap-[20px] relative shrink-0">
 
             <!-- Initial Data Sync Overlay -->
-            <div id="loader" class="absolute inset-0 flex flex-col items-center justify-center z-40 rounded-[28px] bg-[#061A26]/92 backdrop-blur-xl transition-opacity duration-700">
+            <div id="loader" class="absolute inset-0 flex flex-col items-center justify-center z-40 rounded-[28px] bg-[#061A26]/95 transition-opacity duration-500">
                 <div class="relative w-[74px] h-[74px] mb-[20px]">
                     <div class="absolute inset-0 rounded-full border-[3px] border-white/15"></div>
                     <div class="absolute inset-0 rounded-full border-[3px] border-t-amber-300 border-r-teal-300 border-b-rose-300 animate-spin"></div>
@@ -665,7 +568,7 @@
             const vw = window.innerWidth;
             const vh = window.innerHeight;
             const scale = Math.min(vw / 1920, vh / 1080);
-            stage.style.transform = `translate(-50%, -50%) scale(${scale})`;
+            stage.style.transform = `translate3d(-50%, -50%, 0) scale(${scale})`;
         }
 
         fitStageToViewport();
@@ -677,13 +580,9 @@
         });
 
         // =========================================================================
-        // 1. REAL TROPICAL BEACH & OCEAN BREEZE HD VIDEO REEL (DUAL CROSSFADE)
+        // 1. TV-OPTIMIZED 720P TROPICAL BEACH VIDEO REEL (SINGLE ACTIVE DECODER)
         // =========================================================================
         const BEACH_VIDEO_REEL = [
-            {
-                title: 'TROPICAL SHORE',
-                url: 'https://cdn.coverr.co/videos/coverr-a-panoramic-view-of-a-beach-9962/1080p.mp4'
-            },
             {
                 title: 'SUNSET OCEAN FLIGHT',
                 url: 'https://assets.mixkit.co/videos/44370/44370-720.mp4'
@@ -705,6 +604,7 @@
         let currentBeachIdx = 0;
         let activeVideoSlot = 'a';
         let beachCycleTimer = null;
+        let cleanupOutgoingTimer = null;
 
         function playBeachScene(index) {
             const vidA = document.getElementById('beach-video-a');
@@ -732,11 +632,21 @@
                 outgoing.classList.add('opacity-0');
                 activeVideoSlot = activeVideoSlot === 'a' ? 'b' : 'a';
                 if (labelEl) labelEl.innerText = scene.title;
+
+                // CRITICAL TV FIX: Pause & release the outgoing video immediately after crossfade
+                // so the Smart TV NEVER decodes two video streams simultaneously!
+                if (cleanupOutgoingTimer) clearTimeout(cleanupOutgoingTimer);
+                cleanupOutgoingTimer = setTimeout(() => {
+                    try {
+                        outgoing.pause();
+                        outgoing.removeAttribute('src');
+                        outgoing.load();
+                    } catch (e) {}
+                }, 1600);
             };
 
             const onError = () => {
                 incoming.removeEventListener('error', onError);
-                // Seamlessly skip to next working beach clip without blanking
                 setTimeout(() => playBeachScene(currentBeachIdx + 1), 1500);
             };
 
@@ -762,35 +672,27 @@
                 playBeachScene(1);
             }, { once: true });
 
-            // Crossfade to a fresh coastal beach angle every 24 seconds
+            // Crossfade smoothly every 35 seconds to keep TV hardware cool
             beachCycleTimer = setInterval(() => {
                 playBeachScene(currentBeachIdx + 1);
-            }, 24000);
+            }, 35000);
         }
 
         // =========================================================================
-        // 2. LIVE 60FPS ANIMATED BENGALURU (BLR) -> BANGKOK (BKK) FLYING JET
-        //    Uses exact Quadratic Bezier interpolation + tangent rotation so it
-        //    flies smoothly across EVERY browser and Smart TV!
+        // 2. PURE GPU-COMPOSITED BENGALURU (BLR) -> BANGKOK (BKK) FLYING JET
+        //    Moves an isolated HTML layer via translate3d + rotate (Zero SVG Repaints!)
         // =========================================================================
         function initFlyingJetAnimation() {
-            const jetEl = document.getElementById('flying-jet');
-            const contrailEl = document.getElementById('flight-contrail-path');
-            if (!jetEl || !contrailEl) return;
+            const jetEl = document.getElementById('flying-jet-el');
+            if (!jetEl) return;
 
             // Exact curve control points matching <path d="M 28 56 Q 560 -20 1092 56">
             const p0 = { x: 28,   y: 56  };
             const p1 = { x: 560,  y: -20 };
             const p2 = { x: 1092, y: 56  };
 
-            let pathLength = 1080;
-            try {
-                pathLength = contrailEl.getTotalLength();
-                contrailEl.style.strokeDasharray = `${pathLength}`;
-            } catch (e) {}
-
-            const FLIGHT_DURATION_MS = 9000;  // Smooth 9-second cruise BLR -> BKK
-            const HOLD_PAUSE_MS = 1400;       // Brief touch-down glow at Bangkok before next takeoff
+            const FLIGHT_DURATION_MS = 9500;  // Smooth cruise BLR -> BKK
+            const HOLD_PAUSE_MS = 1400;       // Brief touch-down at Bangkok before next takeoff
             const CYCLE_MS = FLIGHT_DURATION_MS + HOLD_PAUSE_MS;
 
             let startTime = null;
@@ -799,23 +701,19 @@
                 if (!startTime) startTime = ts;
                 const elapsed = (ts - startTime) % CYCLE_MS;
 
-                let rawT = Math.min(1, elapsed / FLIGHT_DURATION_MS);
-                // Smooth takeoff & gentle descent easing
+                const rawT = Math.min(1, elapsed / FLIGHT_DURATION_MS);
                 const t = rawT < 0.5
                     ? 2 * rawT * rawT
                     : 1 - Math.pow(-2 * rawT + 2, 2) / 2;
 
-                // Quadratic Bezier Position
                 const oneMinusT = 1 - t;
                 const x = (oneMinusT * oneMinusT * p0.x) + (2 * oneMinusT * t * p1.x) + (t * t * p2.x);
                 const y = (oneMinusT * oneMinusT * p0.y) + (2 * oneMinusT * t * p1.y) + (t * t * p2.y);
 
-                // Exact Curve Tangent for Realistic Pitch Angle
                 const dx = 2 * oneMinusT * (p1.x - p0.x) + 2 * t * (p2.x - p1.x);
                 const dy = 2 * oneMinusT * (p1.y - p0.y) + 2 * t * (p2.y - p1.y);
                 const angleDeg = Math.atan2(dy, dx) * (180 / Math.PI);
 
-                // Fade gently at very end of landing hold
                 let opacity = 1;
                 if (elapsed > FLIGHT_DURATION_MS) {
                     const fadeProgress = (elapsed - FLIGHT_DURATION_MS) / HOLD_PAUSE_MS;
@@ -824,12 +722,9 @@
                     opacity = rawT / 0.06;
                 }
 
-                jetEl.setAttribute('transform', `translate(${x.toFixed(2)}, ${y.toFixed(2)}) rotate(${angleDeg.toFixed(2)})`);
-                jetEl.style.opacity = opacity.toFixed(3);
-
-                // Contrail grows seamlessly right behind the flying jet
-                contrailEl.style.strokeDashoffset = `${(pathLength * (1 - t)).toFixed(2)}`;
-                contrailEl.style.opacity = (opacity * 0.92).toFixed(3);
+                // Pure GPU compositor transform — zero layout or SVG repaint!
+                jetEl.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${angleDeg.toFixed(1)}deg)`;
+                jetEl.style.opacity = opacity.toFixed(2);
 
                 requestAnimationFrame(animateFlight);
             }
@@ -838,62 +733,7 @@
         }
 
         // =========================================================================
-        // 3. WARM SUNLIT OCEAN BREEZE SPARKLE PARTICLES (LIGHTWEIGHT 60FPS)
-        // =========================================================================
-        function initBreezeCanvas() {
-            const canvas = document.getElementById('breeze-canvas');
-            if (!canvas) return;
-            const ctx = canvas.getContext('2d');
-            let width = 0, height = 0;
-
-            function resize() {
-                width = canvas.width = window.innerWidth;
-                height = canvas.height = window.innerHeight;
-            }
-            resize();
-            window.addEventListener('resize', resize);
-
-            const tones = [
-                '254, 243, 199', // Warm Sunlight
-                '253, 224, 71',  // Golden Sand
-                '153, 246, 228', // Sea Foam Turquoise
-                '254, 205, 211'  // Sunset Coral
-            ];
-
-            const motes = Array.from({ length: 42 }, () => ({
-                x: Math.random() * width,
-                y: Math.random() * height,
-                r: 1.2 + Math.random() * 2.4,
-                vx: 0.25 + Math.random() * 0.45, // Drifting gently with the ocean breeze
-                vy: -0.10 - Math.random() * 0.22,
-                phase: Math.random() * Math.PI * 2,
-                alpha: 0.14 + Math.random() * 0.34,
-                rgb: tones[Math.floor(Math.random() * tones.length)]
-            }));
-
-            function render() {
-                ctx.clearRect(0, 0, width, height);
-                for (const m of motes) {
-                    m.x += m.vx;
-                    m.y += m.vy + Math.sin(m.phase) * 0.14;
-                    m.phase += 0.016;
-
-                    if (m.x > width + 12) { m.x = -12; m.y = Math.random() * height; }
-                    if (m.y < -12) { m.y = height + 12; m.x = Math.random() * width; }
-
-                    const a = m.alpha * (0.55 + 0.45 * Math.sin(m.phase * 1.4));
-                    ctx.beginPath();
-                    ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
-                    ctx.fillStyle = `rgba(${m.rgb}, ${a})`;
-                    ctx.fill();
-                }
-                requestAnimationFrame(render);
-            }
-            requestAnimationFrame(render);
-        }
-
-        // =========================================================================
-        // 4. CELEBRATION CONFETTI BURST (ON NEW #1 OR TROPHY CLICK)
+        // 3. ON-DEMAND CELEBRATION CONFETTI BURST (HIDDEN & 0% CPU WHEN IDLE)
         // =========================================================================
         let confettiPieces = [];
         let confettiRunning = false;
@@ -901,32 +741,35 @@
         function launchCelebrationBurst() {
             const canvas = document.getElementById('confetti-canvas');
             if (!canvas) return;
+            canvas.classList.remove('hidden');
+
             const ctx = canvas.getContext('2d');
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
+            // Cap internal buffer to 960x540 so even 4K Smart TVs render confetti effortlessly
+            canvas.width = 960;
+            canvas.height = 540;
 
             const palette = ['#FDE047', '#F59E0B', '#2DD4BF', '#FB7185', '#38BDF8', '#FFFBEB'];
             const origins = [
-                { x: canvas.width * 0.28, y: canvas.height * 0.44 },
-                { x: canvas.width * 0.50, y: canvas.height * 0.30 },
-                { x: canvas.width * 0.74, y: canvas.height * 0.44 }
+                { x: 480, y: 170 },
+                { x: 260, y: 240 },
+                { x: 700, y: 240 }
             ];
 
             origins.forEach((origin, idx) => {
-                const count = idx === 0 ? 80 : 42;
+                const count = idx === 0 ? 48 : 26;
                 for (let i = 0; i < count; i++) {
                     const angle = Math.random() * Math.PI * 2;
-                    const speed = 3.5 + Math.random() * 11;
+                    const speed = 2.4 + Math.random() * 6.5;
                     confettiPieces.push({
                         x: origin.x,
                         y: origin.y,
                         vx: Math.cos(angle) * speed,
-                        vy: Math.sin(angle) * speed - 4.5,
-                        w: 6 + Math.random() * 7,
-                        h: 3.5 + Math.random() * 4,
+                        vy: Math.sin(angle) * speed - 3.2,
+                        w: 4 + Math.random() * 4.5,
+                        h: 2.5 + Math.random() * 2.5,
                         color: palette[Math.floor(Math.random() * palette.length)],
                         rot: Math.random() * Math.PI * 2,
-                        vRot: (Math.random() - 0.5) * 0.24,
+                        vRot: (Math.random() - 0.5) * 0.22,
                         life: 1.0
                     });
                 }
@@ -937,15 +780,15 @@
 
             function step() {
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
-                confettiPieces = confettiPieces.filter(p => p.life > 0.02);
+                confettiPieces = confettiPieces.filter(p => p.life > 0.03);
 
                 for (const p of confettiPieces) {
                     p.x += p.vx;
                     p.y += p.vy;
-                    p.vy += 0.22;
+                    p.vy += 0.16;
                     p.vx *= 0.985;
                     p.rot += p.vRot;
-                    p.life -= 0.011;
+                    p.life -= 0.014;
 
                     ctx.save();
                     ctx.translate(p.x, p.y);
@@ -960,6 +803,7 @@
                     requestAnimationFrame(step);
                 } else {
                     ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    canvas.classList.add('hidden');
                     confettiRunning = false;
                 }
             }
@@ -1127,13 +971,20 @@
 
         function animateValue(element, start, end, duration, symbolClass) {
             let startTimestamp = null;
+            let lastUpdate = 0;
             const step = (timestamp) => {
                 if (!document.contains(element)) return;
                 if (!startTimestamp) startTimestamp = timestamp;
                 const progress = Math.min((timestamp - startTimestamp) / duration, 1);
-                const easeOut = 1 - Math.pow(1 - progress, 5);
-                const currentVal = Math.floor(easeOut * (end - start) + start);
-                element.innerHTML = formatRupees(currentVal, symbolClass);
+
+                // Throttle DOM text updates to ~25fps so Smart TV video stays silky smooth
+                if (progress >= 1 || timestamp - lastUpdate >= 40) {
+                    lastUpdate = timestamp;
+                    const easeOut = 1 - Math.pow(1 - progress, 4);
+                    const currentVal = Math.floor(easeOut * (end - start) + start);
+                    element.innerHTML = formatRupees(currentVal, symbolClass);
+                }
+
                 if (progress < 1) {
                     window.requestAnimationFrame(step);
                 } else {
@@ -1231,15 +1082,14 @@
             return `
                 <article class="podium-champ-shell w-[680px] h-[556px] shrink-0 anim-enter">
                     <div class="podium-champ-inner px-[34px] pt-[24px] pb-[24px] flex flex-col items-center justify-between text-center">
-                        <div class="sunlight-sheen"></div>
 
                         <!-- Etched Architectural Numeral Watermark -->
                         <div class="rank-watermark top-[-16px] left-[22px] text-[158px] text-amber-200/[0.06]">01</div>
 
                         <!-- 1. Clean Top Crown Crest -->
                         <div class="w-full flex items-center justify-between relative z-10 shrink-0">
-                            <div class="inline-flex items-center gap-[9px] px-[18px] py-[7px] rounded-full bg-gradient-to-r from-amber-300 via-yellow-100 to-amber-400 text-slate-950 font-mono font-extrabold text-[13.5px] uppercase tracking-[0.16em] shadow-[0_8px_26px_rgba(251,191,36,0.42)]">
-                                <span class="float-bob inline-block text-[16px] leading-none">👑</span>
+                            <div class="inline-flex items-center gap-[9px] px-[18px] py-[7px] rounded-full bg-gradient-to-r from-amber-300 via-yellow-100 to-amber-400 text-slate-950 font-mono font-extrabold text-[13.5px] uppercase tracking-[0.16em] shadow-md">
+                                <span class="inline-block text-[16px] leading-none">👑</span>
                                 <span>1ST PLACE • LEADER</span>
                             </div>
 
@@ -1248,12 +1098,10 @@
                             </span>
                         </div>
 
-                        <!-- 2. Hero Circular Studio Portrait with Orbiting Gold Halo (214px) -->
+                        <!-- 2. Hero Circular Studio Portrait with Gold Orbital Ring (214px) -->
                         <div class="relative w-[218px] h-[218px] flex items-center justify-center shrink-0 z-10">
-                            <!-- Ambient Sunlit Aura -->
-                            <div class="absolute inset-[-14px] rounded-full bg-amber-300/20 blur-[26px] pointer-events-none"></div>
-                            <!-- Rotating Dashed Gold Orbital Ring -->
-                            <svg class="halo-spin absolute inset-[-10px] w-[238px] h-[238px] pointer-events-none" viewBox="0 0 240 240" fill="none">
+                            <!-- Crisp Architectural Dashed Gold Orbital Ring (Static = Zero GPU Cost) -->
+                            <svg class="absolute inset-[-10px] w-[238px] h-[238px] pointer-events-none" viewBox="0 0 240 240" fill="none">
                                 <circle cx="120" cy="120" r="115" stroke="url(#champRingGrad)" stroke-width="1.5" stroke-dasharray="10 10" opacity="0.72"/>
                                 <defs>
                                     <linearGradient id="champRingGrad" x1="0" y1="0" x2="240" y2="240">
@@ -1264,7 +1112,7 @@
                                 </defs>
                             </svg>
                             <!-- Sculpted Gold Frame -->
-                            <div class="w-[214px] h-[214px] rounded-full p-[4px] shadow-[0_20px_48px_rgba(2,12,22,0.75)]"
+                            <div class="w-[214px] h-[214px] rounded-full p-[4px] shadow-[0_14px_32px_rgba(2,12,22,0.68)]"
                                  style="background: linear-gradient(135deg, #FEF08A 0%, #F59E0B 52%, #2DD4BF 100%);">
                                 <div class="w-full h-full rounded-full overflow-hidden bg-[#082030] relative border-[3.5px] border-[#061824]">
                                     ${portraitHtml}
@@ -1393,8 +1241,8 @@
 
                         <div class="w-full flex items-center gap-[14px]">
                             <div class="flex-1 h-[8px] rounded-full bg-white/12 overflow-hidden relative">
-                                <div class="volume-fill wave-bar relative h-full rounded-full"
-                                     style="width: 0%; background: ${cfg.barGrad}; box-shadow: 0 0 12px ${cfg.accentHex}; transition: width 1.6s cubic-bezier(0.16, 1, 0.3, 1);"
+                                <div class="volume-fill relative h-full rounded-full"
+                                     style="width: 0%; background: ${cfg.barGrad}; transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);"
                                      data-target-width="${Math.max(5, pct).toFixed(1)}%"></div>
                             </div>
                             <span class="font-mono font-bold text-[12px] uppercase tracking-[0.08em] ${cfg.accentText} tabular-nums whitespace-nowrap shrink-0">
@@ -1482,8 +1330,8 @@
                         </h3>
 
                         <div class="w-full h-[8px] rounded-full bg-white/12 overflow-hidden relative">
-                            <div class="volume-fill wave-bar relative h-full rounded-full"
-                                 style="width: 0%; background: ${cfg.barGrad}; box-shadow: 0 0 12px ${cfg.accentHex}; transition: width 1.6s cubic-bezier(0.16, 1, 0.3, 1);"
+                            <div class="volume-fill relative h-full rounded-full"
+                                 style="width: 0%; background: ${cfg.barGrad}; transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);"
                                  data-target-width="${Math.max(5, pct).toFixed(1)}%"></div>
                         </div>
                     </div>
@@ -1716,11 +1564,10 @@
             } catch (err) {}
         }
 
-        window.onload = function () {
+        document.addEventListener('DOMContentLoaded', function () {
             fitStageToViewport();
             initBeachVideoReel();
             initFlyingJetAnimation();
-            initBreezeCanvas();
             updateDashboard();
             setInterval(() => { updateDashboard(); }, REFRESH_INTERVAL_MS);
 
@@ -1790,7 +1637,7 @@
                     }
                 });
             }
-        };
+        });
     </script>
 </body>
 </html>
