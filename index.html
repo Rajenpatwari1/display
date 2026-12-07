@@ -3,17 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <!-- Preserved 5-minute Smart TV Meta Refresh -->
+    <!-- Preserved 5-Minute Smart TV Hardware Auto-Refresh -->
     <meta http-equiv="refresh" content="300">
-    <title>Bangkok Escape — Top 5 Championship Display</title>
+    <title>Thailand Sales Championship — Live Leaderboard</title>
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Luxury Resort & Aviation Typography: Fraunces (Editorial Display) + Plus Jakarta Sans + JetBrains Mono -->
+    <!-- Modern Executive Broadcast Typography: Outfit (Display & Numerals) + Plus Jakarta Sans (UI) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <script>
         tailwind.config = {
@@ -21,8 +21,7 @@
                 extend: {
                     fontFamily: {
                         'sans': ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-                        'serif': ['"Fraunces"', 'Georgia', 'serif'],
-                        'mono': ['"JetBrains Mono"', 'monospace'],
+                        'display': ['"Outfit"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
                     }
                 }
             }
@@ -35,15 +34,15 @@
         }
 
         html, body {
-            background-color: #061A26;
-            color: #FFFDF8;
+            margin: 0;
+            padding: 0;
             width: 100vw;
             height: 100vh;
             height: 100dvh;
-            margin: 0;
-            padding: 0;
             overflow: hidden;
             overscroll-behavior: none;
+            background-color: #05111D;
+            color: #F8FAFC;
             font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
@@ -54,32 +53,89 @@
         }
 
         /* =====================================================================
-           DUAL CROSSFADING BEACH VIBE BACKGROUND VIDEOS (TV HARDWARE DECODER)
+           1. CINEMATIC THAILAND OCEAN & SUNSET VIDEO BACKDROP
+              - Single hardware-decoded muted <video> stream (60fps on Smart TVs)
+              - Auto-alternates every 1 hour synced to the real clock
+              - Unified Andaman-teal & warm-gold atmospheric color grading so
+                the foreground podium and background ocean feel like one world
            ===================================================================== */
-        .beach-video-layer {
+        #ocean-backdrop {
             position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 0;
+            background: radial-gradient(ellipse at 50% 25%, #0D3E52 0%, #071E2E 58%, #040D16 100%);
+        }
+
+        .ocean-photo-layer {
+            position: absolute;
+            inset: -3%;
+            width: 106%;
+            height: 106%;
+            background-size: cover;
+            background-position: center center;
+            opacity: 0;
+            transition: opacity 2.4s ease-in-out;
+            will-change: opacity, transform;
+            animation: slowHorizonDrift 36s ease-in-out infinite alternate;
+        }
+
+        @keyframes slowHorizonDrift {
+            0%   { transform: translate3d(0%, 0%, 0) scale(1.02); }
+            100% { transform: translate3d(-1.4%, -0.6%, 0) scale(1.06); }
+        }
+
+        #soothing-ocean-video {
+            position: absolute;
             inset: 0;
             width: 100%;
             height: 100%;
             object-fit: cover;
-            object-position: center;
-            transition: opacity 1.4s ease;
-            pointer-events: none;
-            /* No CSS filter on <video> so Smart TVs stay on hardware overlay decoding */
-            transform: translate3d(0, 0, 0);
+            object-position: center center;
+            opacity: 0;
+            transition: opacity 1.5s ease;
             will-change: opacity;
         }
 
-        /* Warm Golden-Hour & Deep Lagoon Atmospheric Veil */
-        .coastal-scrim {
+        /* Cinematic Broadcast Vignette:
+           Leaves the upper-left and upper-right ocean sky open and glowing,
+           grounds the podium base cleanly, and casts a subtle champagne-gold
+           studio spotlight behind Rank #1 in the exact center. */
+        .cinema-grade {
+            position: absolute;
+            inset: 0;
             background:
-                radial-gradient(ellipse 75% 48% at 20% 8%, rgba(253, 186, 116, 0.20) 0%, transparent 65%),
-                radial-gradient(ellipse 70% 55% at 85% 92%, rgba(13, 148, 136, 0.20) 0%, transparent 65%),
-                linear-gradient(180deg, rgba(5, 22, 34, 0.50) 0%, rgba(4, 24, 38, 0.34) 46%, rgba(4, 18, 30, 0.64) 100%);
+                radial-gradient(ellipse 42% 52% at 50% 42%, rgba(236, 194, 104, 0.16) 0%, rgba(236, 194, 104, 0) 70%),
+                linear-gradient(
+                    180deg,
+                    rgba(4, 15, 25, 0.68) 0%,
+                    rgba(5, 19, 31, 0.24) 24%,
+                    rgba(5, 18, 29, 0.28) 56%,
+                    rgba(4, 12, 21, 0.88) 100%
+                );
+            pointer-events: none;
         }
 
         /* =====================================================================
-           MATHEMATICALLY LOCKED 1920x1080 BROADCAST STAGE (ZERO OVERFLOW)
+           2. MATHEMATICALLY LOCKED 1920x1080 BROADCAST STAGE (ZERO OVERFLOW)
+              Exact Vertical Budget:
+                Top Padding:                   36px
+                Header + Open-Sky Arc:        108px
+                Gap:                           32px
+                5-Pillar Podium Stage:        828px
+                Gap:                           24px
+                Minimal Footer Bar:            28px
+                Bottom Padding:                24px
+                TOTAL:                       1080px EXACT
+
+              Exact Horizontal Budget:
+                Left Padding:                  52px
+                #4 (298) + 26 + #2 (336) + 26 + #1 (444) + 26 + #3 (336) + 26 + #5 (298) = 1816px
+                Right Padding:                 52px
+                TOTAL:                       1920px EXACT
            ===================================================================== */
         #stage-root {
             position: fixed;
@@ -91,467 +147,333 @@
             transform: translate3d(-50%, -50%, 0) scale(1);
             will-change: transform;
             z-index: 10;
-            padding: 22px 36px;
+            padding: 36px 52px 24px 52px;
             display: flex;
             flex-direction: column;
-            gap: 15px;
-        }
-
-        /* =====================================================================
-           TV-OPTIMIZED COASTAL TRANSLUCENT SURFACES
-           Removed backdrop-filter blur over <video> (the #1 Smart TV lag cause)
-           ===================================================================== */
-        .resort-glass {
-            background: linear-gradient(150deg, rgba(6, 25, 39, 0.76) 0%, rgba(4, 16, 27, 0.86) 100%);
-            border: 1px solid rgba(255, 248, 232, 0.22);
-            box-shadow:
-                0 12px 28px -10px rgba(2, 12, 20, 0.55),
-                inset 0 1px 0 rgba(255, 250, 235, 0.22);
-        }
-
-        .flight-ribbon-glass {
-            background: linear-gradient(90deg, rgba(6, 26, 40, 0.78) 0%, rgba(9, 41, 56, 0.72) 50%, rgba(18, 26, 38, 0.78) 100%);
-            border: 1px solid rgba(253, 224, 150, 0.28);
-            box-shadow:
-                0 10px 24px -10px rgba(2, 12, 20, 0.48),
-                inset 0 1px 0 rgba(255, 255, 255, 0.18);
-        }
-
-        /* =====================================================================
-           TIERED CHAMPIONSHIP PODIUM ARCHITECTURE (#2 | #1 | #3 & #4 | #5)
-           ===================================================================== */
-        /* Center #1 Elevated Champion Podium (Static Luxury Gold Rim — Zero Repaints) */
-        .podium-champ-shell {
-            position: relative;
-            border-radius: 34px;
-            padding: 2px;
-            background: linear-gradient(
-                135deg,
-                rgba(254, 240, 138, 0.95) 0%,
-                rgba(245, 158, 11, 0.65) 35%,
-                rgba(45, 212, 191, 0.68) 70%,
-                rgba(253, 224, 71, 0.95) 100%
-            );
-            box-shadow: 0 22px 48px -14px rgba(2, 12, 22, 0.72);
-        }
-
-        .podium-champ-inner {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            border-radius: 32px;
-            background:
-                radial-gradient(ellipse 90% 48% at 50% 0%, rgba(251, 191, 36, 0.24) 0%, rgba(251, 146, 60, 0.07) 46%, transparent 72%),
-                radial-gradient(ellipse 80% 40% at 50% 100%, rgba(45, 212, 191, 0.14) 0%, transparent 70%),
-                linear-gradient(175deg, rgba(8, 28, 43, 0.78) 0%, rgba(4, 17, 28, 0.88) 100%);
-            box-shadow: inset 0 1.5px 0 rgba(255, 251, 235, 0.32);
             overflow: hidden;
         }
 
-        /* Stepped Flanking Podium Pillars (#2 & #3) */
-        .podium-step-card {
-            position: relative;
-            border-radius: 30px;
-            background: linear-gradient(172deg, rgba(7, 27, 42, 0.74) 0%, rgba(4, 16, 27, 0.86) 100%);
-            border: 1px solid rgba(255, 248, 232, 0.22);
-            box-shadow:
-                0 18px 38px -14px rgba(2, 12, 20, 0.64),
-                inset 0 1.5px 0 rgba(255, 255, 255, 0.22);
-            overflow: hidden;
-        }
-
-        /* Lower Tier Challenger Deck Cards (#4 & #5) */
-        .tier2-card {
-            position: relative;
-            border-radius: 24px;
-            background: linear-gradient(145deg, rgba(7, 27, 42, 0.74) 0%, rgba(4, 16, 27, 0.86) 100%);
-            border: 1px solid rgba(255, 248, 232, 0.20);
-            box-shadow:
-                0 14px 32px -12px rgba(2, 12, 20, 0.58),
-                inset 0 1px 0 rgba(255, 255, 255, 0.20);
-            overflow: hidden;
-        }
-
-        /* Subtle Architectural Rank Numeral Watermark Etched Behind Portraits */
-        .rank-watermark {
-            position: absolute;
-            font-family: 'Fraunces', Georgia, serif;
-            font-weight: 800;
-            line-height: 1;
-            pointer-events: none;
-            user-select: none;
-            letter-spacing: -0.04em;
-        }
-
         /* =====================================================================
-           WARM SUNLIT TYPOGRAPHY GRADIENTS & PORTRAIT FIT
+           3. SCULPTURAL BROADCAST PODIUM PILLARS (ZERO BLUR LAG ON SMART TVs)
+              Dark smoked-obsidian monoliths with metallic top-rim accents and
+              seamless gradient-blended studio portraits.
            ===================================================================== */
-        .text-sunset-gold {
-            background: linear-gradient(92deg, #FFF7D6 0%, #FDE047 38%, #FDBA74 72%, #FDA4AF 100%);
+        .pillar-rank-1 {
+            background: linear-gradient(180deg, rgba(14, 28, 42, 0.92) 0%, rgba(7, 15, 24, 0.97) 100%);
+            border: 1.5px solid rgba(240, 200, 110, 0.62);
+            border-top: 3px solid #F6D888;
+            box-shadow:
+                0 36px 80px -12px rgba(0, 0, 0, 0.72),
+                0 0 64px -10px rgba(235, 190, 92, 0.24),
+                inset 0 1px 0 rgba(255, 246, 214, 0.35);
+        }
+
+        .pillar-rank-2 {
+            background: linear-gradient(180deg, rgba(11, 24, 38, 0.88) 0%, rgba(6, 14, 23, 0.95) 100%);
+            border: 1px solid rgba(186, 224, 245, 0.32);
+            border-top: 3px solid #BAE6FD;
+            box-shadow:
+                0 28px 60px -14px rgba(0, 0, 0, 0.62),
+                inset 0 1px 0 rgba(224, 242, 254, 0.22);
+        }
+
+        .pillar-rank-3 {
+            background: linear-gradient(180deg, rgba(13, 24, 37, 0.88) 0%, rgba(7, 14, 22, 0.95) 100%);
+            border: 1px solid rgba(242, 184, 134, 0.32);
+            border-top: 3px solid #FDBA74;
+            box-shadow:
+                0 28px 60px -14px rgba(0, 0, 0, 0.62),
+                inset 0 1px 0 rgba(254, 215, 170, 0.2);
+        }
+
+        .pillar-rank-outer {
+            background: linear-gradient(180deg, rgba(10, 22, 34, 0.84) 0%, rgba(5, 12, 20, 0.93) 100%);
+            border: 1px solid rgba(148, 163, 184, 0.22);
+            border-top: 2px solid rgba(148, 163, 184, 0.52);
+            box-shadow:
+                0 24px 52px -14px rgba(0, 0, 0, 0.58),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        /* Metallic Gold Typography & Crest */
+        .text-champagne-gold {
+            background: linear-gradient(180deg, #FFF7DF 0%, #F2CE74 52%, #C98E29 100%);
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
         }
 
-        .text-champagne-money {
-            background: linear-gradient(180deg, #FFFFFF 0%, #FEF3C7 45%, #F59E0B 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
+        .bg-gold-metallic {
+            background: linear-gradient(135deg, #F8DC8C 0%, #CFA03B 100%);
+            color: #07131E;
         }
 
-        .avatar-photo {
+        /* Seamless Studio Portrait Framing */
+        .portrait-img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            object-position: top center;
+            object-position: 50% 16%;
             display: block;
         }
 
+        /* Architectural Text Crispness Over Open Video */
+        .broadcast-shadow {
+            text-shadow: 0 4px 20px rgba(3, 12, 20, 0.72);
+        }
+
         /* =====================================================================
-           LIGHTWEIGHT GPU-ONLY ANIMATIONS (60FPS ON SMART TVS)
+           4. GPU-COMPOSITED BROADCAST ENTRANCE & FLIGHT MOTION
            ===================================================================== */
-        @keyframes floatEnter {
-            0%   { opacity: 0; transform: translate3d(0, 14px, 0); }
+        @keyframes pillarRise {
+            0%   { opacity: 0; transform: translate3d(0, 28px, 0); }
             100% { opacity: 1; transform: translate3d(0, 0, 0); }
         }
-        .anim-enter {
-            animation: floatEnter 0.55s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+        .anim-pillar {
+            animation: pillarRise 0.75s cubic-bezier(0.16, 1, 0.3, 1) backwards;
         }
 
-        @keyframes tickerRoll {
-            0%   { transform: translate3d(0, 0, 0); }
-            100% { transform: translate3d(-50%, 0, 0); }
+        @keyframes toastSlideDown {
+            0%       { opacity: 0; transform: translate3d(-50%, -140%, 0); }
+            10%, 88% { opacity: 1; transform: translate3d(-50%, 0, 0); }
+            100%     { opacity: 0; transform: translate3d(-50%, -140%, 0); }
         }
-        .ticker-track {
-            display: flex;
-            width: max-content;
-            animation: tickerRoll 38s linear infinite;
-            will-change: transform;
+        .lead-toast-active {
+            animation: toastSlideDown 6.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
 
-        @keyframes bannerDrop {
-            0%        { opacity: 0; transform: translate3d(-50%, -140%, 0); }
-            10%, 88%  { opacity: 1; transform: translate3d(-50%, 0, 0); }
-            100%      { opacity: 0; transform: translate3d(-50%, -140%, 0); }
-        }
-        .lead-banner-active {
-            animation: bannerDrop 6.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-
-        /* Hardware-Composited Flying Jet Overlay */
-        #flying-jet-el {
+        #flight-jet-icon {
             position: absolute;
-            top: 0;
             left: 0;
-            width: 48px;
-            height: 38px;
-            margin-left: -24px;
-            margin-top: -19px;
+            top: 0;
+            width: 26px;
+            height: 26px;
+            margin-left: -13px;
+            margin-top: -13px;
             pointer-events: none;
             will-change: transform, opacity;
-            transform: translate3d(28px, 56px, 0);
+            transform: translate3d(0, 0, 0);
+            filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.65));
+        }
+
+        /* Subtle Horizontal Floor Line Behind Podium Base */
+        .stage-horizon-line {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(242, 206, 116, 0) 0%, rgba(242, 206, 116, 0.45) 50%, rgba(242, 206, 116, 0) 100%);
+            pointer-events: none;
         }
     </style>
 </head>
-<body class="tropical-fallback-bg select-none">
+<body class="select-none">
 
     <!-- PRESERVED: Hidden Keep-Awake Video Element for Smart TVs -->
     <video id="tv-keep-awake" loop muted playsinline style="position: absolute; width: 1px; height: 1px; opacity: 0.01; pointer-events: none; z-index: -1;"></video>
 
     <!-- =========================================================================
-         LIVE CROSSFADING THAILAND / TROPICAL BEACH VIBE BACKGROUND VIDEO ENGINE
+         SOOTHING THAILAND OCEAN & SUNSET VIDEO BACKDROP (1-HOUR AUTO-ALTERNATING)
          ========================================================================= -->
-    <div id="beach-video-backdrop" class="fixed inset-0 z-0 overflow-hidden pointer-events-none">
-        <video id="beach-video-a" class="beach-video-layer opacity-100" autoplay muted loop playsinline preload="metadata"></video>
-        <video id="beach-video-b" class="beach-video-layer opacity-0" autoplay muted loop playsinline preload="none"></video>
-
-        <!-- Golden-Hour & Turquoise Lagoon Scrim -->
-        <div class="coastal-scrim absolute inset-0"></div>
-
-        <!-- Static Tropical Palm Silhouettes in Upper Corners (Zero GPU Repaint Cost) -->
-        <svg class="absolute -top-[20px] -left-[20px] w-[32vw] max-w-[500px] opacity-[0.20]" viewBox="0 0 400 260" fill="none">
-            <path d="M-10,10 C90,22 185,55 295,125 C220,75 135,52 45,45 Z" fill="#03131E"/>
-            <path d="M-10,0 C110,-8 235,12 365,68 C265,36 160,26 40,26 Z" fill="#03131E"/>
-            <path d="M-10,25 C70,60 140,122 215,220 C162,145 100,92 18,62 Z" fill="#03131E"/>
-            <path d="M5,42 C52,96 92,165 128,255 C96,178 60,120 12,78 Z" fill="#03131E"/>
-        </svg>
-        <svg class="absolute -top-[20px] -right-[20px] w-[32vw] max-w-[500px] opacity-[0.20]" viewBox="0 0 400 260" fill="none">
-            <path d="M410,10 C310,22 215,55 105,125 C180,75 265,52 355,45 Z" fill="#03131E"/>
-            <path d="M410,0 C290,-8 165,12 35,68 C135,36 240,26 360,26 Z" fill="#03131E"/>
-            <path d="M410,25 C330,60 260,122 185,220 C238,145 300,92 382,62 Z" fill="#03131E"/>
-            <path d="M395,42 C348,96 308,165 272,255 C304,178 340,120 388,78 Z" fill="#03131E"/>
-        </svg>
+    <div id="ocean-backdrop">
+        <div id="ocean-photo-a" class="ocean-photo-layer" style="opacity: 1;"></div>
+        <div id="ocean-photo-b" class="ocean-photo-layer" style="opacity: 0;"></div>
+        <video id="soothing-ocean-video" autoplay loop muted playsinline preload="auto"></video>
+        <div class="cinema-grade"></div>
     </div>
 
-    <!-- CELEBRATION CONFETTI CANVAS (HIDDEN & IDLE WHEN NOT CELEBRATING) -->
+    <!-- Optional Local MP4 Picker -->
+    <input type="file" id="local-video-input" accept="video/*" class="hidden">
+
+    <!-- ON-DEMAND GOLDEN CONFETTI CANVAS (0% CPU WHEN IDLE) -->
     <canvas id="confetti-canvas" class="hidden fixed inset-0 z-50 pointer-events-none w-full h-full"></canvas>
 
     <!-- =========================================================================
-         LOCKED 1920x1080 BROADCAST STAGE (SCALES PROPORTIONALLY — ZERO OVERFLOW)
-         Padding: 22px top + 22px bottom = 44px
-         Row 1 (Header):                  76px
-         Gap:                             15px
-         Row 2 (Live BLR->BKK Flight):    84px
-         Gap:                             15px
-         Row 3 (2-Tier Podium Board):    778px (Upper #2|#1|#3: 556px + Gap 20px + Lower #4|#5: 202px)
-         Gap:                             15px
-         Row 4 (Sunset Ticker):           53px
-         TOTAL HEIGHT:                  1080px EXACTLY
+         LOCKED 1920x1080 BROADCAST CHAMPIONSHIP STAGE (AUTO-FITS ANY TV)
          ========================================================================= -->
     <div id="stage-root">
 
-        <!-- AUTOMATIC LEAD-CHANGE BROADCAST BANNER -->
+        <!-- AUTOMATIC LEAD-CHANGE BROADCAST RIBBON -->
         <div id="lead-change-toast"
-             class="hidden absolute top-[108px] left-1/2 -translate-x-1/2 z-50 px-10 py-4 rounded-full bg-gradient-to-r from-amber-300 via-yellow-100 to-teal-300 text-slate-950 font-extrabold text-[22px] tracking-wide shadow-[0_18px_50px_rgba(251,191,36,0.55)] flex items-center gap-3 whitespace-nowrap">
-            <span>👑</span>
-            <span id="lead-change-text">NEW #1 LEADER TAKES THE BANGKOK CROWN!</span>
+             class="hidden absolute top-[148px] left-1/2 -translate-x-1/2 z-50 px-[38px] py-[13px] rounded-full bg-gold-metallic font-display font-extrabold text-[17px] tracking-[0.12em] uppercase flex items-center gap-[12px] whitespace-nowrap shadow-[0_18px_40px_rgba(0,0,0,0.55)] border border-[#FFF7DF]">
+            <svg class="w-[19px] h-[19px] shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/>
+            </svg>
+            <span id="lead-change-text">NEW #1 LEADER FOR THE THAILAND TRIP</span>
         </div>
 
         <!-- =====================================================================
-             ROW 1: COASTAL EXECUTIVE HEADER BAR (1848px x 76px)
+             BAND 1: ARCHITECTURAL MASTHEAD + OPEN-SKY BLR -> THAILAND FLIGHT ARC
+             Height: 108px Exact
              ===================================================================== -->
-        <header class="resort-glass w-full h-[76px] rounded-[20px] px-[24px] flex items-center justify-between gap-[20px] shrink-0 relative overflow-hidden">
-            <div class="absolute top-0 inset-x-[15%] h-[1.5px] bg-gradient-to-r from-transparent via-amber-200/80 to-transparent"></div>
+        <header class="w-full h-[108px] flex items-center justify-between gap-[24px] shrink-0">
 
-            <!-- Left: Brand Logo & Title -->
-            <div class="flex items-center gap-[16px] min-w-0">
-                <div class="h-[48px] px-[13px] py-[6px] rounded-[13px] bg-white/95 shadow-lg flex items-center justify-center shrink-0">
+            <!-- LEFT: Company Brand + Clean Monumental Title (560px) -->
+            <div class="w-[560px] flex items-center gap-[20px] shrink-0">
+                <div class="h-[58px] px-[14px] py-[8px] rounded-[12px] bg-white/95 flex items-center justify-center shrink-0 shadow-[0_12px_28px_rgba(0,0,0,0.4)]">
                     <img src="https://lh3.googleusercontent.com/d/1OLed4fFngR-yUPNwI-CRtMVh6EuZ9lC8"
                          referrerpolicy="no-referrer"
                          alt="Company Logo"
                          class="h-full w-auto object-contain"
-                         onerror="this.onerror=null; this.outerHTML='<span class=&quot;font-serif font-bold text-[17px] tracking-wider text-slate-950&quot;>ENTERPRISE</span>';">
+                         onerror="this.onerror=null; this.outerHTML='<span class=&quot;font-display font-extrabold text-[15px] tracking-[0.16em] text-[#07131E]&quot;>THAILAND</span>';">
                 </div>
 
-                <div class="h-[36px] w-[1px] bg-amber-100/20 shrink-0"></div>
-
-                <div class="flex flex-col justify-center">
-                    <div class="flex items-center gap-[12px]">
-                        <h1 class="font-serif font-extrabold text-[31px] leading-none tracking-tight text-white whitespace-nowrap">
-                            Top 5 <span class="text-sunset-gold">Performers</span>
-                        </h1>
-                        <span id="header-month"
-                              class="px-[12px] py-[3px] rounded-full bg-amber-300/15 border border-amber-200/40 font-mono font-bold text-[11px] uppercase tracking-[0.16em] text-amber-100 whitespace-nowrap">
+                <div class="flex flex-col justify-center min-w-0">
+                    <div class="flex items-center gap-[10px]">
+                        <span id="header-month" class="font-display font-bold text-[12px] uppercase tracking-[0.24em] text-[#F2CE74] broadcast-shadow">
                             DECEMBER 2026
                         </span>
-                    </div>
-                    <div class="flex items-center gap-[8px] mt-[4px]">
-                        <span class="inline-flex rounded-full h-[7px] w-[7px] bg-teal-300 shrink-0 shadow-[0_0_8px_#5EEAD4]"></span>
-                        <span id="sync-status"
-                              class="font-mono font-semibold text-[11px] uppercase tracking-[0.16em] text-teal-100/85 whitespace-nowrap">
-                            ROAD TO BANGKOK • LIVE ENTERPRISE SYNC
+                        <span class="w-[4px] h-[4px] rounded-full bg-white/45"></span>
+                        <span class="font-sans font-semibold text-[11.5px] uppercase tracking-[0.18em] text-white/80 broadcast-shadow">
+                            #1 WINS THE TRIP
                         </span>
                     </div>
+                    <h1 class="font-display font-extrabold text-[44px] leading-[1.02] tracking-[0.04em] uppercase text-white mt-[4px] broadcast-shadow">
+                        THAILAND <span class="text-champagne-gold">LEADERBOARD</span>
+                    </h1>
                 </div>
             </div>
 
-            <!-- Center: Top 5 Pool & Boarding Countdown -->
-            <div class="flex items-center gap-[12px] shrink-0">
-                <div class="h-[52px] px-[18px] rounded-[14px] bg-white/[0.06] border border-white/15 flex flex-col justify-center items-end min-w-[196px]">
-                    <span class="font-mono text-[9.5px] font-bold uppercase tracking-[0.16em] text-teal-100/75 leading-none">
-                        Top 5 Revenue Pool
+            <!-- CENTER: Sleek Open-Sky Bengaluru (BLR) -> Thailand (BKK) Flight Arc (580px) -->
+            <div class="w-[580px] h-[72px] flex items-center justify-between gap-[16px] shrink-0">
+                <div class="flex flex-col items-start shrink-0">
+                    <span class="font-display font-extrabold text-[19px] leading-none tracking-[0.08em] text-white broadcast-shadow">BLR</span>
+                    <span class="font-sans font-semibold text-[10px] uppercase tracking-[0.18em] text-white/65 mt-[4px]">Bengaluru</span>
+                </div>
+
+                <div id="flight-arc-container" class="flex-1 h-[52px] relative">
+                    <svg class="w-full h-full overflow-visible" viewBox="0 0 420 52" preserveAspectRatio="none">
+                        <defs>
+                            <linearGradient id="flightGoldLine" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.35"/>
+                                <stop offset="50%" stop-color="#FFF2CC" stop-opacity="0.9"/>
+                                <stop offset="100%" stop-color="#F2CE74" stop-opacity="1"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="M 8 40 Q 210 4 412 40"
+                              fill="none"
+                              stroke="url(#flightGoldLine)"
+                              stroke-width="2"
+                              stroke-dasharray="5 6"
+                              stroke-linecap="round"/>
+                        <circle cx="8" cy="40" r="3.5" fill="#FFFFFF" opacity="0.85"/>
+                        <circle cx="412" cy="40" r="4.5" fill="#F2CE74"/>
+                    </svg>
+
+                    <!-- GPU-Composited Gliding Jet -->
+                    <div id="flight-jet-icon">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="#FFF7DF">
+                            <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" transform="rotate(90 12 12)"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="flex flex-col items-end shrink-0">
+                    <span class="font-display font-extrabold text-[19px] leading-none tracking-[0.08em] text-[#F2CE74] broadcast-shadow">THAILAND</span>
+                    <span class="font-sans font-semibold text-[10px] uppercase tracking-[0.18em] text-[#F2CE74]/75 mt-[4px]">Grand Prize</span>
+                </div>
+            </div>
+
+            <!-- RIGHT: Open-Air Top 5 Total Revenue + Month-End Countdown (560px) -->
+            <div class="w-[560px] flex items-center justify-end gap-[32px] shrink-0">
+                <div class="flex flex-col items-end">
+                    <span class="font-sans font-bold text-[11px] uppercase tracking-[0.22em] text-[#F2CE74] broadcast-shadow">
+                        TOP 5 TOTAL REVENUE
                     </span>
-                    <span id="kpi-top5-total"
-                          class="font-mono font-extrabold text-[22px] text-teal-200 leading-none mt-[4px] tabular-nums whitespace-nowrap">
+                    <span id="top5-total-revenue"
+                          class="font-display font-extrabold text-[38px] leading-[1.06] tracking-[-0.015em] text-white tabular-nums whitespace-nowrap broadcast-shadow mt-[3px]">
                         ₹0
                     </span>
                 </div>
 
-                <div class="h-[52px] px-[20px] rounded-[14px] bg-gradient-to-r from-amber-400/20 via-rose-400/15 to-teal-400/20 border border-amber-200/40 flex flex-col justify-center min-w-[264px]">
-                    <span class="font-mono text-[9.5px] font-bold uppercase tracking-[0.16em] text-amber-100/90 leading-none">
-                        December Takeoff Countdown
-                    </span>
-                    <div id="december-countdown"
-                         class="font-mono font-extrabold text-[22px] text-white leading-none mt-[4px] tabular-nums whitespace-nowrap">
-                        00D : 00H : 00M : 00S
-                    </div>
-                </div>
-            </div>
+                <div class="h-[46px] w-[1px] bg-gradient-to-b from-transparent via-white/35 to-transparent shrink-0"></div>
 
-            <!-- Right: Beach Scene Switcher, TV Awake, Clock & Controls -->
-            <div class="flex items-center gap-[10px] shrink-0">
-                <button id="scene-switch-btn" title="Switch Tropical Beach Backdrop"
-                        class="h-[40px] px-[13px] rounded-[11px] bg-teal-400/15 hover:bg-teal-400/28 border border-teal-200/40 active:scale-95 transition-all flex items-center gap-[7px] cursor-pointer">
-                    <span class="text-[15px]">🌊</span>
-                    <span id="scene-label" class="font-mono font-bold text-[10.5px] uppercase tracking-[0.12em] text-teal-100 whitespace-nowrap">
-                        TROPICAL SHORE
+                <div class="flex flex-col items-end">
+                    <span class="font-sans font-bold text-[11px] uppercase tracking-[0.22em] text-white/70 broadcast-shadow">
+                        MONTH ENDS IN
                     </span>
-                </button>
-
-                <div class="h-[40px] px-[11px] rounded-[11px] bg-emerald-400/15 border border-emerald-300/35 flex items-center gap-[6px]"
-                     title="TV Keep-Awake Audio Heartbeat Active">
-                    <span class="w-[7px] h-[7px] rounded-full bg-emerald-300"></span>
-                    <span class="font-mono font-bold text-[10.5px] tracking-[0.12em] uppercase text-emerald-200 whitespace-nowrap">
-                        TV AWAKE
+                    <span id="december-countdown"
+                          class="font-display font-bold text-[26px] leading-[1.2] tracking-[0.02em] text-white tabular-nums whitespace-nowrap broadcast-shadow mt-[5px]">
+                        00d 00h 00m 00s
                     </span>
                 </div>
-
-                <!-- Live Clock & Date -->
-                <div class="h-[48px] px-[14px] rounded-[12px] bg-white/[0.06] border border-white/15 flex flex-col justify-center items-end min-w-[122px]">
-                    <div id="live-clock" class="font-mono font-extrabold text-[17px] leading-none text-white tabular-nums whitespace-nowrap">00:00 AM</div>
-                    <div id="live-date" class="font-mono font-semibold text-[10px] uppercase tracking-[0.12em] text-amber-100/70 mt-[3px] whitespace-nowrap">Loading...</div>
-                </div>
-
-                <!-- Celebration Burst Trigger -->
-                <button id="celebrate-btn" title="Celebrate Leader"
-                        class="w-[40px] h-[40px] rounded-[11px] bg-amber-300/15 hover:bg-amber-300/30 border border-amber-200/40 active:scale-95 transition-all flex items-center justify-center text-[17px] cursor-pointer shrink-0">
-                    🏆
-                </button>
-
-                <!-- Fullscreen Toggle -->
-                <button id="fullscreen-btn" title="Toggle Fullscreen"
-                        class="w-[40px] h-[40px] rounded-[11px] bg-white/[0.07] hover:bg-white/[0.16] border border-white/20 text-white/80 hover:text-white active:scale-95 transition-all flex items-center justify-center cursor-pointer shrink-0">
-                    <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                              d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path>
-                    </svg>
-                </button>
             </div>
         </header>
 
         <!-- =====================================================================
-             ROW 2: LIVE ANIMATED BENGALURU (BLR) -> BANGKOK (BKK) FLIGHT TRACKER (1848px x 84px)
+             BAND 2: SCULPTURAL 5-PILLAR CHAMPIONSHIP PODIUM (#4 | #2 | #1 | #3 | #5)
+             Height: 828px Exact | Width: 1816px Exact | Aligned to Floor Horizon
+             Leaves dramatic open ocean sky above flanks #4, #2, #3, #5.
              ===================================================================== -->
-        <section class="flight-ribbon-glass w-full h-[84px] rounded-[20px] px-[24px] flex items-center justify-between gap-[20px] shrink-0 relative overflow-hidden">
-            <!-- Departure: BENGALURU (BLR) -->
-            <div class="flex items-center gap-[14px] w-[264px] shrink-0">
-                <div class="w-[50px] h-[50px] rounded-[14px] bg-gradient-to-br from-teal-300/30 to-sky-400/25 border border-teal-200/55 flex flex-col items-center justify-center shrink-0 shadow-lg">
-                    <span class="font-mono font-extrabold text-[17px] leading-none text-teal-100">BLR</span>
-                    <span class="font-mono font-bold text-[8.5px] uppercase tracking-wider text-teal-200/85 mt-[2px]">IND</span>
-                </div>
-                <div class="leading-tight">
-                    <div class="font-mono font-bold text-[10px] uppercase tracking-[0.18em] text-teal-200/90">DEPARTURE</div>
-                    <div class="font-bold text-[20px] text-white tracking-tight mt-[1px]">Bengaluru</div>
-                    <div class="font-mono text-[10.5px] text-teal-100/75">Kempegowda Intl • India 🇮🇳</div>
-                </div>
-            </div>
+        <main class="w-full h-[828px] mt-[32px] relative flex items-end justify-center shrink-0">
 
-            <!-- Live Flying Jet Flight Arc (1:1 Locked 1120x74 Container for Pure GPU Compositing) -->
-            <div class="flex-1 h-full relative flex flex-col items-center justify-center min-w-0">
-                <div class="absolute top-[6px] left-1/2 -translate-x-1/2 z-10 px-[15px] py-[2px] rounded-full bg-[#061C2B]/90 border border-amber-200/35 flex items-center gap-[9px]">
-                    <span class="font-mono font-bold text-[10.5px] uppercase tracking-[0.16em] text-teal-200">NON-STOP FLIGHT</span>
-                    <span class="text-amber-200/40">•</span>
-                    <span id="flight-passenger-tag" class="font-mono font-extrabold text-[11.5px] uppercase tracking-[0.14em] text-amber-200 whitespace-nowrap">
-                        CURRENT LEADER: LOADING...
-                    </span>
-                    <span class="text-amber-200/40">•</span>
-                    <span class="font-mono font-bold text-[10.5px] uppercase tracking-[0.14em] text-rose-200 whitespace-nowrap">2,489 KM</span>
-                </div>
-
-                <!-- Static Flight Path SVG (Zero Per-Frame SVG Repaints) + GPU-Composited Flying Jet -->
-                <div class="relative w-[1120px] h-[74px] mt-[10px] shrink-0">
-                    <svg id="live-flight-svg" class="w-[1120px] h-[74px] block overflow-visible" viewBox="0 0 1120 74" fill="none">
-                        <defs>
-                            <linearGradient id="contrailGrad" x1="0" y1="0" x2="1120" y2="0" gradientUnits="userSpaceOnUse">
-                                <stop offset="0%" stop-color="#2DD4BF"/>
-                                <stop offset="52%" stop-color="#FDE047"/>
-                                <stop offset="100%" stop-color="#FB7185"/>
-                            </linearGradient>
-                        </defs>
-
-                        <!-- Faint Soft Cloud Wisps Along Route -->
-                        <g opacity="0.20" fill="#FFFDF5">
-                            <ellipse cx="265" cy="48" rx="34" ry="8"/>
-                            <ellipse cx="285" cy="44" rx="22" ry="7"/>
-                            <ellipse cx="560" cy="54" rx="44" ry="9"/>
-                            <ellipse cx="585" cy="49" rx="26" ry="7"/>
-                            <ellipse cx="865" cy="46" rx="36" ry="8"/>
-                            <ellipse cx="888" cy="42" rx="22" ry="6"/>
-                        </g>
-
-                        <!-- Full Luminous Gradient Route Arc (BLR to BKK) -->
-                        <path d="M 28 56 Q 560 -20 1092 56"
-                              stroke="url(#contrailGrad)"
-                              stroke-width="2.5"
-                              stroke-dasharray="8 8"
-                              stroke-linecap="round"
-                              opacity="0.72"
-                              fill="none"/>
-
-                        <!-- Departure & Destination Beacon Nodes -->
-                        <circle cx="28" cy="56" r="10" fill="rgba(45, 212, 191, 0.22)"/>
-                        <circle cx="28" cy="56" r="5" fill="#2DD4BF"/>
-                        <circle cx="1092" cy="56" r="11" fill="rgba(253, 224, 71, 0.25)"/>
-                        <circle cx="1092" cy="56" r="5.5" fill="#FDE047"/>
-
-                        <!-- Mid-Route Label -->
-                        <text x="560" y="69" text-anchor="middle" fill="rgba(255,248,225,0.55)" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" letter-spacing="3">
-                            OVER THE BAY OF BENGAL • THAILAND BEACH BOUND
-                        </text>
-                    </svg>
-
-                    <!-- Pure GPU-Composited Flying Airplane (Moves via translate3d + rotate, Zero SVG Filter Lag) -->
-                    <div id="flying-jet-el">
-                        <svg width="48" height="38" viewBox="-26 -19 50 38" fill="none">
-                            <!-- Clean Tapered Contrail Wake Behind Jet -->
-                            <ellipse cx="-16" cy="0" rx="11" ry="3.2" fill="rgba(253, 224, 71, 0.42)"/>
-                            <!-- Crisp Wide-Body Commercial Jet Silhouette -->
-                            <path d="M 22 0 C 18 -2.8 11 -3.2 4 -3.2 L -4 -17.5 L -9.5 -17.5 L -5.5 -3.2 L -14 -2.5 L -18.5 -8.5 L -22 -8.5 L -19.5 0 L -22 8.5 L -18.5 8.5 L -14 2.5 L -5.5 3.2 L -9.5 17.5 L -4 17.5 L 4 3.2 C 11 3.2 18 2.8 22 0 Z"
-                                  fill="#FFFDF5"
-                                  stroke="#FDE047"
-                                  stroke-width="0.9"/>
-                        </svg>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Arrival: BANGKOK & BEACHES (BKK) -->
-            <div class="flex items-center justify-end gap-[14px] w-[264px] shrink-0 text-right">
-                <div class="leading-tight">
-                    <div class="font-mono font-bold text-[10px] uppercase tracking-[0.18em] text-amber-200/90">DESTINATION</div>
-                    <div class="font-bold text-[20px] text-amber-100 tracking-tight mt-[1px]">Bangkok Coast</div>
-                    <div class="font-mono text-[10.5px] text-rose-200/85">Suvarnabhumi • Thailand 🇹🇭</div>
-                </div>
-                <div class="w-[50px] h-[50px] rounded-[14px] bg-gradient-to-br from-amber-300/30 to-rose-400/25 border border-amber-200/55 flex flex-col items-center justify-center shrink-0 shadow-lg">
-                    <span class="font-mono font-extrabold text-[17px] leading-none text-amber-100">BKK</span>
-                    <span class="font-mono font-bold text-[8.5px] uppercase tracking-wider text-amber-200/85 mt-[2px]">THA</span>
-                </div>
-            </div>
-        </section>
-
-        <!-- =====================================================================
-             ROW 3: 2-TIER CHAMPIONSHIP PODIUM BOARD (1848px x 778px)
-             Upper Tier (556px): Elevated 3-Step Podium (#2 Left | #1 Center | #3 Right)
-             Lower Tier (202px): 2-Column Challengers Deck (#4 Left | #5 Right)
-             ===================================================================== -->
-        <main class="w-full h-[778px] flex flex-col gap-[20px] relative shrink-0">
-
-            <!-- Initial Data Sync Overlay -->
-            <div id="loader" class="absolute inset-0 flex flex-col items-center justify-center z-40 rounded-[28px] bg-[#061A26]/95 transition-opacity duration-500">
-                <div class="relative w-[74px] h-[74px] mb-[20px]">
-                    <div class="absolute inset-0 rounded-full border-[3px] border-white/15"></div>
-                    <div class="absolute inset-0 rounded-full border-[3px] border-t-amber-300 border-r-teal-300 border-b-rose-300 animate-spin"></div>
-                </div>
-                <p class="font-mono text-[17px] font-bold tracking-[0.26em] text-amber-100 uppercase">
-                    Syncing Live Bangkok Standings...
+            <!-- Startup Loader -->
+            <div id="loader" class="absolute inset-0 flex flex-col items-center justify-center z-40 rounded-[24px] bg-[#06131F]/92 border border-white/10 transition-opacity duration-500">
+                <div class="w-[48px] h-[48px] rounded-full border-[3px] border-[#F2CE74]/25 border-t-[#F2CE74] animate-spin mb-[16px]"></div>
+                <p class="font-display font-semibold text-[14px] uppercase tracking-[0.26em] text-[#F2CE74]">
+                    LOADING LIVE STANDINGS
                 </p>
             </div>
 
-            <!-- UPPER TIER: STEPPED 3-PILLAR PODIUM (#2 | #1 | #3) — 1848px x 556px -->
-            <section id="podium-tier-slot" class="w-full h-[556px] flex items-end justify-between gap-[28px] shrink-0">
-                <!-- Injected via JS: Rank #2 (Left), Rank #1 (Elevated Center), Rank #3 (Right) -->
-            </section>
+            <!-- 5-Pillar Stepped Podium Container -->
+            <div id="podium-stage" class="w-full h-full flex items-end justify-center gap-[26px] relative z-10 pb-[6px]">
+                <!-- Dynamically populated in broadcast order: #4 | #2 | #1 | #3 | #5 -->
+            </div>
 
-            <!-- LOWER TIER: CHALLENGERS DECK (#4 & #5) — 1848px x 202px -->
-            <section id="challengers-tier-slot" class="w-full h-[202px] grid grid-cols-2 gap-[28px] shrink-0">
-                <!-- Injected via JS: Rank #4 (Left), Rank #5 (Right) -->
-            </section>
-
+            <!-- Subtle Golden Stage Floor Hairline -->
+            <div class="stage-horizon-line"></div>
         </main>
 
         <!-- =====================================================================
-             ROW 4: SUNSET HORIZON LIVE TICKER (1848px x 53px)
+             BAND 3: ULTRA-CLEAN BROADCAST FOOTER BAR (Height: 28px Exact)
+             Utility icons tucked discreetly in the bottom-right at low opacity.
              ===================================================================== -->
-        <footer class="resort-glass w-full h-[53px] rounded-[16px] px-[20px] flex items-center overflow-hidden shrink-0">
-            <div class="flex-none pr-[16px] mr-[16px] border-r border-amber-100/20 flex items-center">
-                <span class="px-[12px] py-[4px] rounded-[9px] bg-gradient-to-r from-amber-300 via-yellow-200 to-teal-300 text-slate-950 font-mono font-black text-[11.5px] uppercase tracking-[0.16em] shadow-md whitespace-nowrap">
-                    🏝️ LIVE PULSE
-                </span>
+        <footer class="w-full h-[28px] mt-[24px] flex items-center justify-between text-white/85 broadcast-shadow shrink-0">
+
+            <!-- Live Sync Status -->
+            <div class="w-[340px] flex items-center gap-[10px]">
+                <span class="w-[7px] h-[7px] rounded-full bg-[#34D399] shadow-[0_0_10px_#34D399] animate-pulse"></span>
+                <span class="font-display font-bold text-[11.5px] uppercase tracking-[0.22em] text-white/90">LIVE</span>
+                <span class="text-white/30">•</span>
+                <span id="sync-status" class="font-sans font-semibold text-[11px] uppercase tracking-[0.18em] text-white/65">SYNCED</span>
             </div>
-            <div class="flex-1 overflow-hidden relative">
-                <div id="footer-ticker" class="ticker-track items-center gap-[34px] text-[16px] font-semibold text-amber-50/95">
-                    <span>LOADING SECURE ENTERPRISE FEED...</span>
+
+            <!-- Center Dynamic Race Headline -->
+            <div id="race-headline" class="flex-1 font-sans font-medium text-[13.5px] tracking-[0.02em] text-white/90 truncate text-center px-[20px]">
+                Finish #1 at month end to win the Thailand trip.
+            </div>
+
+            <!-- Right: Clock + Hourly Scene Tag + Discreet Utility Controls -->
+            <div class="w-[340px] flex items-center justify-end gap-[12px]">
+                <span id="ocean-scene-label" class="font-sans font-semibold text-[10.5px] uppercase tracking-[0.16em] text-[#F2CE74]/85">
+                    ISLAND SEA • 1H
+                </span>
+                <span class="text-white/30">•</span>
+                <span id="live-clock" class="font-display font-semibold text-[12.5px] tracking-[0.08em] text-white/90 tabular-nums">
+                    00:00 PM
+                </span>
+
+                <!-- Discreet TV Operator Controls (Nearly invisible unless hovered) -->
+                <div class="flex items-center gap-[6px] ml-[6px] opacity-40 hover:opacity-100 transition-opacity">
+                    <button id="backdrop-mode-btn" title="Ocean video alternates automatically every 1 hour. Click to switch now."
+                            class="w-[26px] h-[26px] rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white cursor-pointer">
+                        <svg class="w-[13px] h-[13px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                        </svg>
+                    </button>
+                    <button id="local-mp4-btn" title="Load a local MP4 background video (muted loop)"
+                            class="w-[26px] h-[26px] rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white cursor-pointer">
+                        <svg class="w-[13px] h-[13px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                        </svg>
+                    </button>
+                    <button id="fullscreen-btn" title="Toggle Fullscreen"
+                            class="w-[26px] h-[26px] rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white cursor-pointer">
+                        <svg class="w-[13px] h-[13px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l-5-5m11 5l-5-5m5 5v-4m0 4h-4"/>
+                        </svg>
+                    </button>
                 </div>
             </div>
         </footer>
@@ -560,374 +482,441 @@
 
     <script>
         // =========================================================================
-        // 0. PROPORTIONAL 1920x1080 STAGE SCALER (100% FIT ON ANY MONITOR OR TV)
+        // 1. HOURLY AUTO-ALTERNATING SOOTHING OCEAN & SUNSET VIDEO ENGINE
+        //    - Automatically rotates every 1 hour synced to real clock hour
+        //    - Strictly muted, single hardware-decoded stream for lag-free TVs
+        //    - Instant calm Thailand ocean photography underlay (zero flash)
         // =========================================================================
-        function fitStageToViewport() {
-            const stage = document.getElementById('stage-root');
-            if (!stage) return;
-            const vw = window.innerWidth;
-            const vh = window.innerHeight;
-            const scale = Math.min(vw / 1920, vh / 1080);
-            stage.style.transform = `translate3d(-50%, -50%, 0) scale(${scale})`;
-        }
-
-        fitStageToViewport();
-        window.addEventListener('resize', fitStageToViewport);
-        window.addEventListener('orientationchange', fitStageToViewport);
-        document.addEventListener('fullscreenchange', () => {
-            fitStageToViewport();
-            setTimeout(fitStageToViewport, 120);
-        });
-
-        // =========================================================================
-        // 1. TV-OPTIMIZED 720P TROPICAL BEACH VIDEO REEL (SINGLE ACTIVE DECODER)
-        // =========================================================================
-        const BEACH_VIDEO_REEL = [
+        const SOOTHING_THAILAND_VIDEOS = [
             {
-                title: 'SUNSET OCEAN FLIGHT',
+                label: 'ISLAND SEA',
+                url: 'https://assets.mixkit.co/videos/44392/44392-720.mp4'
+            },
+            {
+                label: 'SUNSET SEA',
                 url: 'https://assets.mixkit.co/videos/44370/44370-720.mp4'
             },
             {
-                title: 'TURQUOISE WAVES',
-                url: 'https://assets.mixkit.co/videos/48525/48525-720.mp4'
+                label: 'OCEAN SHORE',
+                url: 'https://assets.mixkit.co/videos/44482/44482-720.mp4'
             },
             {
-                title: 'BLUE LAGOON BREEZE',
-                url: 'https://assets.mixkit.co/videos/51483/51483-720.mp4'
-            },
-            {
-                title: 'COASTAL TIDE',
-                url: 'https://assets.mixkit.co/videos/7271/7271-720.mp4'
+                label: 'GOLDEN BEACH',
+                url: 'https://assets.mixkit.co/videos/44490/44490-720.mp4'
             }
         ];
 
-        let currentBeachIdx = 0;
-        let activeVideoSlot = 'a';
-        let beachCycleTimer = null;
-        let cleanupOutgoingTimer = null;
+        const THAILAND_OCEAN_PHOTOS = [
+            'https://images.pexels.com/photos/4679438/pexels-photo-4679438.jpeg?auto=compress&cs=tinysrgb&w=1920',
+            'https://images.pexels.com/photos/36687417/pexels-photo-36687417.jpeg?auto=compress&cs=tinysrgb&w=1920',
+            'https://images.pexels.com/photos/28581877/pexels-photo-28581877.jpeg?auto=compress&cs=tinysrgb&w=1920',
+            'https://images.pexels.com/photos/36120529/pexels-photo-36120529.jpeg?auto=compress&cs=tinysrgb&w=1920'
+        ];
 
-        function playBeachScene(index) {
-            const vidA = document.getElementById('beach-video-a');
-            const vidB = document.getElementById('beach-video-b');
-            const labelEl = document.getElementById('scene-label');
-            if (!vidA || !vidB) return;
+        let isLocalVideoMode = false;
+        let manualOffset = 0;
+        let activeVideoIndex = -1;
+        let videoListenersAttached = false;
+        let activePhotoLayer = 'a';
+        let currentOceanPhotoIdx = 0;
 
-            currentBeachIdx = ((index % BEACH_VIDEO_REEL.length) + BEACH_VIDEO_REEL.length) % BEACH_VIDEO_REEL.length;
-            const scene = BEACH_VIDEO_REEL[currentBeachIdx];
-
-            const incoming = activeVideoSlot === 'a' ? vidB : vidA;
-            const outgoing = activeVideoSlot === 'a' ? vidA : vidB;
-
-            incoming.muted = true;
-            incoming.loop = true;
-            incoming.playsInline = true;
-            incoming.src = scene.url;
-
-            const onCanPlay = () => {
-                incoming.removeEventListener('canplay', onCanPlay);
-                incoming.play().catch(() => {});
-                incoming.classList.remove('opacity-0');
-                incoming.classList.add('opacity-100');
-                outgoing.classList.remove('opacity-100');
-                outgoing.classList.add('opacity-0');
-                activeVideoSlot = activeVideoSlot === 'a' ? 'b' : 'a';
-                if (labelEl) labelEl.innerText = scene.title;
-
-                // CRITICAL TV FIX: Pause & release the outgoing video immediately after crossfade
-                // so the Smart TV NEVER decodes two video streams simultaneously!
-                if (cleanupOutgoingTimer) clearTimeout(cleanupOutgoingTimer);
-                cleanupOutgoingTimer = setTimeout(() => {
-                    try {
-                        outgoing.pause();
-                        outgoing.removeAttribute('src');
-                        outgoing.load();
-                    } catch (e) {}
-                }, 1600);
-            };
-
-            const onError = () => {
-                incoming.removeEventListener('error', onError);
-                setTimeout(() => playBeachScene(currentBeachIdx + 1), 1500);
-            };
-
-            incoming.addEventListener('canplay', onCanPlay, { once: true });
-            incoming.addEventListener('error', onError, { once: true });
-            incoming.load();
+        function getScheduledVideoIndex() {
+            const hourSlot = Math.floor(Date.now() / (60 * 60 * 1000));
+            return (hourSlot + manualOffset) % SOOTHING_THAILAND_VIDEOS.length;
         }
 
-        function initBeachVideoReel() {
-            const vidA = document.getElementById('beach-video-a');
-            const labelEl = document.getElementById('scene-label');
-            if (!vidA) return;
+        function startCalmOceanPhotoUnderlay() {
+            const layerA = document.getElementById('ocean-photo-a');
+            const layerB = document.getElementById('ocean-photo-b');
+            if (!layerA || !layerB) return;
 
-            const firstScene = BEACH_VIDEO_REEL[0];
-            vidA.muted = true;
-            vidA.loop = true;
-            vidA.playsInline = true;
-            vidA.src = firstScene.url;
-            vidA.play().catch(() => {});
-            if (labelEl) labelEl.innerText = firstScene.title;
+            currentOceanPhotoIdx = Math.floor(Date.now() / (60 * 60 * 1000)) % THAILAND_OCEAN_PHOTOS.length;
+            layerA.style.backgroundImage = `url('${THAILAND_OCEAN_PHOTOS[currentOceanPhotoIdx]}')`;
+            layerA.style.opacity = '1';
 
-            vidA.addEventListener('error', () => {
-                playBeachScene(1);
-            }, { once: true });
+            setInterval(() => {
+                currentOceanPhotoIdx = (currentOceanPhotoIdx + 1) % THAILAND_OCEAN_PHOTOS.length;
+                const nextUrl = THAILAND_OCEAN_PHOTOS[currentOceanPhotoIdx];
+                const incoming = activePhotoLayer === 'a' ? layerB : layerA;
+                const outgoing = activePhotoLayer === 'a' ? layerA : layerB;
 
-            // Crossfade smoothly every 35 seconds to keep TV hardware cool
-            beachCycleTimer = setInterval(() => {
-                playBeachScene(currentBeachIdx + 1);
-            }, 35000);
+                const preloader = new Image();
+                preloader.onload = () => {
+                    incoming.style.backgroundImage = `url('${nextUrl}')`;
+                    incoming.style.opacity = '1';
+                    outgoing.style.opacity = '0';
+                    activePhotoLayer = activePhotoLayer === 'a' ? 'b' : 'a';
+                };
+                preloader.src = nextUrl;
+            }, 22000);
         }
 
-        // =========================================================================
-        // 2. PURE GPU-COMPOSITED BENGALURU (BLR) -> BANGKOK (BKK) FLYING JET
-        //    Moves an isolated HTML layer via translate3d + rotate (Zero SVG Repaints!)
-        // =========================================================================
-        function initFlyingJetAnimation() {
-            const jetEl = document.getElementById('flying-jet-el');
-            if (!jetEl) return;
+        function enforceStrictMute(videoEl) {
+            if (!videoEl) return;
+            videoEl.muted = true;
+            videoEl.defaultMuted = true;
+            videoEl.volume = 0;
+            videoEl.setAttribute('muted', '');
+            videoEl.setAttribute('playsinline', '');
+        }
 
-            // Exact curve control points matching <path d="M 28 56 Q 560 -20 1092 56">
-            const p0 = { x: 28,   y: 56  };
-            const p1 = { x: 560,  y: -20 };
-            const p2 = { x: 1092, y: 56  };
+        async function playSoothingVideoAt(startIndex) {
+            const videoEl = document.getElementById('soothing-ocean-video');
+            const labelEl = document.getElementById('ocean-scene-label');
+            if (!videoEl || isLocalVideoMode) return;
 
-            const FLIGHT_DURATION_MS = 9500;  // Smooth cruise BLR -> BKK
-            const HOLD_PAUSE_MS = 1400;       // Brief touch-down at Bangkok before next takeoff
-            const CYCLE_MS = FLIGHT_DURATION_MS + HOLD_PAUSE_MS;
+            enforceStrictMute(videoEl);
+            videoEl.loop = true;
 
-            let startTime = null;
-
-            function animateFlight(ts) {
-                if (!startTime) startTime = ts;
-                const elapsed = (ts - startTime) % CYCLE_MS;
-
-                const rawT = Math.min(1, elapsed / FLIGHT_DURATION_MS);
-                const t = rawT < 0.5
-                    ? 2 * rawT * rawT
-                    : 1 - Math.pow(-2 * rawT + 2, 2) / 2;
-
-                const oneMinusT = 1 - t;
-                const x = (oneMinusT * oneMinusT * p0.x) + (2 * oneMinusT * t * p1.x) + (t * t * p2.x);
-                const y = (oneMinusT * oneMinusT * p0.y) + (2 * oneMinusT * t * p1.y) + (t * t * p2.y);
-
-                const dx = 2 * oneMinusT * (p1.x - p0.x) + 2 * t * (p2.x - p1.x);
-                const dy = 2 * oneMinusT * (p1.y - p0.y) + 2 * t * (p2.y - p1.y);
-                const angleDeg = Math.atan2(dy, dx) * (180 / Math.PI);
-
-                let opacity = 1;
-                if (elapsed > FLIGHT_DURATION_MS) {
-                    const fadeProgress = (elapsed - FLIGHT_DURATION_MS) / HOLD_PAUSE_MS;
-                    opacity = Math.max(0, 1 - fadeProgress * 1.4);
-                } else if (rawT < 0.06) {
-                    opacity = rawT / 0.06;
-                }
-
-                // Pure GPU compositor transform — zero layout or SVG repaint!
-                jetEl.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${angleDeg.toFixed(1)}deg)`;
-                jetEl.style.opacity = opacity.toFixed(2);
-
-                requestAnimationFrame(animateFlight);
+            if (!videoListenersAttached) {
+                videoListenersAttached = true;
+                videoEl.addEventListener('volumechange', () => {
+                    if (!videoEl.muted || videoEl.volume > 0) enforceStrictMute(videoEl);
+                });
+                videoEl.addEventListener('ended', () => {
+                    videoEl.currentTime = 0;
+                    videoEl.play().catch(() => {});
+                });
             }
 
-            requestAnimationFrame(animateFlight);
+            if (activeVideoIndex !== -1) {
+                videoEl.style.opacity = '0';
+                await new Promise(r => setTimeout(r, 550));
+            }
+
+            for (let offset = 0; offset < SOOTHING_THAILAND_VIDEOS.length; offset++) {
+                if (isLocalVideoMode) return;
+                const idx = (startIndex + offset) % SOOTHING_THAILAND_VIDEOS.length;
+                const clip = SOOTHING_THAILAND_VIDEOS[idx];
+
+                const started = await new Promise((resolve) => {
+                    let settled = false;
+                    const finish = (ok) => {
+                        if (settled) return;
+                        settled = true;
+                        clearTimeout(timer);
+                        resolve(ok);
+                    };
+
+                    const timer = setTimeout(() => finish(false), 7500);
+                    videoEl.onplaying = () => {
+                        videoEl.style.opacity = '1';
+                        finish(true);
+                    };
+                    videoEl.onerror = () => finish(false);
+
+                    videoEl.src = clip.url;
+                    videoEl.load();
+                    videoEl.play().catch(() => {});
+                });
+
+                if (started) {
+                    activeVideoIndex = idx;
+                    if (labelEl) labelEl.innerText = `${clip.label} • 1H`;
+                    return;
+                }
+            }
+        }
+
+        function initHourlyOceanVideoScheduler() {
+            playSoothingVideoAt(getScheduledVideoIndex());
+
+            setInterval(() => {
+                if (isLocalVideoMode) return;
+                const scheduledIndex = getScheduledVideoIndex();
+                if (scheduledIndex !== activeVideoIndex) {
+                    playSoothingVideoAt(scheduledIndex);
+                }
+            }, 30000);
+        }
+
+        function loadLocalVideoFile(file) {
+            const videoEl = document.getElementById('soothing-ocean-video');
+            const labelEl = document.getElementById('ocean-scene-label');
+            if (!videoEl || !file) return;
+
+            isLocalVideoMode = true;
+            if (videoEl.dataset.objectUrl) {
+                try { URL.revokeObjectURL(videoEl.dataset.objectUrl); } catch (e) {}
+            }
+
+            const objectUrl = URL.createObjectURL(file);
+            videoEl.dataset.objectUrl = objectUrl;
+            enforceStrictMute(videoEl);
+            videoEl.loop = true;
+            videoEl.onplaying = () => { videoEl.style.opacity = '1'; };
+            videoEl.src = objectUrl;
+            videoEl.load();
+            videoEl.play().catch(() => {});
+            if (labelEl) labelEl.innerText = 'LOCAL VIDEO';
         }
 
         // =========================================================================
-        // 3. ON-DEMAND CELEBRATION CONFETTI BURST (HIDDEN & 0% CPU WHEN IDLE)
+        // 2. GPU-COMPOSITED OPEN-SKY BLR -> THAILAND FLIGHT ARC ANIMATION
         // =========================================================================
-        let confettiPieces = [];
-        let confettiRunning = false;
+        function startOpenSkyFlight() {
+            const box = document.getElementById('flight-arc-container');
+            const jet = document.getElementById('flight-jet-icon');
+            if (!box || !jet) return;
+
+            const FLIGHT_MS = 7400;
+            const PAUSE_MS = 1600;
+            const CYCLE_MS = FLIGHT_MS + PAUSE_MS;
+            let startTime = null;
+
+            function step(ts) {
+                if (!startTime) startTime = ts;
+                const elapsed = (ts - startTime) % CYCLE_MS;
+                const rawT = Math.min(1, elapsed / FLIGHT_MS);
+                const t = rawT < 0.5 ? 2 * rawT * rawT : 1 - Math.pow(-2 * rawT + 2, 2) / 2;
+
+                const w = box.offsetWidth || 420;
+                const h = box.offsetHeight || 52;
+                const sx = w / 420;
+                const sy = h / 52;
+
+                // Matches SVG curve: M 8 40 Q 210 4 412 40
+                const p0x = 8, p0y = 40;
+                const p1x = 210, p1y = 4;
+                const p2x = 412, p2y = 40;
+                const inv = 1 - t;
+
+                const bx = inv * inv * p0x + 2 * inv * t * p1x + t * t * p2x;
+                const by = inv * inv * p0y + 2 * inv * t * p1y + t * t * p2y;
+
+                const dx = 2 * inv * (p1x - p0x) + 2 * t * (p2x - p1x);
+                const dy = 2 * inv * (p1y - p0y) + 2 * t * (p2y - p1y);
+                const angleDeg = Math.atan2(dy * sy, dx * sx) * (180 / Math.PI);
+
+                let opacity = 1;
+                if (elapsed > FLIGHT_MS) {
+                    opacity = Math.max(0, 1 - ((elapsed - FLIGHT_MS) / PAUSE_MS) * 1.4);
+                } else if (rawT < 0.08) {
+                    opacity = rawT / 0.08;
+                }
+
+                jet.style.transform = `translate3d(${(bx * sx).toFixed(1)}px, ${(by * sy).toFixed(1)}px, 0) rotate(${angleDeg.toFixed(1)}deg)`;
+                jet.style.opacity = opacity.toFixed(2);
+                requestAnimationFrame(step);
+            }
+
+            requestAnimationFrame(step);
+        }
+
+        // =========================================================================
+        // 3. ON-DEMAND GOLDEN CELEBRATION CONFETTI & LEAD-CHANGE BANNER
+        // =========================================================================
+        let confettiAnimId = null;
 
         function launchCelebrationBurst() {
             const canvas = document.getElementById('confetti-canvas');
             if (!canvas) return;
+
             canvas.classList.remove('hidden');
-
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
             const ctx = canvas.getContext('2d');
-            // Cap internal buffer to 960x540 so even 4K Smart TVs render confetti effortlessly
-            canvas.width = 960;
-            canvas.height = 540;
+            if (!ctx) return;
 
-            const palette = ['#FDE047', '#F59E0B', '#2DD4BF', '#FB7185', '#38BDF8', '#FFFBEB'];
-            const origins = [
-                { x: 480, y: 170 },
-                { x: 260, y: 240 },
-                { x: 700, y: 240 }
-            ];
+            if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
 
-            origins.forEach((origin, idx) => {
-                const count = idx === 0 ? 48 : 26;
-                for (let i = 0; i < count; i++) {
-                    const angle = Math.random() * Math.PI * 2;
-                    const speed = 2.4 + Math.random() * 6.5;
-                    confettiPieces.push({
-                        x: origin.x,
-                        y: origin.y,
-                        vx: Math.cos(angle) * speed,
-                        vy: Math.sin(angle) * speed - 3.2,
-                        w: 4 + Math.random() * 4.5,
-                        h: 2.5 + Math.random() * 2.5,
-                        color: palette[Math.floor(Math.random() * palette.length)],
-                        rot: Math.random() * Math.PI * 2,
-                        vRot: (Math.random() - 0.5) * 0.22,
-                        life: 1.0
-                    });
-                }
-            });
+            const colors = ['#FFF7DF', '#F2CE74', '#C98E29', '#38BDF8', '#FFFFFF'];
+            const particles = Array.from({ length: 130 }, () => ({
+                x: canvas.width * (0.35 + Math.random() * 0.3),
+                y: canvas.height * 0.24 + (Math.random() * 50 - 25),
+                vx: (Math.random() - 0.5) * 15,
+                vy: -(6 + Math.random() * 11),
+                size: 5 + Math.random() * 6,
+                color: colors[Math.floor(Math.random() * colors.length)],
+                rotation: Math.random() * Math.PI * 2,
+                vRot: (Math.random() - 0.5) * 0.22,
+                alpha: 1
+            }));
 
-            if (confettiRunning) return;
-            confettiRunning = true;
+            const startTs = performance.now();
+            const DURATION_MS = 3800;
 
-            function step() {
+            function frame(now) {
+                const elapsed = now - startTs;
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
-                confettiPieces = confettiPieces.filter(p => p.life > 0.03);
 
-                for (const p of confettiPieces) {
+                let alive = 0;
+                for (const p of particles) {
                     p.x += p.vx;
                     p.y += p.vy;
-                    p.vy += 0.16;
-                    p.vx *= 0.985;
-                    p.rot += p.vRot;
-                    p.life -= 0.014;
-
-                    ctx.save();
-                    ctx.translate(p.x, p.y);
-                    ctx.rotate(p.rot);
-                    ctx.globalAlpha = Math.max(0, p.life);
-                    ctx.fillStyle = p.color;
-                    ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-                    ctx.restore();
+                    p.vy += 0.24;
+                    p.vx *= 0.99;
+                    p.rotation += p.vRot;
+                    if (elapsed > 2300) {
+                        p.alpha = Math.max(0, 1 - (elapsed - 2300) / 1500);
+                    }
+                    if (p.alpha > 0.02 && p.y < canvas.height + 40) {
+                        alive++;
+                        ctx.save();
+                        ctx.globalAlpha = p.alpha;
+                        ctx.translate(p.x, p.y);
+                        ctx.rotate(p.rotation);
+                        ctx.fillStyle = p.color;
+                        ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
+                        ctx.restore();
+                    }
                 }
 
-                if (confettiPieces.length > 0) {
-                    requestAnimationFrame(step);
+                if (alive > 0 && elapsed < DURATION_MS) {
+                    confettiAnimId = requestAnimationFrame(frame);
                 } else {
                     ctx.clearRect(0, 0, canvas.width, canvas.height);
                     canvas.classList.add('hidden');
-                    confettiRunning = false;
+                    confettiAnimId = null;
                 }
             }
-            requestAnimationFrame(step);
+
+            confettiAnimId = requestAnimationFrame(frame);
         }
 
-        function triggerLeadChangeBanner(leaderName) {
+        function triggerLeadChangeBanner(newLeaderName) {
             const toast = document.getElementById('lead-change-toast');
             const textEl = document.getElementById('lead-change-text');
             if (!toast || !textEl) return;
-            textEl.innerText = `NEW #1 LEADER — ${leaderName.toUpperCase()} TAKES TOP SPOT FOR BANGKOK!`;
-            toast.classList.remove('hidden', 'lead-banner-active');
+
+            textEl.innerText = `${newLeaderName.toUpperCase()} TAKES #1 FOR THE THAILAND TRIP`;
+            toast.classList.remove('hidden', 'lead-toast-active');
             void toast.offsetWidth;
-            toast.classList.add('lead-banner-active');
+            toast.classList.add('lead-toast-active');
             launchCelebrationBurst();
-            setTimeout(() => { toast.classList.add('hidden'); }, 6600);
+
+            setTimeout(() => {
+                toast.classList.remove('lead-toast-active');
+                toast.classList.add('hidden');
+            }, 6900);
         }
 
         // =========================================================================
-        // 5. LIVE CLOCK, HEADER MONTH & DECEMBER TAKEOFF COUNTDOWN
+        // 4. PROPORTIONAL 1920x1080 STAGE SCALER (FITS ANY TV WITH ZERO OVERFLOW)
+        // =========================================================================
+        function fitStageToViewport() {
+            const stage = document.getElementById('stage-root');
+            if (!stage) return;
+            const vw = Math.min(window.innerWidth || 1920, document.documentElement.clientWidth || 1920);
+            const vh = Math.min(window.innerHeight || 1080, document.documentElement.clientHeight || 1080);
+            const scale = Math.min(vw / 1920, vh / 1080);
+            stage.style.transform = `translate3d(-50%, -50%, 0) scale(${scale})`;
+        }
+
+        window.addEventListener('resize', fitStageToViewport);
+        window.addEventListener('orientationchange', fitStageToViewport);
+        document.addEventListener('fullscreenchange', () => {
+            fitStageToViewport();
+            setTimeout(fitStageToViewport, 200);
+        });
+
+        // =========================================================================
+        // 5. LIVE CLOCK, MONTH-END COUNTDOWN & PRESERVED SMART TV KEEP-AWAKE SYSTEM
         // =========================================================================
         function updateClockAndCountdown() {
             const now = new Date();
+            const clockEl = document.getElementById('live-clock');
+            const monthEl = document.getElementById('header-month');
+            const cdEl = document.getElementById('december-countdown');
+
             try {
-                const clockEl = document.getElementById('live-clock');
-                const dateEl = document.getElementById('live-date');
                 if (clockEl) {
                     clockEl.innerText = now.toLocaleTimeString('en-US', {
-                        hour: 'numeric',
+                        hour: '2-digit',
                         minute: '2-digit',
                         hour12: true
                     });
                 }
-                if (dateEl) {
-                    dateEl.innerText = now.toLocaleDateString('en-US', {
-                        weekday: 'short',
-                        month: 'short',
-                        day: 'numeric'
-                    });
+                if (monthEl) {
+                    const label = `${now.toLocaleString('en-US', { month: 'long' }).toUpperCase()} ${now.getFullYear()}`;
+                    if (monthEl.innerText !== label) monthEl.innerText = label;
                 }
-
-                const month = now.toLocaleString('en-US', { month: 'long' }).toUpperCase();
-                const year = now.getFullYear();
-                const headerMonth = document.getElementById('header-month');
-                if (headerMonth && headerMonth.dataset.month !== `${month}-${year}`) {
-                    headerMonth.innerText = `${month} ${year}`;
-                    headerMonth.dataset.month = `${month}-${year}`;
-                }
-
-                const target = new Date(year, 11, 31, 23, 59, 59);
-                const diff = Math.max(0, target.getTime() - now.getTime());
-                const days = String(Math.floor(diff / (1000 * 60 * 60 * 24))).padStart(2, '0');
-                const hours = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, '0');
-                const mins = String(Math.floor((diff / (1000 * 60)) % 60)).padStart(2, '0');
-                const secs = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
-
-                const countdownEl = document.getElementById('december-countdown');
-                if (countdownEl) {
-                    countdownEl.innerText = `${days}D : ${hours}H : ${mins}M : ${secs}S`;
+                if (cdEl) {
+                    const endOfMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0, 23, 59, 59);
+                    const diffMs = Math.max(0, endOfMonth - now);
+                    const pad = (n) => String(n).padStart(2, '0');
+                    const d = pad(Math.floor(diffMs / 86400000));
+                    const h = pad(Math.floor((diffMs / 3600000) % 24));
+                    const m = pad(Math.floor((diffMs / 60000) % 60));
+                    const s = pad(Math.floor((diffMs / 1000) % 60));
+                    cdEl.innerText = `${d}d ${h}h ${m}m ${s}s`;
                 }
             } catch (e) {
-                const clockEl = document.getElementById('live-clock');
                 if (clockEl) clockEl.innerText = now.toTimeString().split(' ')[0];
             }
         }
-        updateClockAndCountdown();
-        setInterval(updateClockAndCountdown, 1000);
 
-        // =========================================================================
-        // 6. PRESERVED SMART TV HARDWARE AUTO-RELOAD & AUDIO KEEP-AWAKE HEARTBEAT
-        // =========================================================================
+        // Preserved 5-Minute Hardware Smart TV Reload
         const TV_AUTO_RELOAD_MINUTES = 5;
         setTimeout(() => { window.location.reload(); }, TV_AUTO_RELOAD_MINUTES * 60 * 1000);
 
+        // Preserved Smart TV Keep-Awake Audio Heartbeat
+        let tvAudioInitialized = false;
         let tvAudioCtx = null;
-        let tvHeartbeatInterval = null;
 
         function initTvKeepAlive() {
             try {
-                const AudioContext = window.AudioContext || window.webkitAudioContext;
-                if (!AudioContext) return;
-                if (!tvAudioCtx) {
-                    tvAudioCtx = new AudioContext();
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContextClass) return;
+
+                if (!tvAudioCtx) tvAudioCtx = new AudioContextClass();
+                if (tvAudioCtx.state === 'suspended') tvAudioCtx.resume().catch(() => {});
+                if (tvAudioInitialized) return;
+                tvAudioInitialized = true;
+
+                setInterval(() => {
+                    try {
+                        if (!tvAudioCtx) return;
+                        if (tvAudioCtx.state === 'suspended') tvAudioCtx.resume().catch(() => {});
+                        const osc = tvAudioCtx.createOscillator();
+                        const gain = tvAudioCtx.createGain();
+                        gain.gain.value = 0.0001;
+                        osc.connect(gain);
+                        gain.connect(tvAudioCtx.destination);
+                        osc.start();
+                        osc.stop(tvAudioCtx.currentTime + 0.1);
+                    } catch (err) {}
+                }, 25000);
+            } catch (e) {}
+        }
+
+        // Preserved Screen Wake Lock API
+        let wakeLock = null;
+        async function requestWakeLock() {
+            try {
+                if ('wakeLock' in navigator) {
+                    wakeLock = await navigator.wakeLock.request('screen');
                 }
-                if (tvAudioCtx.state === 'suspended') {
-                    tvAudioCtx.resume().catch(() => {});
-                }
-                if (!tvHeartbeatInterval) {
-                    tvHeartbeatInterval = setInterval(() => {
-                        try {
-                            if (tvAudioCtx.state === 'suspended') tvAudioCtx.resume().catch(() => {});
-                            const osc = tvAudioCtx.createOscillator();
-                            const gain = tvAudioCtx.createGain();
-                            gain.gain.value = 0.0001;
-                            osc.connect(gain);
-                            gain.connect(tvAudioCtx.destination);
-                            osc.start();
-                            osc.stop(tvAudioCtx.currentTime + 0.1);
-                        } catch (err) {}
-                    }, 25000);
-                }
-            } catch (e) {
-                console.log("Audio Heartbeat not supported");
-            }
+            } catch (err) {}
         }
 
         // =========================================================================
-        // 7. PRESERVED GOOGLE SHEETS CONFIG, CSV PARSER & PORTRAIT HELPERS
+        // 6. GOOGLE SHEETS LIVE SYNC, FORMATTING & STUDIO PORTRAIT LOADER
         // =========================================================================
         const SHEET_ID = '1zm49yxiWzi8LCrazWa7VMTNQO0f5qPRmY3Sf0ILVyQw';
         const SHEET_NAME_PHOTOS = 'Employee Photo';
         const SHEET_NAME_SALES = 'Sheet2';
         const REFRESH_INTERVAL_MS = 20000;
 
-        let previousDataHash = "";
-        let previousLeaderName = "";
+        let previousDataHash = '';
+        let previousLeaderName = '';
         let maxSalesBenchmark = 1;
         const loader = document.getElementById('loader');
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
 
         function parseCSV(text) {
             const result = [];
             let row = [];
             let inQuotes = false;
-            let currentValue = "";
+            let currentValue = '';
             for (let i = 0; i < text.length; i++) {
                 const char = text[i];
                 if (char === '"') {
@@ -939,13 +928,13 @@
                     }
                 } else if (char === ',' && !inQuotes) {
                     row.push(currentValue);
-                    currentValue = "";
+                    currentValue = '';
                 } else if ((char === '\n' || char === '\r') && !inQuotes) {
                     if (char === '\r' && text[i + 1] === '\n') i++;
                     row.push(currentValue);
                     result.push(row);
                     row = [];
-                    currentValue = "";
+                    currentValue = '';
                 } else {
                     currentValue += char;
                 }
@@ -958,499 +947,385 @@
         }
 
         function formatPlainNumber(num) {
+            const safeVal = Number.isFinite(num) ? Math.round(num) : 0;
             try {
-                return new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 }).format(Math.round(num));
+                return new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 }).format(safeVal);
             } catch (e) {
-                return Math.floor(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+                return String(safeVal).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
             }
         }
 
-        function formatRupees(num, symbolClass = "font-normal text-amber-100/55 mr-[3px]") {
-            return `<span class="${symbolClass}">₹</span>${formatPlainNumber(num)}`;
+        function formatRupees(num) {
+            return `<span class="opacity-70 font-semibold mr-[2px]">₹</span>${formatPlainNumber(num)}`;
         }
 
-        function animateValue(element, start, end, duration, symbolClass) {
+        function animateValue(element, start, end, duration) {
             let startTimestamp = null;
-            let lastUpdate = 0;
             const step = (timestamp) => {
                 if (!document.contains(element)) return;
                 if (!startTimestamp) startTimestamp = timestamp;
                 const progress = Math.min((timestamp - startTimestamp) / duration, 1);
-
-                // Throttle DOM text updates to ~25fps so Smart TV video stays silky smooth
-                if (progress >= 1 || timestamp - lastUpdate >= 40) {
-                    lastUpdate = timestamp;
-                    const easeOut = 1 - Math.pow(1 - progress, 4);
-                    const currentVal = Math.floor(easeOut * (end - start) + start);
-                    element.innerHTML = formatRupees(currentVal, symbolClass);
-                }
-
+                const easeOut = 1 - Math.pow(1 - progress, 4);
+                const currentVal = Math.floor(easeOut * (end - start) + start);
+                element.innerHTML = formatRupees(currentVal);
                 if (progress < 1) {
                     window.requestAnimationFrame(step);
                 } else {
-                    element.innerHTML = formatRupees(end, symbolClass);
+                    element.innerHTML = formatRupees(end);
                 }
             };
             window.requestAnimationFrame(step);
         }
 
         function resolvePhotoSources(rawUrl) {
-            if (!rawUrl) return null;
-            const trimmed = rawUrl.trim();
-            if (!trimmed) return null;
-
-            const driveMatch = trimmed.match(/(?:\/d\/|id=|open\?id=)([\w-]+)/);
+            const clean = (rawUrl || '').trim();
+            if (!clean) return [];
+            const driveMatch = clean.match(/(?:\/d\/|id=)([\w-]+)/);
             if (driveMatch && driveMatch[1]) {
                 const fileId = driveMatch[1];
-                return {
-                    primary: `https://drive.google.com/thumbnail?id=${fileId}&sz=s1200-c`,
-                    fallback1: `https://lh3.googleusercontent.com/d/${fileId}=s800`,
-                    fallback2: `https://drive.google.com/uc?export=view&id=${fileId}`
-                };
+                return [
+                    `https://drive.google.com/thumbnail?id=${fileId}&sz=s1200-c`,
+                    `https://lh3.googleusercontent.com/d/${fileId}=s800`
+                ];
             }
-            return { primary: trimmed, fallback1: '', fallback2: '' };
+            return [clean];
         }
 
-        window.handlePortraitFallback = function(img) {
-            const stage = parseInt(img.dataset.fallbackStage || '0', 10);
-            if (stage === 0 && img.dataset.fallback1) {
-                img.dataset.fallbackStage = '1';
-                img.src = img.dataset.fallback1;
-            } else if (stage <= 1 && img.dataset.fallback2) {
-                img.dataset.fallbackStage = '2';
-                img.src = img.dataset.fallback2;
+        function handlePortraitFallback(imgEl) {
+            if (!imgEl) return;
+            const fallbackUrl = imgEl.getAttribute('data-fallback-src');
+            if (fallbackUrl && imgEl.src !== fallbackUrl) {
+                imgEl.removeAttribute('data-fallback-src');
+                imgEl.src = fallbackUrl;
             } else {
-                img.style.display = 'none';
+                imgEl.style.display = 'none';
             }
-        };
+        }
 
-        function buildPortraitHtml(employee, monogramSizePx, monogramBg, monogramTextClass) {
-            const initial = (employee.name || '?').trim().charAt(0).toUpperCase();
-            const fallbackDiv = `
-                <div class="absolute inset-0 flex items-center justify-center font-serif font-extrabold ${monogramTextClass}"
-                     style="background: ${monogramBg}; font-size: ${monogramSizePx}px;">
-                    ${initial}
+        function buildStudioPortrait(employee, fallbackBg, monogramClass, fontSizeClass) {
+            const initials = escapeHtml(
+                (employee.name || '?')
+                    .trim()
+                    .split(/\s+/)
+                    .slice(0, 2)
+                    .map(w => w.charAt(0).toUpperCase())
+                    .join('')
+            );
+
+            const monogram = `
+                <div class="absolute inset-0 flex items-center justify-center font-display font-extrabold ${fontSizeClass} ${monogramClass}"
+                     style="background: ${fallbackBg};">
+                    ${initials}
                 </div>
             `;
 
-            if (!employee.photoSrc || !employee.photoSrc.primary) {
-                return fallbackDiv;
+            if (!employee.photoSources || employee.photoSources.length === 0) {
+                return monogram;
             }
 
-            const safePrimary = employee.photoSrc.primary.replace(/"/g, '&quot;');
-            const safeFb1 = (employee.photoSrc.fallback1 || '').replace(/"/g, '&quot;');
-            const safeFb2 = (employee.photoSrc.fallback2 || '').replace(/"/g, '&quot;');
+            const primarySrc = escapeHtml(employee.photoSources[0]);
+            const secondaryAttr = employee.photoSources[1]
+                ? `data-fallback-src="${escapeHtml(employee.photoSources[1])}"`
+                : '';
 
             return `
-                ${fallbackDiv}
-                <img src="${safePrimary}"
-                     data-fallback1="${safeFb1}"
-                     data-fallback2="${safeFb2}"
-                     data-fallback-stage="0"
+                ${monogram}
+                <img src="${primarySrc}"
+                     ${secondaryAttr}
                      referrerpolicy="no-referrer"
-                     alt="${employee.name.replace(/"/g, '&quot;')}"
-                     class="avatar-photo relative z-10"
+                     alt="${escapeHtml(employee.name)}"
+                     class="portrait-img relative z-10"
                      onerror="handlePortraitFallback(this)">
             `;
         }
 
-        // =========================================================================
-        // 8. 2-TIER CHAMPIONSHIP PODIUM CARD BUILDERS (CLEAN, UNCLUTTERED, LUXURY)
-        // =========================================================================
-
-        // TIER 1 CENTER (680px x 556px): ELEVATED #1 CHAMPION PODIUM
-        function buildPodiumCenterCard(employee, runnerUp) {
-            const lead = runnerUp ? Math.max(0, employee.sales - runnerUp.sales) : employee.sales;
-            const leadPct = runnerUp && runnerUp.sales > 0 ? ((lead / runnerUp.sales) * 100).toFixed(1) : null;
-            const leadBadge = runnerUp && lead > 0
-                ? `▲ +₹${formatPlainNumber(lead)} LEAD${leadPct ? ` (+${leadPct}%)` : ''}`
-                : `CURRENT #1 LEADER`;
-
-            const hasTl = employee.tl && employee.tl !== 'N/A';
-            const hasRm = employee.rm && employee.rm !== 'N/A';
-            const teamMeta = hasTl
-                ? `TL: ${employee.tl}${hasRm ? `  •  RM: ${employee.rm}` : ''}`
-                : `BANGKOK BOUND • TOP PERFORMER`;
-
-            const portraitHtml = buildPortraitHtml(
-                employee,
-                84,
-                'radial-gradient(circle at 30% 25%, rgba(251,191,36,0.42), #082030 80%)',
-                'text-amber-200'
-            );
-
-            return `
-                <article class="podium-champ-shell w-[680px] h-[556px] shrink-0 anim-enter">
-                    <div class="podium-champ-inner px-[34px] pt-[24px] pb-[24px] flex flex-col items-center justify-between text-center">
-
-                        <!-- Etched Architectural Numeral Watermark -->
-                        <div class="rank-watermark top-[-16px] left-[22px] text-[158px] text-amber-200/[0.06]">01</div>
-
-                        <!-- 1. Clean Top Crown Crest -->
-                        <div class="w-full flex items-center justify-between relative z-10 shrink-0">
-                            <div class="inline-flex items-center gap-[9px] px-[18px] py-[7px] rounded-full bg-gradient-to-r from-amber-300 via-yellow-100 to-amber-400 text-slate-950 font-mono font-extrabold text-[13.5px] uppercase tracking-[0.16em] shadow-md">
-                                <span class="inline-block text-[16px] leading-none">👑</span>
-                                <span>1ST PLACE • LEADER</span>
-                            </div>
-
-                            <span class="px-[14px] py-[6px] rounded-full bg-emerald-400/20 border border-emerald-300/45 font-mono font-extrabold text-[13px] text-emerald-100 tabular-nums whitespace-nowrap">
-                                ${leadBadge}
-                            </span>
-                        </div>
-
-                        <!-- 2. Hero Circular Studio Portrait with Gold Orbital Ring (214px) -->
-                        <div class="relative w-[218px] h-[218px] flex items-center justify-center shrink-0 z-10">
-                            <!-- Crisp Architectural Dashed Gold Orbital Ring (Static = Zero GPU Cost) -->
-                            <svg class="absolute inset-[-10px] w-[238px] h-[238px] pointer-events-none" viewBox="0 0 240 240" fill="none">
-                                <circle cx="120" cy="120" r="115" stroke="url(#champRingGrad)" stroke-width="1.5" stroke-dasharray="10 10" opacity="0.72"/>
-                                <defs>
-                                    <linearGradient id="champRingGrad" x1="0" y1="0" x2="240" y2="240">
-                                        <stop offset="0%" stop-color="#FEF08A"/>
-                                        <stop offset="50%" stop-color="#F59E0B"/>
-                                        <stop offset="100%" stop-color="#2DD4BF"/>
-                                    </linearGradient>
-                                </defs>
-                            </svg>
-                            <!-- Sculpted Gold Frame -->
-                            <div class="w-[214px] h-[214px] rounded-full p-[4px] shadow-[0_14px_32px_rgba(2,12,22,0.68)]"
-                                 style="background: linear-gradient(135deg, #FEF08A 0%, #F59E0B 52%, #2DD4BF 100%);">
-                                <div class="w-full h-full rounded-full overflow-hidden bg-[#082030] relative border-[3.5px] border-[#061824]">
-                                    ${portraitHtml}
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- 3. Monumental Champion Name & Team -->
-                        <div class="w-full flex flex-col items-center gap-[5px] relative z-10 shrink-0 px-[8px]">
-                            <h2 class="font-serif font-extrabold text-[40px] text-white tracking-tight leading-[1.08] line-clamp-2 break-words drop-shadow-md"
-                                title="${employee.name}">
-                                ${employee.name}
-                            </h2>
-                            <div class="font-mono font-semibold text-[12.5px] uppercase tracking-[0.16em] text-teal-100/80 truncate max-w-full"
-                                 title="${teamMeta}">
-                                ${teamMeta}
-                            </div>
-                        </div>
-
-                        <!-- 4. Clean Illuminated Revenue Pedestal -->
-                        <div class="w-full rounded-[22px] bg-[#04141F]/55 border border-amber-200/35 px-[24px] py-[16px] flex flex-col items-center justify-center relative z-10 shrink-0 shadow-[inset_0_0_28px_rgba(251,191,36,0.09)]">
-                            <span class="font-mono font-bold text-[11px] uppercase tracking-[0.22em] text-amber-100/75 mb-[4px]">
-                                TOTAL REVENUE
-                            </span>
-                            <div class="font-mono font-extrabold text-[62px] leading-none tracking-tight tabular-nums text-champagne-money numeric-counter whitespace-nowrap"
-                                 data-target-value="${employee.sales}"
-                                 data-symbol-class="font-semibold text-amber-200/75 mr-[4px]">
-                                <span class="font-semibold text-amber-200/75 mr-[4px]">₹</span>0
-                            </div>
-                        </div>
-
-                        <!-- Bottom Illuminated Gold Podium Step Rim -->
-                        <div class="absolute bottom-0 inset-x-[18%] h-[4px] rounded-t-full bg-gradient-to-r from-transparent via-amber-300 to-transparent shadow-[0_0_20px_rgba(251,191,36,0.9)]"></div>
-                    </div>
-                </article>
-            `;
-        }
-
-        // TIER 1 FLANKS (#2 Left: 556px x 478px | #3 Right: 556px x 442px) — TRUE STEPPED PODIUM
-        function buildPodiumSideCard(employee, rank, leaderSales) {
-            const isSecond = rank === 2;
-            const gap = Math.max(0, leaderSales - employee.sales);
-            const pct = leaderSales > 0 ? Math.min(100, (employee.sales / leaderSales) * 100) : 0;
-
-            const cfg = isSecond ? {
-                heightClass: 'h-[478px]',
-                portraitSize: 'w-[166px] h-[166px]',
-                nameSize: 'text-[31px]',
-                moneySize: 'text-[44px]',
-                numeral: '02',
-                placeLabel: '2ND PLACE',
-                topGlow: 'radial-gradient(ellipse 85% 48% at 50% 0%, rgba(45, 212, 191, 0.28) 0%, transparent 72%)',
-                borderCol: 'rgba(94, 234, 212, 0.48)',
-                ringGrad: 'linear-gradient(135deg, #CCFBF1 0%, #2DD4BF 55%, #0EA5E9 100%)',
-                barGrad: 'linear-gradient(90deg, #0D9488 0%, #2DD4BF 65%, #CCFBF1 100%)',
-                pillClass: 'bg-teal-300/20 border-teal-200/50 text-teal-100',
-                accentHex: '#2DD4BF',
-                accentText: 'text-teal-200',
-                watermarkCol: 'text-teal-200/[0.07]',
-                monogramBg: 'radial-gradient(circle at 30% 25%, rgba(45,212,191,0.42), #072230 80%)',
-                delay: '0.12s'
-            } : {
-                heightClass: 'h-[442px]',
-                portraitSize: 'w-[148px] h-[148px]',
-                nameSize: 'text-[29px]',
-                moneySize: 'text-[41px]',
-                numeral: '03',
-                placeLabel: '3RD PLACE',
-                topGlow: 'radial-gradient(ellipse 85% 48% at 50% 0%, rgba(251, 113, 133, 0.26) 0%, transparent 72%)',
-                borderCol: 'rgba(253, 164, 175, 0.44)',
-                ringGrad: 'linear-gradient(135deg, #FFE4E6 0%, #FB7185 55%, #FB923C 100%)',
-                barGrad: 'linear-gradient(90deg, #E11D48 0%, #FB7185 65%, #FFE4E6 100%)',
-                pillClass: 'bg-rose-300/20 border-rose-200/50 text-rose-100',
-                accentHex: '#FB7185',
-                accentText: 'text-rose-200',
-                watermarkCol: 'text-rose-200/[0.07]',
-                monogramBg: 'radial-gradient(circle at 30% 25%, rgba(251,113,133,0.40), #1E1324 80%)',
-                delay: '0.20s'
-            };
-
-            const gapText = gap > 0 ? `₹${formatPlainNumber(gap)} TO #1` : 'TIED FOR #1!';
-            const portraitHtml = buildPortraitHtml(employee, isSecond ? 64 : 58, cfg.monogramBg, cfg.accentText);
-
-            return `
-                <article class="podium-step-card w-[556px] ${cfg.heightClass} px-[30px] pt-[20px] pb-[22px] flex flex-col items-center justify-between text-center shrink-0 anim-enter"
-                         style="animation-delay: ${cfg.delay}; border-color: ${cfg.borderCol};">
-
-                    <!-- Luminous Top Rim & Atmospheric Wash -->
-                    <div class="absolute inset-0 pointer-events-none" style="background: ${cfg.topGlow};"></div>
-                    <div class="absolute top-0 inset-x-[16%] h-[3px] rounded-b-full" style="background: ${cfg.ringGrad}; box-shadow: 0 0 18px ${cfg.accentHex};"></div>
-
-                    <!-- Etched Architectural Watermark -->
-                    <div class="rank-watermark top-[-10px] right-[18px] text-[134px] ${cfg.watermarkCol}">${cfg.numeral}</div>
-
-                    <!-- 1. Top Rank & Pace Header -->
-                    <div class="w-full flex items-center justify-between relative z-10 shrink-0">
-                        <span class="px-[14px] py-[5px] rounded-full border font-mono font-extrabold text-[12.5px] uppercase tracking-[0.16em] ${cfg.pillClass}">
-                            #${cfg.numeral} • ${cfg.placeLabel}
-                        </span>
-                        <span class="font-mono font-extrabold text-[13px] tabular-nums ${cfg.accentText}">
-                            ${pct.toFixed(0)}% OF #1
-                        </span>
-                    </div>
-
-                    <!-- 2. Circular Studio Portrait -->
-                    <div class="${cfg.portraitSize} shrink-0 rounded-full p-[3.5px] relative z-10 shadow-2xl"
-                         style="background: ${cfg.ringGrad}; box-shadow: 0 14px 36px rgba(2,12,22,0.68), 0 0 26px ${cfg.accentHex}38;">
-                        <div class="w-full h-full rounded-full overflow-hidden bg-[#061A26] relative border-[3px] border-[#04141E]">
-                            ${portraitHtml}
-                        </div>
-                    </div>
-
-                    <!-- 3. Full Name -->
-                    <h3 class="font-serif font-bold ${cfg.nameSize} text-white tracking-tight leading-[1.1] line-clamp-2 break-words relative z-10 w-full px-[6px]"
-                        title="${employee.name}">
-                        ${employee.name}
-                    </h3>
-
-                    <!-- 4. Revenue, Wave Progress Bar & Exact Gap -->
-                    <div class="w-full flex flex-col items-center gap-[10px] relative z-10 shrink-0">
-                        <div class="font-mono font-extrabold ${cfg.moneySize} text-white leading-none tracking-tight tabular-nums numeric-counter whitespace-nowrap"
-                             data-target-value="${employee.sales}"
-                             data-symbol-class="font-normal text-amber-100/55 mr-[3px]">
-                            <span class="font-normal text-amber-100/55 mr-[3px]">₹</span>0
-                        </div>
-
-                        <div class="w-full flex items-center gap-[14px]">
-                            <div class="flex-1 h-[8px] rounded-full bg-white/12 overflow-hidden relative">
-                                <div class="volume-fill relative h-full rounded-full"
-                                     style="width: 0%; background: ${cfg.barGrad}; transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);"
-                                     data-target-width="${Math.max(5, pct).toFixed(1)}%"></div>
-                            </div>
-                            <span class="font-mono font-bold text-[12px] uppercase tracking-[0.08em] ${cfg.accentText} tabular-nums whitespace-nowrap shrink-0">
-                                ${gapText}
-                            </span>
-                        </div>
-                    </div>
-                </article>
-            `;
-        }
-
-        // TIER 2 CHALLENGERS DECK (910px x 202px EACH): RANKS #4 & #5
-        function buildLowerTierCard(employee, rank, leaderSales) {
-            const isFourth = rank === 4;
-            const gap = Math.max(0, leaderSales - employee.sales);
-            const pct = leaderSales > 0 ? Math.min(100, (employee.sales / leaderSales) * 100) : 0;
-
-            const cfg = isFourth ? {
-                numeral: '04',
-                placeLabel: '4TH PLACE',
-                sideGlow: 'radial-gradient(ellipse 55% 120% at 0% 50%, rgba(251, 191, 36, 0.22) 0%, transparent 72%)',
-                borderCol: 'rgba(253, 224, 130, 0.40)',
-                ringGrad: 'linear-gradient(135deg, #FEF08A, #F97316)',
-                barGrad: 'linear-gradient(90deg, #D97706 0%, #FBBF24 65%, #FEF3C7 100%)',
-                pillClass: 'bg-amber-300/18 border-amber-200/45 text-amber-100',
-                accentHex: '#FBBF24',
-                accentText: 'text-amber-200',
-                monogramBg: 'radial-gradient(circle at 30% 25%, rgba(251,191,36,0.36), #1E1A0D 80%)',
-                delay: '0.26s'
-            } : {
-                numeral: '05',
-                placeLabel: '5TH PLACE',
-                sideGlow: 'radial-gradient(ellipse 55% 120% at 0% 50%, rgba(56, 189, 248, 0.22) 0%, transparent 72%)',
-                borderCol: 'rgba(125, 211, 252, 0.40)',
-                ringGrad: 'linear-gradient(135deg, #BAE6FD, #38BDF8)',
-                barGrad: 'linear-gradient(90deg, #0284C7 0%, #38BDF8 65%, #E0F2FE 100%)',
-                pillClass: 'bg-sky-300/18 border-sky-200/45 text-sky-100',
-                accentHex: '#38BDF8',
-                accentText: 'text-sky-200',
-                monogramBg: 'radial-gradient(circle at 30% 25%, rgba(56,189,248,0.36), #091C30 80%)',
-                delay: '0.32s'
-            };
-
-            const portraitHtml = buildPortraitHtml(employee, 52, cfg.monogramBg, cfg.accentText);
-
-            return `
-                <article class="tier2-card w-full h-[202px] px-[28px] py-[20px] flex items-center gap-[22px] anim-enter"
-                         style="animation-delay: ${cfg.delay}; border-color: ${cfg.borderCol};">
-
-                    <!-- Soft Coastal Glow & Left Accent Pillar -->
-                    <div class="absolute inset-0 pointer-events-none" style="background: ${cfg.sideGlow};"></div>
-                    <div class="absolute left-0 top-[22px] bottom-[22px] w-[5px] rounded-r-full"
-                         style="background: ${cfg.ringGrad}; box-shadow: 0 0 14px ${cfg.accentHex};"></div>
-
-                    <!-- 1. Rank Numeral -->
-                    <div class="w-[68px] flex flex-col items-center justify-center shrink-0 relative z-10">
-                        <span class="font-mono font-bold text-[10px] uppercase tracking-[0.18em] text-amber-100/60 leading-none">RANK</span>
-                        <span class="font-mono font-extrabold text-[44px] leading-none mt-[5px] tabular-nums ${cfg.accentText}">
-                            ${cfg.numeral}
-                        </span>
-                    </div>
-
-                    <!-- 2. Circular Portrait (134px) -->
-                    <div class="w-[134px] h-[134px] shrink-0 rounded-full p-[3px] relative z-10 shadow-xl"
-                         style="background: ${cfg.ringGrad}; box-shadow: 0 0 22px ${cfg.accentHex}34;">
-                        <div class="w-full h-full rounded-full overflow-hidden bg-[#061A26] relative border-[2.5px] border-[#04141E]">
-                            ${portraitHtml}
-                        </div>
-                    </div>
-
-                    <!-- 3. Name & Animated Velocity Bar -->
-                    <div class="flex-1 min-w-0 flex flex-col justify-center gap-[10px] relative z-10">
-                        <div class="flex items-center gap-[10px]">
-                            <span class="px-[11px] py-[3px] rounded-full border font-mono font-bold text-[10.5px] uppercase tracking-[0.14em] whitespace-nowrap ${cfg.pillClass}">
-                                ${cfg.placeLabel}
-                            </span>
-                            <span class="font-mono font-extrabold text-[12.5px] tabular-nums ${cfg.accentText} whitespace-nowrap">
-                                ${pct.toFixed(0)}% OF #1
-                            </span>
-                        </div>
-
-                        <h3 class="font-serif font-bold text-[30px] text-white tracking-tight leading-[1.1] line-clamp-2 break-words"
-                            title="${employee.name}">
-                            ${employee.name}
-                        </h3>
-
-                        <div class="w-full h-[8px] rounded-full bg-white/12 overflow-hidden relative">
-                            <div class="volume-fill relative h-full rounded-full"
-                                 style="width: 0%; background: ${cfg.barGrad}; transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);"
-                                 data-target-width="${Math.max(5, pct).toFixed(1)}%"></div>
-                        </div>
-                    </div>
-
-                    <!-- 4. Right-Aligned Revenue & Exact Gap -->
-                    <div class="w-[266px] shrink-0 pl-[20px] border-l border-amber-100/18 flex flex-col items-end justify-center text-right gap-[9px] relative z-10">
-                        <div class="font-mono font-extrabold text-[38px] text-white leading-none tracking-tight tabular-nums numeric-counter whitespace-nowrap"
-                             data-target-value="${employee.sales}"
-                             data-symbol-class="font-normal text-amber-100/55 mr-[3px]">
-                            <span class="font-normal text-amber-100/55 mr-[3px]">₹</span>0
-                        </div>
-                        <div class="px-[12px] py-[5px] rounded-[10px] bg-[#041520]/55 border border-white/12 font-mono font-bold text-[11.5px] uppercase tracking-[0.07em] ${cfg.accentText} tabular-nums whitespace-nowrap">
-                            ₹${formatPlainNumber(gap)} TO #1
-                        </div>
-                    </div>
-                </article>
-            `;
-        }
-
-        // =========================================================================
-        // 9. PRESERVED GOOGLE SHEETS DATA FETCH, MERGE & RENDER ENGINE
-        // =========================================================================
         async function fetchAndMergeData() {
             const cb = Date.now();
             const photosUrl = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(SHEET_NAME_PHOTOS)}&z=${cb}`;
             const salesUrl = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(SHEET_NAME_SALES)}&z=${cb}`;
 
-            try {
-                const fetchTimeout = new Promise((_, reject) =>
-                    setTimeout(() => reject(new Error("Enterprise Network Timeout")), 10000)
-                );
+            const fetchTimeout = new Promise((_, reject) =>
+                setTimeout(() => reject(new Error('Network timeout while fetching standings')), 10000)
+            );
 
-                const [photosRes, salesRes] = await Promise.race([
-                    Promise.all([fetch(photosUrl), fetch(salesUrl)]),
-                    fetchTimeout
-                ]);
+            const [photosRes, salesRes] = await Promise.race([
+                Promise.all([fetch(photosUrl), fetch(salesUrl)]),
+                fetchTimeout
+            ]);
 
-                if (!photosRes.ok || !salesRes.ok) throw new Error("Secure data access denied.");
+            if (!photosRes.ok || !salesRes.ok) {
+                throw new Error('Unable to access live Google Sheet feed.');
+            }
 
-                const photosRaw = parseCSV(await photosRes.text());
-                const salesRaw = parseCSV(await salesRes.text());
+            const photosRaw = parseCSV(await photosRes.text());
+            const salesRaw = parseCSV(await salesRes.text());
 
-                const exactPhotoMap = new Map();
-                const firstNamePhotoMap = new Map();
+            const exactPhotoMap = new Map();
+            const firstNamePhotoMap = new Map();
 
-                photosRaw.forEach(row => {
-                    if (row.length >= 7) {
-                        const fullName = (row[0] || '').trim().toLowerCase().replace(/\s+/g, ' ');
-                        const rawPhotoUrl = (row[6] || '').trim();
-                        const resolved = resolvePhotoSources(rawPhotoUrl);
-                        if (fullName && resolved) {
-                            exactPhotoMap.set(fullName, resolved);
-                            const firstName = fullName.split(' ')[0];
-                            if (firstName && !firstNamePhotoMap.has(firstName)) {
-                                firstNamePhotoMap.set(firstName, resolved);
-                            }
+            photosRaw.forEach((row) => {
+                if (row.length >= 7) {
+                    const fullName = (row[0] || '').trim().toLowerCase();
+                    const rawPhotoUrl = (row[6] || '').trim();
+                    const sources = resolvePhotoSources(rawPhotoUrl);
+                    if (fullName && sources.length > 0) {
+                        exactPhotoMap.set(fullName, sources);
+                        const firstName = fullName.split(/\s+/)[0];
+                        if (firstName && !firstNamePhotoMap.has(firstName)) {
+                            firstNamePhotoMap.set(firstName, sources);
                         }
                     }
-                });
+                }
+            });
 
-                const mergedData = [];
+            const mergedData = [];
+            salesRaw.forEach((row) => {
+                const name = (row[0] || '').toString().trim();
+                const rawSalesStr = (row[1] || '').toString().trim();
+                const rawTl = (row[2] || '').toString().trim();
+                const rawRm = (row[3] || '').toString().trim();
 
-                salesRaw.forEach(row => {
-                    const name = (row[0] || '').toString().trim();
-                    const rawSalesStr = (row[1] || '').toString().trim();
-                    const tl = (row[2] || '').toString().trim() || 'N/A';
-                    const rm = (row[3] || '').toString().trim() || 'N/A';
+                const tl = rawTl && rawTl.toUpperCase() !== 'N/A' ? rawTl : '';
+                const rm = rawRm && rawRm.toUpperCase() !== 'N/A' ? rawRm : '';
 
-                    const cleanSalesStr = rawSalesStr.replace(/[^0-9.-]+/g, "");
-                    const achieved = parseFloat(cleanSalesStr);
+                const cleanSalesStr = rawSalesStr.replace(/[^0-9.-]+/g, '');
+                const achieved = parseFloat(cleanSalesStr);
 
-                    if (name && !isNaN(achieved) && name.toLowerCase() !== 'employee name') {
-                        const normalized = name.toLowerCase().replace(/\s+/g, ' ');
-                        const firstName = normalized.split(' ')[0];
-                        const matchedPhotoSrc = exactPhotoMap.get(normalized) || firstNamePhotoMap.get(firstName) || null;
-                        mergedData.push({ name, sales: achieved, tl, rm, photoSrc: matchedPhotoSrc });
-                    }
-                });
+                if (name && !isNaN(achieved) && name.toLowerCase() !== 'employee name') {
+                    const searchNameLower = name.toLowerCase();
+                    const searchFirstName = searchNameLower.split(/\s+/)[0];
+                    const photoSources =
+                        exactPhotoMap.get(searchNameLower) ||
+                        firstNamePhotoMap.get(searchFirstName) ||
+                        [];
+                    mergedData.push({ name, sales: achieved, tl, rm, photoSources });
+                }
+            });
 
-                mergedData.sort((a, b) => b.sales - a.sales);
-                return mergedData.slice(0, 5);
-            } catch (error) {
-                console.error("Data Sync Error:", error);
-                throw error;
-            }
+            mergedData.sort((a, b) => b.sales - a.sales);
+            return mergedData.slice(0, 5);
         }
 
-        function updateLiveTicker(data) {
-            const ticker = document.getElementById('footer-ticker');
-            if (!ticker || !data || data.length === 0) return;
+        // =========================================================================
+        // 7. SCULPTURAL 5-PILLAR CHAMPIONSHIP PODIUM BUILDER (#4 | #2 | #1 | #3 | #5)
+        //    Clean, zero-clutter broadcast aesthetics built for 20-foot TV impact.
+        // =========================================================================
+        const PODIUM_SPECS = {
+            1: {
+                width: 'w-[444px]',
+                height: 'h-[792px]',
+                portraitH: 'h-[472px]',
+                pillarClass: 'pillar-rank-1',
+                delay: '0.04s',
+                rankBadge: 'bg-gold-metallic',
+                nameSize: 'text-[36px]',
+                revSize: 'text-[54px]',
+                revClass: 'text-champagne-gold',
+                barGrad: 'linear-gradient(90deg, #C98E29 0%, #F8DC8C 100%)',
+                accentText: 'text-[#F2CE74]',
+                fallbackBg: 'linear-gradient(155deg, #1A364D 0%, #091826 100%)',
+                monogramClass: 'text-[#F2CE74]/75',
+                monogramSize: 'text-[112px]'
+            },
+            2: {
+                width: 'w-[336px]',
+                height: 'h-[678px]',
+                portraitH: 'h-[378px]',
+                pillarClass: 'pillar-rank-2',
+                delay: '0.14s',
+                rankBadge: 'bg-[#BAE6FD] text-[#071624]',
+                nameSize: 'text-[27px]',
+                revSize: 'text-[40px]',
+                revClass: 'text-white',
+                barGrad: 'linear-gradient(90deg, #38BDF8 0%, #BAE6FD 100%)',
+                accentText: 'text-[#BAE6FD]',
+                fallbackBg: 'linear-gradient(155deg, #133146 0%, #081724 100%)',
+                monogramClass: 'text-[#BAE6FD]/70',
+                monogramSize: 'text-[88px]'
+            },
+            3: {
+                width: 'w-[336px]',
+                height: 'h-[678px]',
+                portraitH: 'h-[378px]',
+                pillarClass: 'pillar-rank-3',
+                delay: '0.20s',
+                rankBadge: 'bg-[#FDBA74] text-[#1C0F05]',
+                nameSize: 'text-[27px]',
+                revSize: 'text-[40px]',
+                revClass: 'text-white',
+                barGrad: 'linear-gradient(90deg, #EA580C 0%, #FDBA74 100%)',
+                accentText: 'text-[#FDBA74]',
+                fallbackBg: 'linear-gradient(155deg, #2B2420 0%, #0C151F 100%)',
+                monogramClass: 'text-[#FDBA74]/70',
+                monogramSize: 'text-[88px]'
+            },
+            4: {
+                width: 'w-[298px]',
+                height: 'h-[580px]',
+                portraitH: 'h-[310px]',
+                pillarClass: 'pillar-rank-outer',
+                delay: '0.28s',
+                rankBadge: 'bg-white/15 text-white border border-white/25',
+                nameSize: 'text-[23px]',
+                revSize: 'text-[34px]',
+                revClass: 'text-white/95',
+                barGrad: 'linear-gradient(90deg, #64748B 0%, #CBD5E1 100%)',
+                accentText: 'text-[#CBD5E1]',
+                fallbackBg: 'linear-gradient(155deg, #152536 0%, #07121C 100%)',
+                monogramClass: 'text-white/55',
+                monogramSize: 'text-[76px]'
+            },
+            5: {
+                width: 'w-[298px]',
+                height: 'h-[580px]',
+                portraitH: 'h-[310px]',
+                pillarClass: 'pillar-rank-outer',
+                delay: '0.34s',
+                rankBadge: 'bg-white/15 text-white border border-white/25',
+                nameSize: 'text-[23px]',
+                revSize: 'text-[34px]',
+                revClass: 'text-white/95',
+                barGrad: 'linear-gradient(90deg, #64748B 0%, #CBD5E1 100%)',
+                accentText: 'text-[#CBD5E1]',
+                fallbackBg: 'linear-gradient(155deg, #152536 0%, #07121C 100%)',
+                monogramClass: 'text-white/55',
+                monogramSize: 'text-[76px]'
+            }
+        };
 
-            const now = new Date();
-            const month = now.toLocaleString('en-US', { month: 'long' }).toUpperCase();
-            const day = now.getDate();
-            let ordinal = "TH";
-            if (!(day > 3 && day < 21)) {
-                const lastDigit = day % 10;
-                if (lastDigit === 1) ordinal = "ST";
-                else if (lastDigit === 2) ordinal = "ND";
-                else if (lastDigit === 3) ordinal = "RD";
+        function buildPodiumPillar(employee, rank, leaderSales, runnerUpSales) {
+            const spec = PODIUM_SPECS[rank] || PODIUM_SPECS[5];
+            const rankStr = String(rank).padStart(2, '0');
+            const isLeader = rank === 1;
+
+            if (!employee) {
+                return `
+                    <article class="${spec.width} ${spec.height} rounded-t-[26px] rounded-b-[14px] ${spec.pillarClass} flex items-center justify-center shrink-0 anim-pillar"
+                             style="animation-delay: ${spec.delay};">
+                        <span class="font-display font-bold text-[15px] uppercase tracking-[0.26em] text-white/30">
+                            #${rankStr} OPEN
+                        </span>
+                    </article>
+                `;
             }
 
-            const p1 = data[0];
-            const p2 = data[1];
-            const top5Sum = data.reduce((sum, item) => sum + item.sales, 0);
-            const gap = p2 ? Math.max(0, p1.sales - p2.sales) : 0;
+            const teamParts = [];
+            if (employee.tl) teamParts.push(`TL ${escapeHtml(employee.tl)}`);
+            if (employee.rm) teamParts.push(`RM ${escapeHtml(employee.rm)}`);
+            const teamMeta = teamParts.join(' • ');
 
-            const items = [
-                `<span class="text-teal-200 font-bold">🌊 LIVE DATA AS OF ${month} ${day}${ordinal}</span>`,
-                `<span class="text-amber-200 font-bold">👑 #1 LEADER (BLR → BKK):</span> <span class="text-white font-extrabold uppercase">${p1.name}</span> <span class="font-mono text-amber-200">(₹${formatPlainNumber(p1.sales)})</span>`,
-                p2
-                    ? `<span class="text-rose-200 font-bold">🔥 CLOSE PURSUIT:</span> <span class="text-white font-bold uppercase">${p2.name}</span> is <span class="font-mono text-teal-200 font-bold">₹${formatPlainNumber(gap)}</span> behind #1`
-                    : `<span class="text-teal-200 font-bold">🌴 DECEMBER RACE IS ON</span>`,
-                `<span class="text-emerald-200 font-bold">📊 TOP 5 REVENUE POOL:</span> <span class="font-mono text-white font-bold">₹${formatPlainNumber(top5Sum)}</span>`,
-                `<span class="text-amber-200 font-bold">✈️ DECEMBER GRAND PRIZE:</span> Top #1 Performer flies <span class="text-white font-bold">Bengaluru → Bangkok</span>`
-            ];
+            const pctOfLeader = maxSalesBenchmark > 0
+                ? Math.min(100, Math.max(8, (employee.sales / maxSalesBenchmark) * 100))
+                : 8;
 
-            const html = items.map(s => `<span class="whitespace-nowrap">${s}</span><span class="text-amber-100/30">✦</span>`).join('');
-            ticker.innerHTML = html + html;
+            const leadGap = isLeader && runnerUpSales !== null
+                ? Math.max(0, employee.sales - runnerUpSales)
+                : 0;
+            const chaseGap = !isLeader
+                ? Math.max(0, leaderSales - employee.sales)
+                : 0;
+
+            return `
+                <article class="${spec.width} ${spec.height} rounded-t-[26px] rounded-b-[14px] ${spec.pillarClass} flex flex-col overflow-hidden relative shrink-0 anim-pillar"
+                         style="animation-delay: ${spec.delay};">
+
+                    <!-- UPPER STUDIO PORTRAIT FRAME (Unclipped Head & Eyes, Seamless Bottom Feather) -->
+                    <div class="w-full ${spec.portraitH} relative overflow-hidden shrink-0 bg-[#0A1A28]">
+                        ${buildStudioPortrait(
+                            employee,
+                            spec.fallbackBg,
+                            spec.monogramClass,
+                            spec.monogramSize
+                        )}
+
+                        <!-- Seamless Velvet Feather Into Pedestal -->
+                        <div class="absolute inset-x-0 bottom-0 h-[126px] z-20 pointer-events-none"
+                             style="background: linear-gradient(180deg, rgba(7,15,24,0) 0%, rgba(7,15,24,0.72) 56%, rgba(7,15,24,0.98) 100%);"></div>
+
+                        <!-- Clean Floating Rank Crest (Top-Left, Away From Center Face) -->
+                        <div class="absolute top-[16px] left-[16px] z-30 flex items-center gap-[8px]">
+                            <div class="inline-flex items-center gap-[7px] ${isLeader ? 'px-[15px] py-[7px]' : 'px-[12px] py-[5px]'} rounded-full ${spec.rankBadge} font-display font-extrabold ${isLeader ? 'text-[13px]' : 'text-[12.5px]'} tracking-[0.1em] shadow-[0_8px_20px_rgba(0,0,0,0.45)]">
+                                ${isLeader ? `
+                                    <svg class="w-[14px] h-[14px]" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/>
+                                    </svg>
+                                    <span>#01 • THAILAND LEADER</span>
+                                ` : `#${rankStr}`}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- LOWER VELVET PEDESTAL: PURE ESSENTIAL HIERARCHY (NAME -> REVENUE -> GAP) -->
+                    <div class="flex-1 ${isLeader ? 'px-[28px] pt-[6px] pb-[26px]' : 'px-[22px] pt-[4px] pb-[22px]'} flex flex-col justify-between items-center text-center relative z-30 bg-[#070F18]/90">
+
+                        <!-- Performer Name & Team -->
+                        <div class="w-full">
+                            <h2 class="font-display font-bold ${spec.nameSize} leading-[1.1] tracking-[-0.015em] text-white line-clamp-2"
+                                title="${escapeHtml(employee.name)}">
+                                ${escapeHtml(employee.name)}
+                            </h2>
+                            ${teamMeta ? `
+                                <p class="font-sans font-semibold text-[11px] uppercase tracking-[0.16em] text-white/50 mt-[6px] truncate">
+                                    ${teamMeta}
+                                </p>
+                            ` : `<div class="h-[14px]"></div>`}
+                        </div>
+
+                        <!-- Monumental Tabular Revenue -->
+                        <div class="w-full my-[6px]">
+                            <div class="font-display font-extrabold ${spec.revSize} leading-[1.02] tracking-[-0.02em] ${spec.revClass} tabular-nums numeric-counter whitespace-nowrap"
+                                 data-target-value="${employee.sales}">
+                                ${formatRupees(0)}
+                            </div>
+                        </div>
+
+                        <!-- Bottom Motivation Cue: Lead Margin on #1, Exact Gap & Hairline Pace on #2-#5 -->
+                        <div class="w-full">
+                            ${isLeader ? `
+                                <div class="w-full h-[1px] bg-gradient-to-r from-transparent via-[#F2CE74]/45 to-transparent mb-[16px]"></div>
+                                ${leadGap > 0 ? `
+                                    <div class="inline-flex items-center justify-center gap-[8px] px-[20px] py-[8px] rounded-full bg-[#064E3B]/55 border border-[#34D399]/40">
+                                        <svg class="w-[14px] h-[14px] text-[#6EE7B7]" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18"/>
+                                        </svg>
+                                        <span class="font-display font-bold text-[14px] tracking-[0.04em] text-[#A7F3D0] tabular-nums whitespace-nowrap">
+                                            +₹${formatPlainNumber(leadGap)} LEAD
+                                        </span>
+                                    </div>
+                                ` : `
+                                    <span class="font-display font-bold text-[12.5px] uppercase tracking-[0.2em] text-[#F2CE74]">
+                                        HOLDING THE THAILAND TRIP
+                                    </span>
+                                `}
+                            ` : `
+                                <div class="w-full h-[4px] rounded-full bg-white/10 overflow-hidden mb-[12px]">
+                                    <div class="pace-fill h-full rounded-full"
+                                         style="width: 0%; background: ${spec.barGrad}; transition: width 1.15s cubic-bezier(0.22, 1, 0.36, 1);"
+                                         data-target-width="${pctOfLeader.toFixed(1)}%"></div>
+                                </div>
+                                <div class="font-sans font-bold text-[12.5px] tracking-[0.04em] ${spec.accentText} tabular-nums whitespace-nowrap">
+                                    ₹${formatPlainNumber(chaseGap)} to #1
+                                </div>
+                            `}
+                        </div>
+                    </div>
+                </article>
+            `;
+        }
+
+        function updateRaceHeadline(data) {
+            const headlineEl = document.getElementById('race-headline');
+            if (!headlineEl || !data || data.length === 0) return;
+
+            const leader = data[0];
+            const runnerUp = data[1];
+
+            if (runnerUp) {
+                const gap = Math.max(0, leader.sales - runnerUp.sales);
+                headlineEl.innerHTML = `<span class="text-[#F2CE74] font-semibold">${escapeHtml(leader.name)}</span> holds #1 for Thailand  •  <span class="text-white font-semibold">${escapeHtml(runnerUp.name)}</span> trails by <span class="text-[#BAE6FD] font-semibold tabular-nums">₹${formatPlainNumber(gap)}</span>`;
+            } else {
+                headlineEl.innerHTML = `<span class="text-[#F2CE74] font-semibold">${escapeHtml(leader.name)}</span> currently holds #1 for the Thailand trip`;
+            }
         }
 
         function renderLeaderboard(data) {
@@ -1460,92 +1335,67 @@
             if (newDataHash === previousDataHash) return;
             previousDataHash = newDataHash;
 
-            if (previousLeaderName && data[0].name !== previousLeaderName) {
-                triggerLeadChangeBanner(data[0].name);
+            const leader = data[0];
+            const runnerUp = data[1] || null;
+            maxSalesBenchmark = Math.max(1, leader.sales);
+
+            if (previousLeaderName && previousLeaderName !== leader.name) {
+                triggerLeadChangeBanner(leader.name);
             }
-            previousLeaderName = data[0].name;
+            previousLeaderName = leader.name;
 
-            maxSalesBenchmark = Math.max(1, data[0].sales);
-            const top5Sum = data.reduce((sum, item) => sum + item.sales, 0);
-
-            const kpiEl = document.getElementById('kpi-top5-total');
-            if (kpiEl) {
-                animateValue(kpiEl, 0, top5Sum, 1400, "font-normal text-teal-200/65 mr-[3px]");
-            }
-
-            // Update Live Flight Tracker Leader Callout
-            const passengerTag = document.getElementById('flight-passenger-tag');
-            if (passengerTag && data[0]) {
-                passengerTag.innerText = `CURRENT LEADER: ${data[0].name.toUpperCase()}`;
+            // Animate Prominent Top 5 Overall Combined Revenue
+            const top5Total = data.reduce((sum, emp) => sum + (emp.sales || 0), 0);
+            const totalRevEl = document.getElementById('top5-total-revenue');
+            if (totalRevEl) {
+                animateValue(totalRevEl, 0, top5Total, 1400);
             }
 
-            // UPPER TIER: Stepped Podium (#2 Left | #1 Center Elevated | #3 Right)
-            const podiumSlot = document.getElementById('podium-tier-slot');
-            if (podiumSlot) {
-                const leftCard = data[1]
-                    ? buildPodiumSideCard(data[1], 2, maxSalesBenchmark)
-                    : '<div class="w-[556px] shrink-0"></div>';
-                const centerCard = data[0]
-                    ? buildPodiumCenterCard(data[0], data[1])
-                    : '<div class="w-[680px] shrink-0"></div>';
-                const rightCard = data[2]
-                    ? buildPodiumSideCard(data[2], 3, maxSalesBenchmark)
-                    : '<div class="w-[556px] shrink-0"></div>';
-
-                podiumSlot.innerHTML = leftCard + centerCard + rightCard;
+            // Render Sculptural 5-Pillar Championship Podium in Visual Order: #4 | #2 | #1 | #3 | #5
+            const stageEl = document.getElementById('podium-stage');
+            if (stageEl) {
+                const displayOrder = [4, 2, 1, 3, 5];
+                const runnerUpSales = runnerUp ? runnerUp.sales : null;
+                stageEl.innerHTML = displayOrder
+                    .map(rank => buildPodiumPillar(data[rank - 1], rank, leader.sales, runnerUpSales))
+                    .join('');
             }
 
-            // LOWER TIER: Challengers Deck (#4 Left | #5 Right)
-            const challengersSlot = document.getElementById('challengers-tier-slot');
-            if (challengersSlot) {
-                let lowerHtml = '';
-                if (data[3]) lowerHtml += buildLowerTierCard(data[3], 4, maxSalesBenchmark);
-                if (data[4]) lowerHtml += buildLowerTierCard(data[4], 5, maxSalesBenchmark);
-                challengersSlot.innerHTML = lowerHtml;
-            }
+            updateRaceHeadline(data);
 
-            updateLiveTicker(data);
-
+            // Animate Tabular Revenue Counters & Pace Hairlines
             setTimeout(() => {
-                document.querySelectorAll('.numeric-counter').forEach(counter => {
-                    const targetValue = parseFloat(counter.getAttribute('data-target-value')) || 0;
-                    const symClass = counter.getAttribute('data-symbol-class') || "font-normal text-amber-100/55 mr-[3px]";
-                    animateValue(counter, 0, targetValue, 1750, symClass);
+                document.querySelectorAll('.numeric-counter').forEach((counter) => {
+                    const targetVal = parseFloat(counter.getAttribute('data-target-value') || '0');
+                    animateValue(counter, 0, targetVal, 1400);
                 });
-
-                document.querySelectorAll('.volume-fill').forEach((bar, index) => {
+                document.querySelectorAll('.pace-fill').forEach((bar, idx) => {
                     setTimeout(() => {
-                        bar.style.width = bar.getAttribute('data-target-width');
-                    }, 150 + index * 120);
+                        bar.style.width = bar.getAttribute('data-target-width') || '0%';
+                    }, 90 + idx * 75);
                 });
-            }, 80);
+            }, 60);
 
             if (loader && !loader.classList.contains('hidden')) {
                 loader.classList.add('opacity-0');
-                setTimeout(() => { loader.classList.add('hidden'); }, 650);
+                setTimeout(() => { loader.classList.add('hidden'); }, 500);
             }
         }
 
         async function updateDashboard() {
             const syncEl = document.getElementById('sync-status');
             try {
-                const data = await fetchAndMergeData();
-                renderLeaderboard(data);
-                if (syncEl) {
-                    const nowStr = new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true });
-                    syncEl.innerText = `TOP 5 SALES LEADERBOARD • SYNCED ${nowStr}`;
-                }
+                const top5 = await fetchAndMergeData();
+                renderLeaderboard(top5);
+                if (syncEl) syncEl.innerText = 'SYNCED';
             } catch (err) {
-                if (syncEl) {
-                    syncEl.innerText = `RECONNECTING TO LIVE ENTERPRISE SHEET...`;
-                }
-                if (!previousDataHash && loader) {
-                    loader.classList.remove('opacity-0', 'hidden');
+                console.error('Dashboard Sync Error:', err);
+                if (syncEl) syncEl.innerText = 'RETRYING';
+                if (loader && !loader.classList.contains('hidden')) {
                     loader.innerHTML = `
-                        <div class="resort-glass px-10 py-8 rounded-[22px] text-center max-w-[520px]">
-                            <div class="font-mono text-[14px] font-bold uppercase tracking-[0.22em] text-amber-200 mb-3">DATA FEED OFFLINE</div>
-                            <div class="text-[22px] font-bold text-white">Reconnecting to live Google Sheet...</div>
-                            <div class="text-[14px] text-teal-100/75 mt-2">${err.message}</div>
+                        <div class="text-center px-8">
+                            <div class="font-display font-bold text-[18px] uppercase tracking-[0.18em] text-[#F2CE74]">Reconnecting to Live Standings</div>
+                            <div class="font-sans text-[13px] text-white/70 mt-2">${escapeHtml(err.message)}</div>
                         </div>
                     `;
                 }
@@ -1553,90 +1403,79 @@
         }
 
         // =========================================================================
-        // 10. PRESERVED DISPLAY CONTROLS, SCREEN WAKELOCK & TV AUDIO INITIALIZATION
+        // 8. BOOT SEQUENCE & SMART TV INTERACTION CONTROLS
         // =========================================================================
-        let wakeLock = null;
-        async function requestWakeLock() {
-            try {
-                if ('wakeLock' in navigator) {
-                    wakeLock = await navigator.wakeLock.request('screen');
-                }
-            } catch (err) {}
-        }
-
-        document.addEventListener('DOMContentLoaded', function () {
+        document.addEventListener('DOMContentLoaded', () => {
             fitStageToViewport();
-            initBeachVideoReel();
-            initFlyingJetAnimation();
-            updateDashboard();
-            setInterval(() => { updateDashboard(); }, REFRESH_INTERVAL_MS);
+            updateClockAndCountdown();
+            setInterval(updateClockAndCountdown, 1000);
 
-            // Preserved 2.5s auto-launch for TV WakeLock, Audio Heartbeat & Fullscreen
+            startCalmOceanPhotoUnderlay();
+            initHourlyOceanVideoScheduler();
+            startOpenSkyFlight();
+
+            updateDashboard();
+            setInterval(updateDashboard, REFRESH_INTERVAL_MS);
+
+            // Preview Next Ocean Scene (Auto-Alternates Every 1 Hour Automatically)
+            const modeBtn = document.getElementById('backdrop-mode-btn');
+            if (modeBtn) {
+                modeBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    isLocalVideoMode = false;
+                    manualOffset = (manualOffset + 1) % SOOTHING_THAILAND_VIDEOS.length;
+                    playSoothingVideoAt(getScheduledVideoIndex());
+                });
+            }
+
+            // Optional Local MP4 Video Override
+            const mp4Btn = document.getElementById('local-mp4-btn');
+            const fileInput = document.getElementById('local-video-input');
+            if (mp4Btn && fileInput) {
+                mp4Btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    fileInput.click();
+                });
+                fileInput.addEventListener('change', (e) => {
+                    if (e.target.files && e.target.files[0]) {
+                        loadLocalVideoFile(e.target.files[0]);
+                    }
+                });
+            }
+
+            // Fullscreen Toggle
+            const fullscreenBtn = document.getElementById('fullscreen-btn');
+            if (fullscreenBtn) {
+                fullscreenBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    if (!document.fullscreenElement) {
+                        document.documentElement.requestFullscreen().catch(() => {});
+                    } else {
+                        document.exitFullscreen().catch(() => {});
+                    }
+                });
+            }
+
+            // Preserved Smart TV Wake Lock & Keep-Awake Audio Heartbeat
             setTimeout(() => {
                 requestWakeLock();
                 initTvKeepAlive();
-                try {
-                    if (!document.fullscreenElement) {
-                        document.documentElement.requestFullscreen().then(() => {
-                            const fsBtn = document.getElementById('fullscreen-btn');
-                            if (fsBtn) fsBtn.classList.add('text-amber-200', 'border-amber-200/60');
-                            fitStageToViewport();
-                        }).catch(() => {});
-                    }
-                } catch (e) {}
-            }, 2500);
+            }, 2000);
 
             document.addEventListener('visibilitychange', () => {
                 if (document.visibilityState === 'visible') {
                     requestWakeLock();
-                    initTvKeepAlive();
-                    fitStageToViewport();
+                    const v = document.getElementById('soothing-ocean-video');
+                    if (v && v.src && v.paused) v.play().catch(() => {});
                 }
             });
 
             document.body.addEventListener('click', () => {
                 requestWakeLock();
                 initTvKeepAlive();
-                if (!document.fullscreenElement) {
-                    document.documentElement.requestFullscreen().catch(() => {});
-                    const fsBtn = document.getElementById('fullscreen-btn');
-                    if (fsBtn) fsBtn.classList.add('text-amber-200', 'border-amber-200/60');
-                }
+                const v = document.getElementById('soothing-ocean-video');
+                if (v && v.src && v.paused) v.play().catch(() => {});
             });
-
-            // Manual Beach Scene Switcher
-            const sceneBtn = document.getElementById('scene-switch-btn');
-            if (sceneBtn) {
-                sceneBtn.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    initTvKeepAlive();
-                    playBeachScene(currentBeachIdx + 1);
-                });
-            }
-
-            const celebrateBtn = document.getElementById('celebrate-btn');
-            if (celebrateBtn) {
-                celebrateBtn.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    initTvKeepAlive();
-                    launchCelebrationBurst();
-                });
-            }
-
-            const fullscreenBtn = document.getElementById('fullscreen-btn');
-            if (fullscreenBtn) {
-                fullscreenBtn.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    initTvKeepAlive();
-                    if (!document.fullscreenElement) {
-                        document.documentElement.requestFullscreen().catch(() => {});
-                        fullscreenBtn.classList.add('text-amber-200', 'border-amber-200/60');
-                    } else {
-                        document.exitFullscreen();
-                        fullscreenBtn.classList.remove('text-amber-200', 'border-amber-200/60');
-                    }
-                });
-            }
         });
     </script>
 </body>
