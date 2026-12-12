@@ -5,12 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <!-- Preserved 5-Minute Smart TV Hardware Auto-Refresh -->
     <meta http-equiv="refresh" content="300">
-    <title>Thailand Sales Championship — Live Leaderboard</title>
+    <title>Race to Thailand — Live Sales Broadcast</title>
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Modern Executive Broadcast Typography: Outfit (Display & Numerals) + Plus Jakarta Sans (UI) -->
+    <!-- Sports Broadcast & Executive Display Typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -41,7 +41,7 @@
             height: 100dvh;
             overflow: hidden;
             overscroll-behavior: none;
-            background-color: #05111D;
+            background-color: #04101B;
             color: #F8FAFC;
             font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
             -webkit-font-smoothing: antialiased;
@@ -53,11 +53,10 @@
         }
 
         /* =====================================================================
-           1. CINEMATIC THAILAND OCEAN & SUNSET VIDEO BACKDROP
-              - Single hardware-decoded muted <video> stream (60fps on Smart TVs)
-              - Auto-alternates every 1 hour synced to the real clock
-              - Unified Andaman-teal & warm-gold atmospheric color grading so
-                the foreground podium and background ocean feel like one world
+           1. SMART-TV-SMOOTH THAILAND OCEAN VIDEO BACKDROP
+              - Single hardware-decoded muted 720p <video> stream
+              - Alternates automatically every 1 hour synced to real clock
+              - Photo underlay pauses completely once video plays (0% wasted GPU)
            ===================================================================== */
         #ocean-backdrop {
             position: fixed;
@@ -67,25 +66,18 @@
             overflow: hidden;
             pointer-events: none;
             z-index: 0;
-            background: radial-gradient(ellipse at 50% 25%, #0D3E52 0%, #071E2E 58%, #040D16 100%);
+            background: radial-gradient(ellipse at 70% 20%, #0C4157 0%, #061D2E 58%, #030C15 100%);
         }
 
         .ocean-photo-layer {
             position: absolute;
-            inset: -3%;
-            width: 106%;
-            height: 106%;
+            inset: 0;
+            width: 100%;
+            height: 100%;
             background-size: cover;
             background-position: center center;
             opacity: 0;
-            transition: opacity 2.4s ease-in-out;
-            will-change: opacity, transform;
-            animation: slowHorizonDrift 36s ease-in-out infinite alternate;
-        }
-
-        @keyframes slowHorizonDrift {
-            0%   { transform: translate3d(0%, 0%, 0) scale(1.02); }
-            100% { transform: translate3d(-1.4%, -0.6%, 0) scale(1.06); }
+            transition: opacity 1.8s ease-in-out;
         }
 
         #soothing-ocean-video {
@@ -96,25 +88,23 @@
             object-fit: cover;
             object-position: center center;
             opacity: 0;
-            transition: opacity 1.5s ease;
+            transition: opacity 1.4s ease;
             will-change: opacity;
         }
 
-        /* Cinematic Broadcast Vignette:
-           Leaves the upper-left and upper-right ocean sky open and glowing,
-           grounds the podium base cleanly, and casts a subtle champagne-gold
-           studio spotlight behind Rank #1 in the exact center. */
-        .cinema-grade {
+        /* Balanced Coastal Broadcast Veil: keeps ocean motion crisp while ensuring
+           effortless 25-foot TV readability without expensive CSS blur filters. */
+        .broadcast-scrim {
             position: absolute;
             inset: 0;
             background:
-                radial-gradient(ellipse 42% 52% at 50% 42%, rgba(236, 194, 104, 0.16) 0%, rgba(236, 194, 104, 0) 70%),
+                radial-gradient(ellipse 52% 45% at 18% 22%, rgba(242, 206, 116, 0.14) 0%, rgba(242, 206, 116, 0) 70%),
                 linear-gradient(
                     180deg,
-                    rgba(4, 15, 25, 0.68) 0%,
-                    rgba(5, 19, 31, 0.24) 24%,
-                    rgba(5, 18, 29, 0.28) 56%,
-                    rgba(4, 12, 21, 0.88) 100%
+                    rgba(4, 15, 26, 0.72) 0%,
+                    rgba(5, 19, 32, 0.36) 28%,
+                    rgba(4, 16, 28, 0.56) 68%,
+                    rgba(3, 11, 20, 0.86) 100%
                 );
             pointer-events: none;
         }
@@ -122,20 +112,16 @@
         /* =====================================================================
            2. MATHEMATICALLY LOCKED 1920x1080 BROADCAST STAGE (ZERO OVERFLOW)
               Exact Vertical Budget:
-                Top Padding:                   36px
-                Header + Open-Sky Arc:        108px
-                Gap:                           32px
-                5-Pillar Podium Stage:        828px
+                Top Padding:                   32px
+                Row 1 (Masthead):              84px
                 Gap:                           24px
-                Minimal Footer Bar:            28px
-                Bottom Padding:                24px
+                Row 2 (#1 Hero Banner):       248px
+                Gap:                           24px
+                Row 3 (4-Lane Race Track):    614px  (34px hdr + 10px gap + 4x132px + 3x14px)
+                Gap:                           18px
+                Row 4 (Minimal Footer):        24px
+                Bottom Padding:                12px
                 TOTAL:                       1080px EXACT
-
-              Exact Horizontal Budget:
-                Left Padding:                  52px
-                #4 (298) + 26 + #2 (336) + 26 + #1 (444) + 26 + #3 (336) + 26 + #5 (298) = 1816px
-                Right Padding:                 52px
-                TOTAL:                       1920px EXACT
            ===================================================================== */
         #stage-root {
             position: fixed;
@@ -147,90 +133,110 @@
             transform: translate3d(-50%, -50%, 0) scale(1);
             will-change: transform;
             z-index: 10;
-            padding: 36px 52px 24px 52px;
+            padding: 32px 52px 12px 52px;
             display: flex;
             flex-direction: column;
             overflow: hidden;
         }
 
         /* =====================================================================
-           3. SCULPTURAL BROADCAST PODIUM PILLARS (ZERO BLUR LAG ON SMART TVs)
-              Dark smoked-obsidian monoliths with metallic top-rim accents and
-              seamless gradient-blended studio portraits.
+           3. POLE-POSITION #1 HERO & LIVE FLIGHT-LANE SURFACES (ZERO BLUR LAG)
            ===================================================================== */
-        .pillar-rank-1 {
-            background: linear-gradient(180deg, rgba(14, 28, 42, 0.92) 0%, rgba(7, 15, 24, 0.97) 100%);
-            border: 1.5px solid rgba(240, 200, 110, 0.62);
-            border-top: 3px solid #F6D888;
+        .hero-pole-card {
+            background:
+                radial-gradient(ellipse 45% 120% at 14% 50%, rgba(242, 206, 116, 0.16) 0%, rgba(242, 206, 116, 0) 68%),
+                linear-gradient(95deg, rgba(10, 26, 40, 0.94) 0%, rgba(7, 17, 29, 0.92) 55%, rgba(12, 24, 38, 0.94) 100%);
+            border: 1.5px solid rgba(242, 206, 116, 0.58);
+            border-left: 6px solid #F6D888;
             box-shadow:
-                0 36px 80px -12px rgba(0, 0, 0, 0.72),
-                0 0 64px -10px rgba(235, 190, 92, 0.24),
-                inset 0 1px 0 rgba(255, 246, 214, 0.35);
+                0 28px 64px -16px rgba(0, 0, 0, 0.7),
+                0 0 48px -12px rgba(242, 206, 116, 0.22),
+                inset 0 1px 0 rgba(255, 246, 214, 0.3);
         }
 
-        .pillar-rank-2 {
-            background: linear-gradient(180deg, rgba(11, 24, 38, 0.88) 0%, rgba(6, 14, 23, 0.95) 100%);
-            border: 1px solid rgba(186, 224, 245, 0.32);
-            border-top: 3px solid #BAE6FD;
+        .race-lane-card {
+            background: linear-gradient(90deg, rgba(8, 21, 34, 0.88) 0%, rgba(6, 16, 27, 0.80) 58%, rgba(7, 18, 30, 0.90) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.12);
             box-shadow:
-                0 28px 60px -14px rgba(0, 0, 0, 0.62),
-                inset 0 1px 0 rgba(224, 242, 254, 0.22);
+                0 16px 36px -12px rgba(0, 0, 0, 0.52),
+                inset 0 1px 0 rgba(255, 255, 255, 0.08);
         }
 
-        .pillar-rank-3 {
-            background: linear-gradient(180deg, rgba(13, 24, 37, 0.88) 0%, rgba(7, 14, 22, 0.95) 100%);
-            border: 1px solid rgba(242, 184, 134, 0.32);
-            border-top: 3px solid #FDBA74;
+        .race-lane-p2 {
+            background: linear-gradient(90deg, rgba(10, 28, 44, 0.92) 0%, rgba(7, 20, 34, 0.84) 58%, rgba(8, 24, 39, 0.92) 100%);
+            border: 1px solid rgba(56, 189, 248, 0.38);
             box-shadow:
-                0 28px 60px -14px rgba(0, 0, 0, 0.62),
-                inset 0 1px 0 rgba(254, 215, 170, 0.2);
+                0 18px 40px -12px rgba(0, 0, 0, 0.58),
+                0 0 28px -10px rgba(56, 189, 248, 0.18),
+                inset 0 1px 0 rgba(186, 230, 253, 0.16);
         }
 
-        .pillar-rank-outer {
-            background: linear-gradient(180deg, rgba(10, 22, 34, 0.84) 0%, rgba(5, 12, 20, 0.93) 100%);
-            border: 1px solid rgba(148, 163, 184, 0.22);
-            border-top: 2px solid rgba(148, 163, 184, 0.52);
-            box-shadow:
-                0 24px 52px -14px rgba(0, 0, 0, 0.58),
-                inset 0 1px 0 rgba(255, 255, 255, 0.1);
-        }
-
-        /* Metallic Gold Typography & Crest */
-        .text-champagne-gold {
-            background: linear-gradient(180deg, #FFF7DF 0%, #F2CE74 52%, #C98E29 100%);
+        /* Metallic Gold Typography & Accents */
+        .text-gold-foil {
+            background: linear-gradient(180deg, #FFF8E3 0%, #F5D278 52%, #C98E29 100%);
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
         }
 
-        .bg-gold-metallic {
-            background: linear-gradient(135deg, #F8DC8C 0%, #CFA03B 100%);
-            color: #07131E;
+        .bg-gold-foil {
+            background: linear-gradient(135deg, #FAE094 0%, #CC972F 100%);
+            color: #06131F;
         }
 
-        /* Seamless Studio Portrait Framing */
+        .broadcast-shadow {
+            text-shadow: 0 3px 16px rgba(2, 10, 18, 0.78);
+        }
+
+        /* Circular Studio Portraits (Never Stretched, Eyes Always Centered) */
         .portrait-img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            object-position: 50% 16%;
+            object-position: 50% 18%;
             display: block;
         }
 
-        /* Architectural Text Crispness Over Open Video */
-        .broadcast-shadow {
-            text-shadow: 0 4px 20px rgba(3, 12, 20, 0.72);
+        /* =====================================================================
+           4. FLIGHT TRACK & GPU-COMPOSITED ENTRANCE ANIMATIONS
+           ===================================================================== */
+        .runway-rail {
+            position: relative;
+            width: 100%;
+            height: 12px;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.09);
+            border: 1px solid rgba(255, 255, 255, 0.08);
         }
 
-        /* =====================================================================
-           4. GPU-COMPOSITED BROADCAST ENTRANCE & FLIGHT MOTION
-           ===================================================================== */
-        @keyframes pillarRise {
-            0%   { opacity: 0; transform: translate3d(0, 28px, 0); }
+        .runway-fill {
+            position: relative;
+            height: 100%;
+            border-radius: 9999px;
+            width: 10%;
+            transition: width 1.35s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: width;
+        }
+
+        .runway-jet {
+            position: absolute;
+            right: -16px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.75));
+        }
+
+        @keyframes slideInRow {
+            0%   { opacity: 0; transform: translate3d(-22px, 0, 0); }
             100% { opacity: 1; transform: translate3d(0, 0, 0); }
         }
-        .anim-pillar {
-            animation: pillarRise 0.75s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+        .anim-slide-in {
+            animation: slideInRow 0.65s cubic-bezier(0.16, 1, 0.3, 1) backwards;
         }
 
         @keyframes toastSlideDown {
@@ -241,31 +247,6 @@
         .lead-toast-active {
             animation: toastSlideDown 6.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
-
-        #flight-jet-icon {
-            position: absolute;
-            left: 0;
-            top: 0;
-            width: 26px;
-            height: 26px;
-            margin-left: -13px;
-            margin-top: -13px;
-            pointer-events: none;
-            will-change: transform, opacity;
-            transform: translate3d(0, 0, 0);
-            filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.65));
-        }
-
-        /* Subtle Horizontal Floor Line Behind Podium Base */
-        .stage-horizon-line {
-            position: absolute;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            height: 1px;
-            background: linear-gradient(90deg, rgba(242, 206, 116, 0) 0%, rgba(242, 206, 116, 0.45) 50%, rgba(242, 206, 116, 0) 100%);
-            pointer-events: none;
-        }
     </style>
 </head>
 <body class="select-none">
@@ -274,13 +255,13 @@
     <video id="tv-keep-awake" loop muted playsinline style="position: absolute; width: 1px; height: 1px; opacity: 0.01; pointer-events: none; z-index: -1;"></video>
 
     <!-- =========================================================================
-         SOOTHING THAILAND OCEAN & SUNSET VIDEO BACKDROP (1-HOUR AUTO-ALTERNATING)
+         HOURLY AUTO-ALTERNATING THAILAND OCEAN VIDEO BACKDROP (MUTED & SMOOTH)
          ========================================================================= -->
     <div id="ocean-backdrop">
         <div id="ocean-photo-a" class="ocean-photo-layer" style="opacity: 1;"></div>
         <div id="ocean-photo-b" class="ocean-photo-layer" style="opacity: 0;"></div>
         <video id="soothing-ocean-video" autoplay loop muted playsinline preload="auto"></video>
-        <div class="cinema-grade"></div>
+        <div class="broadcast-scrim"></div>
     </div>
 
     <!-- Optional Local MP4 Picker -->
@@ -290,13 +271,13 @@
     <canvas id="confetti-canvas" class="hidden fixed inset-0 z-50 pointer-events-none w-full h-full"></canvas>
 
     <!-- =========================================================================
-         LOCKED 1920x1080 BROADCAST CHAMPIONSHIP STAGE (AUTO-FITS ANY TV)
+         LOCKED 1920x1080 BROADCAST STAGE (AUTO-FITS ANY TV SCREEN)
          ========================================================================= -->
     <div id="stage-root">
 
         <!-- AUTOMATIC LEAD-CHANGE BROADCAST RIBBON -->
         <div id="lead-change-toast"
-             class="hidden absolute top-[148px] left-1/2 -translate-x-1/2 z-50 px-[38px] py-[13px] rounded-full bg-gold-metallic font-display font-extrabold text-[17px] tracking-[0.12em] uppercase flex items-center gap-[12px] whitespace-nowrap shadow-[0_18px_40px_rgba(0,0,0,0.55)] border border-[#FFF7DF]">
+             class="hidden absolute top-[128px] left-1/2 -translate-x-1/2 z-50 px-[38px] py-[13px] rounded-full bg-gold-foil font-display font-extrabold text-[17px] tracking-[0.12em] uppercase flex items-center gap-[12px] whitespace-nowrap shadow-[0_18px_40px_rgba(0,0,0,0.58)] border border-[#FFF8E3]">
             <svg class="w-[19px] h-[19px] shrink-0" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/>
             </svg>
@@ -304,14 +285,13 @@
         </div>
 
         <!-- =====================================================================
-             BAND 1: ARCHITECTURAL MASTHEAD + OPEN-SKY BLR -> THAILAND FLIGHT ARC
-             Height: 108px Exact
+             ROW 1: SPORTS-BROADCAST MASTHEAD (Height: 84px Exact)
              ===================================================================== -->
-        <header class="w-full h-[108px] flex items-center justify-between gap-[24px] shrink-0">
+        <header class="w-full h-[84px] flex items-center justify-between gap-[24px] shrink-0">
 
-            <!-- LEFT: Company Brand + Clean Monumental Title (560px) -->
-            <div class="w-[560px] flex items-center gap-[20px] shrink-0">
-                <div class="h-[58px] px-[14px] py-[8px] rounded-[12px] bg-white/95 flex items-center justify-center shrink-0 shadow-[0_12px_28px_rgba(0,0,0,0.4)]">
+            <!-- Left: Brand Logo + Monumental Race Title -->
+            <div class="flex items-center gap-[20px] min-w-0">
+                <div class="h-[56px] px-[14px] py-[8px] rounded-[12px] bg-white/95 flex items-center justify-center shrink-0 shadow-[0_12px_28px_rgba(0,0,0,0.42)]">
                     <img src="https://lh3.googleusercontent.com/d/1OLed4fFngR-yUPNwI-CRtMVh6EuZ9lC8"
                          referrerpolicy="no-referrer"
                          alt="Company Logo"
@@ -319,82 +299,46 @@
                          onerror="this.onerror=null; this.outerHTML='<span class=&quot;font-display font-extrabold text-[15px] tracking-[0.16em] text-[#07131E]&quot;>THAILAND</span>';">
                 </div>
 
-                <div class="flex flex-col justify-center min-w-0">
+                <div class="flex flex-col justify-center">
                     <div class="flex items-center gap-[10px]">
-                        <span id="header-month" class="font-display font-bold text-[12px] uppercase tracking-[0.24em] text-[#F2CE74] broadcast-shadow">
+                        <span class="inline-flex items-center gap-[6px] px-[10px] py-[2px] rounded-full bg-[#EF4444]/90 text-white font-display font-bold text-[10.5px] uppercase tracking-[0.18em]">
+                            <span class="w-[6px] h-[6px] rounded-full bg-white animate-pulse"></span>
+                            LIVE
+                        </span>
+                        <span id="header-month" class="font-display font-bold text-[12px] uppercase tracking-[0.22em] text-[#F5D278] broadcast-shadow">
                             DECEMBER 2026
                         </span>
-                        <span class="w-[4px] h-[4px] rounded-full bg-white/45"></span>
-                        <span class="font-sans font-semibold text-[11.5px] uppercase tracking-[0.18em] text-white/80 broadcast-shadow">
-                            #1 WINS THE TRIP
+                        <span class="text-white/40">•</span>
+                        <span class="font-sans font-semibold text-[11.5px] uppercase tracking-[0.16em] text-white/85 broadcast-shadow">
+                            FINISH #1 TO WIN THE THAILAND TRIP
                         </span>
                     </div>
-                    <h1 class="font-display font-extrabold text-[44px] leading-[1.02] tracking-[0.04em] uppercase text-white mt-[4px] broadcast-shadow">
-                        THAILAND <span class="text-champagne-gold">LEADERBOARD</span>
+                    <h1 class="font-display font-black text-[44px] leading-[1.02] tracking-[0.04em] uppercase text-white mt-[4px] broadcast-shadow">
+                        RACE TO <span class="text-gold-foil">THAILAND</span>
                     </h1>
                 </div>
             </div>
 
-            <!-- CENTER: Sleek Open-Sky Bengaluru (BLR) -> Thailand (BKK) Flight Arc (580px) -->
-            <div class="w-[580px] h-[72px] flex items-center justify-between gap-[16px] shrink-0">
-                <div class="flex flex-col items-start shrink-0">
-                    <span class="font-display font-extrabold text-[19px] leading-none tracking-[0.08em] text-white broadcast-shadow">BLR</span>
-                    <span class="font-sans font-semibold text-[10px] uppercase tracking-[0.18em] text-white/65 mt-[4px]">Bengaluru</span>
-                </div>
-
-                <div id="flight-arc-container" class="flex-1 h-[52px] relative">
-                    <svg class="w-full h-full overflow-visible" viewBox="0 0 420 52" preserveAspectRatio="none">
-                        <defs>
-                            <linearGradient id="flightGoldLine" x1="0%" y1="0%" x2="100%" y2="0%">
-                                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.35"/>
-                                <stop offset="50%" stop-color="#FFF2CC" stop-opacity="0.9"/>
-                                <stop offset="100%" stop-color="#F2CE74" stop-opacity="1"/>
-                            </linearGradient>
-                        </defs>
-                        <path d="M 8 40 Q 210 4 412 40"
-                              fill="none"
-                              stroke="url(#flightGoldLine)"
-                              stroke-width="2"
-                              stroke-dasharray="5 6"
-                              stroke-linecap="round"/>
-                        <circle cx="8" cy="40" r="3.5" fill="#FFFFFF" opacity="0.85"/>
-                        <circle cx="412" cy="40" r="4.5" fill="#F2CE74"/>
-                    </svg>
-
-                    <!-- GPU-Composited Gliding Jet -->
-                    <div id="flight-jet-icon">
-                        <svg width="26" height="26" viewBox="0 0 24 24" fill="#FFF7DF">
-                            <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" transform="rotate(90 12 12)"/>
-                        </svg>
-                    </div>
-                </div>
-
-                <div class="flex flex-col items-end shrink-0">
-                    <span class="font-display font-extrabold text-[19px] leading-none tracking-[0.08em] text-[#F2CE74] broadcast-shadow">THAILAND</span>
-                    <span class="font-sans font-semibold text-[10px] uppercase tracking-[0.18em] text-[#F2CE74]/75 mt-[4px]">Grand Prize</span>
-                </div>
-            </div>
-
-            <!-- RIGHT: Open-Air Top 5 Total Revenue + Month-End Countdown (560px) -->
-            <div class="w-[560px] flex items-center justify-end gap-[32px] shrink-0">
+            <!-- Right: Clean Telemetry KPIs (Top 5 Combined Revenue + Month-End Timer) -->
+            <div class="flex items-center gap-[34px] shrink-0">
                 <div class="flex flex-col items-end">
-                    <span class="font-sans font-bold text-[11px] uppercase tracking-[0.22em] text-[#F2CE74] broadcast-shadow">
+                    <span class="font-sans font-bold text-[11px] uppercase tracking-[0.22em] text-[#F5D278] broadcast-shadow">
                         TOP 5 TOTAL REVENUE
                     </span>
                     <span id="top5-total-revenue"
-                          class="font-display font-extrabold text-[38px] leading-[1.06] tracking-[-0.015em] text-white tabular-nums whitespace-nowrap broadcast-shadow mt-[3px]">
+                          class="font-display font-extrabold text-[38px] leading-[1.04] tracking-[-0.015em] text-white tabular-nums whitespace-nowrap broadcast-shadow mt-[3px]">
                         ₹0
                     </span>
                 </div>
 
-                <div class="h-[46px] w-[1px] bg-gradient-to-b from-transparent via-white/35 to-transparent shrink-0"></div>
+                <div class="h-[48px] w-[1px] bg-gradient-to-b from-transparent via-white/35 to-transparent"></div>
 
                 <div class="flex flex-col items-end">
-                    <span class="font-sans font-bold text-[11px] uppercase tracking-[0.22em] text-white/70 broadcast-shadow">
+                    <span class="font-sans font-bold text-[11px] uppercase tracking-[0.22em] text-white/75 broadcast-shadow">
                         MONTH ENDS IN
                     </span>
                     <span id="december-countdown"
-                          class="font-display font-bold text-[26px] leading-[1.2] tracking-[0.02em] text-white tabular-nums whitespace-nowrap broadcast-shadow mt-[5px]">
+                          class="font-display font-bold text-[28px] leading-[1.16] tracking-[0.02em] text-white tabular-nums whitespace-nowrap broadcast-shadow mt-[4px]">
                         00d 00h 00m 00s
                     </span>
                 </div>
@@ -402,51 +346,84 @@
         </header>
 
         <!-- =====================================================================
-             BAND 2: SCULPTURAL 5-PILLAR CHAMPIONSHIP PODIUM (#4 | #2 | #1 | #3 | #5)
-             Height: 828px Exact | Width: 1816px Exact | Aligned to Floor Horizon
-             Leaves dramatic open ocean sky above flanks #4, #2, #3, #5.
+             MAIN BROADCAST CONTENT AREA (Height: 886px = 248px + 24px + 614px)
              ===================================================================== -->
-        <main class="w-full h-[828px] mt-[32px] relative flex items-end justify-center shrink-0">
+        <main class="w-full h-[886px] mt-[24px] relative flex flex-col shrink-0">
 
             <!-- Startup Loader -->
-            <div id="loader" class="absolute inset-0 flex flex-col items-center justify-center z-40 rounded-[24px] bg-[#06131F]/92 border border-white/10 transition-opacity duration-500">
-                <div class="w-[48px] h-[48px] rounded-full border-[3px] border-[#F2CE74]/25 border-t-[#F2CE74] animate-spin mb-[16px]"></div>
-                <p class="font-display font-semibold text-[14px] uppercase tracking-[0.26em] text-[#F2CE74]">
-                    LOADING LIVE STANDINGS
+            <div id="loader" class="absolute inset-0 flex flex-col items-center justify-center z-40 rounded-[24px] bg-[#05121E]/95 border border-white/10 transition-opacity duration-500">
+                <div class="w-[48px] h-[48px] rounded-full border-[3px] border-[#F5D278]/25 border-t-[#F5D278] animate-spin mb-[16px]"></div>
+                <p class="font-display font-semibold text-[14px] uppercase tracking-[0.26em] text-[#F5D278]">
+                    LOADING LIVE RACE STANDINGS
                 </p>
             </div>
 
-            <!-- 5-Pillar Stepped Podium Container -->
-            <div id="podium-stage" class="w-full h-full flex items-end justify-center gap-[26px] relative z-10 pb-[6px]">
-                <!-- Dynamically populated in broadcast order: #4 | #2 | #1 | #3 | #5 -->
-            </div>
+            <!-- ROW 2: FULL-WIDTH #1 POLE-POSITION HERO BANNER (Height: 248px Exact) -->
+            <section id="leader-banner" class="w-full h-[248px] shrink-0">
+                <!-- Populated dynamically with Rank #1 -->
+            </section>
 
-            <!-- Subtle Golden Stage Floor Hairline -->
-            <div class="stage-horizon-line"></div>
+            <!-- ROW 3: LIVE 4-LANE BLR -> THAILAND PURSUIT ARENA (Height: 614px Exact) -->
+            <section class="w-full h-[614px] mt-[24px] flex flex-col relative shrink-0">
+
+                <!-- Synchronized Race Track Column Header (Height: 34px) -->
+                <div class="w-full h-[34px] px-[28px] flex items-center gap-[28px] shrink-0">
+                    <!-- Profile Column Label (490px) -->
+                    <div class="w-[490px] flex items-center gap-[10px] shrink-0">
+                        <span class="font-display font-bold text-[12px] uppercase tracking-[0.24em] text-white/80 broadcast-shadow">
+                            CHASING THE #1 TICKET
+                        </span>
+                    </div>
+
+                    <!-- Flight Pursuit Runway Header (840px) -->
+                    <div class="w-[840px] flex items-center justify-between shrink-0">
+                        <div class="flex items-center gap-[8px]">
+                            <span class="w-[8px] h-[8px] rounded-full bg-white/80"></span>
+                            <span class="font-display font-bold text-[12px] uppercase tracking-[0.22em] text-white/90 broadcast-shadow">
+                                BLR • BENGALURU
+                            </span>
+                        </div>
+                        <span class="font-sans font-semibold text-[11px] uppercase tracking-[0.22em] text-white/60 broadcast-shadow">
+                            LIVE PROGRESS TOWARD #1
+                        </span>
+                        <div class="flex items-center gap-[8px]">
+                            <span class="font-display font-extrabold text-[12.5px] uppercase tracking-[0.22em] text-[#F5D278] broadcast-shadow">
+                                THAILAND FINISH
+                            </span>
+                            <span class="w-[9px] h-[9px] rounded-full bg-[#F5D278] shadow-[0_0_12px_#F5D278]"></span>
+                        </div>
+                    </div>
+
+                    <!-- Revenue & Gap Column Label (374px) -->
+                    <div class="w-[374px] text-right shrink-0">
+                        <span class="font-display font-bold text-[12px] uppercase tracking-[0.24em] text-white/80 broadcast-shadow">
+                            REVENUE &amp; GAP TO #1
+                        </span>
+                    </div>
+                </div>
+
+                <!-- 4 Contender Flight Lanes Container (Height: 570px = 4x132px + 3x14px gaps) -->
+                <div id="race-lanes-container" class="w-full h-[570px] mt-[10px] flex flex-col gap-[14px] relative">
+                    <!-- Populated dynamically with Ranks #2, #3, #4, #5 -->
+                </div>
+            </section>
         </main>
 
         <!-- =====================================================================
-             BAND 3: ULTRA-CLEAN BROADCAST FOOTER BAR (Height: 28px Exact)
-             Utility icons tucked discreetly in the bottom-right at low opacity.
+             ROW 4: MINIMAL BROADCAST FOOTER (Height: 24px Exact)
              ===================================================================== -->
-        <footer class="w-full h-[28px] mt-[24px] flex items-center justify-between text-white/85 broadcast-shadow shrink-0">
-
-            <!-- Live Sync Status -->
+        <footer class="w-full h-[24px] mt-[18px] flex items-center justify-between text-white/85 broadcast-shadow shrink-0">
             <div class="w-[340px] flex items-center gap-[10px]">
-                <span class="w-[7px] h-[7px] rounded-full bg-[#34D399] shadow-[0_0_10px_#34D399] animate-pulse"></span>
-                <span class="font-display font-bold text-[11.5px] uppercase tracking-[0.22em] text-white/90">LIVE</span>
-                <span class="text-white/30">•</span>
-                <span id="sync-status" class="font-sans font-semibold text-[11px] uppercase tracking-[0.18em] text-white/65">SYNCED</span>
+                <span class="w-[7px] h-[7px] rounded-full bg-[#34D399] shadow-[0_0_8px_#34D399]"></span>
+                <span id="sync-status" class="font-display font-bold text-[11px] uppercase tracking-[0.22em] text-white/80">LIVE SYNCED</span>
             </div>
 
-            <!-- Center Dynamic Race Headline -->
-            <div id="race-headline" class="flex-1 font-sans font-medium text-[13.5px] tracking-[0.02em] text-white/90 truncate text-center px-[20px]">
-                Finish #1 at month end to win the Thailand trip.
+            <div id="race-headline" class="flex-1 font-sans font-medium text-[13px] tracking-[0.02em] text-white/90 truncate text-center px-[20px]">
+                Every closed deal pushes your flight closer to Thailand.
             </div>
 
-            <!-- Right: Clock + Hourly Scene Tag + Discreet Utility Controls -->
             <div class="w-[340px] flex items-center justify-end gap-[12px]">
-                <span id="ocean-scene-label" class="font-sans font-semibold text-[10.5px] uppercase tracking-[0.16em] text-[#F2CE74]/85">
+                <span id="ocean-scene-label" class="font-sans font-semibold text-[10.5px] uppercase tracking-[0.16em] text-[#F5D278]/90">
                     ISLAND SEA • 1H
                 </span>
                 <span class="text-white/30">•</span>
@@ -454,23 +431,23 @@
                     00:00 PM
                 </span>
 
-                <!-- Discreet TV Operator Controls (Nearly invisible unless hovered) -->
+                <!-- Discreet TV Operator Controls -->
                 <div class="flex items-center gap-[6px] ml-[6px] opacity-40 hover:opacity-100 transition-opacity">
                     <button id="backdrop-mode-btn" title="Ocean video alternates automatically every 1 hour. Click to switch now."
-                            class="w-[26px] h-[26px] rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white cursor-pointer">
-                        <svg class="w-[13px] h-[13px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            class="w-[24px] h-[24px] rounded-full bg-white/10 hover:bg-white/25 flex items-center justify-center text-white cursor-pointer">
+                        <svg class="w-[12px] h-[12px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
                         </svg>
                     </button>
                     <button id="local-mp4-btn" title="Load a local MP4 background video (muted loop)"
-                            class="w-[26px] h-[26px] rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white cursor-pointer">
-                        <svg class="w-[13px] h-[13px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            class="w-[24px] h-[24px] rounded-full bg-white/10 hover:bg-white/25 flex items-center justify-center text-white cursor-pointer">
+                        <svg class="w-[12px] h-[12px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/>
                         </svg>
                     </button>
                     <button id="fullscreen-btn" title="Toggle Fullscreen"
-                            class="w-[26px] h-[26px] rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white cursor-pointer">
-                        <svg class="w-[13px] h-[13px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            class="w-[24px] h-[24px] rounded-full bg-white/10 hover:bg-white/25 flex items-center justify-center text-white cursor-pointer">
+                        <svg class="w-[12px] h-[12px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l-5-5m11 5l-5-5m5 5v-4m0 4h-4"/>
                         </svg>
                     </button>
@@ -482,28 +459,16 @@
 
     <script>
         // =========================================================================
-        // 1. HOURLY AUTO-ALTERNATING SOOTHING OCEAN & SUNSET VIDEO ENGINE
-        //    - Automatically rotates every 1 hour synced to real clock hour
-        //    - Strictly muted, single hardware-decoded stream for lag-free TVs
-        //    - Instant calm Thailand ocean photography underlay (zero flash)
+        // 1. ULTRA-SMOOTH SMART TV HOURLY OCEAN VIDEO ENGINE
+        //    - Single muted hardware-decoded 720p stream
+        //    - Auto-alternates every 1 hour synced to the real clock
+        //    - Automatically pauses hidden photo underlay once video is playing
         // =========================================================================
         const SOOTHING_THAILAND_VIDEOS = [
-            {
-                label: 'ISLAND SEA',
-                url: 'https://assets.mixkit.co/videos/44392/44392-720.mp4'
-            },
-            {
-                label: 'SUNSET SEA',
-                url: 'https://assets.mixkit.co/videos/44370/44370-720.mp4'
-            },
-            {
-                label: 'OCEAN SHORE',
-                url: 'https://assets.mixkit.co/videos/44482/44482-720.mp4'
-            },
-            {
-                label: 'GOLDEN BEACH',
-                url: 'https://assets.mixkit.co/videos/44490/44490-720.mp4'
-            }
+            { label: 'ISLAND SEA',   url: 'https://assets.mixkit.co/videos/44392/44392-720.mp4' },
+            { label: 'SUNSET SEA',   url: 'https://assets.mixkit.co/videos/44370/44370-720.mp4' },
+            { label: 'OCEAN SHORE',  url: 'https://assets.mixkit.co/videos/44482/44482-720.mp4' },
+            { label: 'GOLDEN BEACH', url: 'https://assets.mixkit.co/videos/44490/44490-720.mp4' }
         ];
 
         const THAILAND_OCEAN_PHOTOS = [
@@ -514,6 +479,7 @@
         ];
 
         let isLocalVideoMode = false;
+        let isVideoActivelyPlaying = false;
         let manualOffset = 0;
         let activeVideoIndex = -1;
         let videoListenersAttached = false;
@@ -534,7 +500,9 @@
             layerA.style.backgroundImage = `url('${THAILAND_OCEAN_PHOTOS[currentOceanPhotoIdx]}')`;
             layerA.style.opacity = '1';
 
+            // Only rotate fallback photos when video is NOT playing (saves TV RAM & GPU)
             setInterval(() => {
+                if (isVideoActivelyPlaying) return;
                 currentOceanPhotoIdx = (currentOceanPhotoIdx + 1) % THAILAND_OCEAN_PHOTOS.length;
                 const nextUrl = THAILAND_OCEAN_PHOTOS[currentOceanPhotoIdx];
                 const incoming = activePhotoLayer === 'a' ? layerB : layerA;
@@ -542,13 +510,14 @@
 
                 const preloader = new Image();
                 preloader.onload = () => {
+                    if (isVideoActivelyPlaying) return;
                     incoming.style.backgroundImage = `url('${nextUrl}')`;
                     incoming.style.opacity = '1';
                     outgoing.style.opacity = '0';
                     activePhotoLayer = activePhotoLayer === 'a' ? 'b' : 'a';
                 };
                 preloader.src = nextUrl;
-            }, 22000);
+            }, 24000);
         }
 
         function enforceStrictMute(videoEl) {
@@ -581,7 +550,7 @@
 
             if (activeVideoIndex !== -1) {
                 videoEl.style.opacity = '0';
-                await new Promise(r => setTimeout(r, 550));
+                await new Promise(r => setTimeout(r, 500));
             }
 
             for (let offset = 0; offset < SOOTHING_THAILAND_VIDEOS.length; offset++) {
@@ -600,6 +569,7 @@
 
                     const timer = setTimeout(() => finish(false), 7500);
                     videoEl.onplaying = () => {
+                        isVideoActivelyPlaying = true;
                         videoEl.style.opacity = '1';
                         finish(true);
                     };
@@ -616,6 +586,7 @@
                     return;
                 }
             }
+            isVideoActivelyPlaying = false;
         }
 
         function initHourlyOceanVideoScheduler() {
@@ -644,7 +615,10 @@
             videoEl.dataset.objectUrl = objectUrl;
             enforceStrictMute(videoEl);
             videoEl.loop = true;
-            videoEl.onplaying = () => { videoEl.style.opacity = '1'; };
+            videoEl.onplaying = () => {
+                isVideoActivelyPlaying = true;
+                videoEl.style.opacity = '1';
+            };
             videoEl.src = objectUrl;
             videoEl.load();
             videoEl.play().catch(() => {});
@@ -652,59 +626,7 @@
         }
 
         // =========================================================================
-        // 2. GPU-COMPOSITED OPEN-SKY BLR -> THAILAND FLIGHT ARC ANIMATION
-        // =========================================================================
-        function startOpenSkyFlight() {
-            const box = document.getElementById('flight-arc-container');
-            const jet = document.getElementById('flight-jet-icon');
-            if (!box || !jet) return;
-
-            const FLIGHT_MS = 7400;
-            const PAUSE_MS = 1600;
-            const CYCLE_MS = FLIGHT_MS + PAUSE_MS;
-            let startTime = null;
-
-            function step(ts) {
-                if (!startTime) startTime = ts;
-                const elapsed = (ts - startTime) % CYCLE_MS;
-                const rawT = Math.min(1, elapsed / FLIGHT_MS);
-                const t = rawT < 0.5 ? 2 * rawT * rawT : 1 - Math.pow(-2 * rawT + 2, 2) / 2;
-
-                const w = box.offsetWidth || 420;
-                const h = box.offsetHeight || 52;
-                const sx = w / 420;
-                const sy = h / 52;
-
-                // Matches SVG curve: M 8 40 Q 210 4 412 40
-                const p0x = 8, p0y = 40;
-                const p1x = 210, p1y = 4;
-                const p2x = 412, p2y = 40;
-                const inv = 1 - t;
-
-                const bx = inv * inv * p0x + 2 * inv * t * p1x + t * t * p2x;
-                const by = inv * inv * p0y + 2 * inv * t * p1y + t * t * p2y;
-
-                const dx = 2 * inv * (p1x - p0x) + 2 * t * (p2x - p1x);
-                const dy = 2 * inv * (p1y - p0y) + 2 * t * (p2y - p1y);
-                const angleDeg = Math.atan2(dy * sy, dx * sx) * (180 / Math.PI);
-
-                let opacity = 1;
-                if (elapsed > FLIGHT_MS) {
-                    opacity = Math.max(0, 1 - ((elapsed - FLIGHT_MS) / PAUSE_MS) * 1.4);
-                } else if (rawT < 0.08) {
-                    opacity = rawT / 0.08;
-                }
-
-                jet.style.transform = `translate3d(${(bx * sx).toFixed(1)}px, ${(by * sy).toFixed(1)}px, 0) rotate(${angleDeg.toFixed(1)}deg)`;
-                jet.style.opacity = opacity.toFixed(2);
-                requestAnimationFrame(step);
-            }
-
-            requestAnimationFrame(step);
-        }
-
-        // =========================================================================
-        // 3. ON-DEMAND GOLDEN CELEBRATION CONFETTI & LEAD-CHANGE BANNER
+        // 2. ON-DEMAND GOLDEN CELEBRATION CONFETTI & LEAD-CHANGE BANNER
         // =========================================================================
         let confettiAnimId = null;
 
@@ -720,12 +642,12 @@
 
             if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
 
-            const colors = ['#FFF7DF', '#F2CE74', '#C98E29', '#38BDF8', '#FFFFFF'];
-            const particles = Array.from({ length: 130 }, () => ({
-                x: canvas.width * (0.35 + Math.random() * 0.3),
-                y: canvas.height * 0.24 + (Math.random() * 50 - 25),
+            const colors = ['#FFF8E3', '#F5D278', '#C98E29', '#38BDF8', '#FFFFFF'];
+            const particles = Array.from({ length: 120 }, () => ({
+                x: canvas.width * (0.32 + Math.random() * 0.36),
+                y: canvas.height * 0.24 + (Math.random() * 44 - 22),
                 vx: (Math.random() - 0.5) * 15,
-                vy: -(6 + Math.random() * 11),
+                vy: -(6 + Math.random() * 10),
                 size: 5 + Math.random() * 6,
                 color: colors[Math.floor(Math.random() * colors.length)],
                 rotation: Math.random() * Math.PI * 2,
@@ -734,7 +656,7 @@
             }));
 
             const startTs = performance.now();
-            const DURATION_MS = 3800;
+            const DURATION_MS = 3600;
 
             function frame(now) {
                 const elapsed = now - startTs;
@@ -747,8 +669,8 @@
                     p.vy += 0.24;
                     p.vx *= 0.99;
                     p.rotation += p.vRot;
-                    if (elapsed > 2300) {
-                        p.alpha = Math.max(0, 1 - (elapsed - 2300) / 1500);
+                    if (elapsed > 2200) {
+                        p.alpha = Math.max(0, 1 - (elapsed - 2200) / 1400);
                     }
                     if (p.alpha > 0.02 && p.y < canvas.height + 40) {
                         alive++;
@@ -792,7 +714,7 @@
         }
 
         // =========================================================================
-        // 4. PROPORTIONAL 1920x1080 STAGE SCALER (FITS ANY TV WITH ZERO OVERFLOW)
+        // 3. PROPORTIONAL 1920x1080 STAGE SCALER (FITS ANY TV WITH ZERO OVERFLOW)
         // =========================================================================
         function fitStageToViewport() {
             const stage = document.getElementById('stage-root');
@@ -811,7 +733,7 @@
         });
 
         // =========================================================================
-        // 5. LIVE CLOCK, MONTH-END COUNTDOWN & PRESERVED SMART TV KEEP-AWAKE SYSTEM
+        // 4. LIVE CLOCK, MONTH-END COUNTDOWN & PRESERVED SMART TV KEEP-AWAKE SYSTEM
         // =========================================================================
         function updateClockAndCountdown() {
             const now = new Date();
@@ -891,7 +813,7 @@
         }
 
         // =========================================================================
-        // 6. GOOGLE SHEETS LIVE SYNC, FORMATTING & STUDIO PORTRAIT LOADER
+        // 5. GOOGLE SHEETS LIVE SYNC, FORMATTING & STUDIO PORTRAIT LOADER
         // =========================================================================
         const SHEET_ID = '1zm49yxiWzi8LCrazWa7VMTNQO0f5qPRmY3Sf0ILVyQw';
         const SHEET_NAME_PHOTOS = 'Employee Photo';
@@ -1002,7 +924,7 @@
             }
         }
 
-        function buildStudioPortrait(employee, fallbackBg, monogramClass, fontSizeClass) {
+        function buildCircularPortrait(employee, fallbackBg, monogramClass, fontSizeClass) {
             const initials = escapeHtml(
                 (employee.name || '?')
                     .trim()
@@ -1107,103 +1029,169 @@
         }
 
         // =========================================================================
-        // 7. SCULPTURAL 5-PILLAR CHAMPIONSHIP PODIUM BUILDER (#4 | #2 | #1 | #3 | #5)
-        //    Clean, zero-clutter broadcast aesthetics built for 20-foot TV impact.
+        // 6. #1 POLE-POSITION HERO BANNER + 4-LANE LIVE FLIGHT PURSUIT BUILDERS
         // =========================================================================
-        const PODIUM_SPECS = {
-            1: {
-                width: 'w-[444px]',
-                height: 'h-[792px]',
-                portraitH: 'h-[472px]',
-                pillarClass: 'pillar-rank-1',
-                delay: '0.04s',
-                rankBadge: 'bg-gold-metallic',
-                nameSize: 'text-[36px]',
-                revSize: 'text-[54px]',
-                revClass: 'text-champagne-gold',
-                barGrad: 'linear-gradient(90deg, #C98E29 0%, #F8DC8C 100%)',
-                accentText: 'text-[#F2CE74]',
-                fallbackBg: 'linear-gradient(155deg, #1A364D 0%, #091826 100%)',
-                monogramClass: 'text-[#F2CE74]/75',
-                monogramSize: 'text-[112px]'
-            },
+        function buildLeaderBanner(leader, runnerUp) {
+            const teamParts = [];
+            if (leader.tl) teamParts.push(`TL ${escapeHtml(leader.tl)}`);
+            if (leader.rm) teamParts.push(`RM ${escapeHtml(leader.rm)}`);
+            const teamMeta = teamParts.join('  •  ');
+
+            const leadGap = runnerUp ? Math.max(0, leader.sales - runnerUp.sales) : 0;
+
+            return `
+                <article class="w-full h-full rounded-[24px] hero-pole-card px-[36px] flex items-center justify-between gap-[32px] relative overflow-hidden anim-slide-in">
+
+                    <!-- LEFT: Giant Gold #01 + Oversized Circular Studio Portrait + Name (860px) -->
+                    <div class="flex items-center gap-[28px] min-w-0 flex-1">
+                        <!-- Monumental Rank 01 -->
+                        <div class="flex flex-col items-center justify-center w-[76px] shrink-0">
+                            <svg class="w-[26px] h-[26px] text-[#F5D278] mb-[2px]" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/>
+                            </svg>
+                            <span class="font-display font-black text-[68px] leading-[0.9] tracking-[-0.04em] text-gold-foil tabular-nums">
+                                01
+                            </span>
+                        </div>
+
+                        <!-- Studio Portrait Ring (184x184) -->
+                        <div class="relative w-[184px] h-[184px] shrink-0">
+                            <div class="w-full h-full rounded-full p-[4px] bg-gradient-to-br from-[#FFF8E3] via-[#F5D278] to-[#B07A1C] shadow-[0_14px_34px_rgba(0,0,0,0.6)]">
+                                <div class="w-full h-full rounded-full overflow-hidden relative bg-[#0A1E30]">
+                                    ${buildCircularPortrait(
+                                        leader,
+                                        'linear-gradient(145deg, #1E3D58 0%, #0A1B2A 100%)',
+                                        'text-[#F5D278]',
+                                        'text-[64px]'
+                                    )}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Leader Identity & Holding Status -->
+                        <div class="flex flex-col justify-center min-w-0">
+                            <div class="inline-flex items-center gap-[8px] self-start px-[14px] py-[5px] rounded-full bg-gold-foil font-display font-extrabold text-[12px] uppercase tracking-[0.16em] shadow-[0_6px_18px_rgba(245,210,120,0.28)]">
+                                <svg class="w-[14px] h-[14px]" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" transform="rotate(90 12 12)"/>
+                                </svg>
+                                <span>HOLDING THE THAILAND TRIP</span>
+                            </div>
+
+                            <h2 class="font-display font-extrabold text-[48px] leading-[1.05] tracking-[-0.02em] text-white mt-[12px] truncate"
+                                title="${escapeHtml(leader.name)}">
+                                ${escapeHtml(leader.name)}
+                            </h2>
+
+                            <div class="flex items-center gap-[14px] mt-[8px]">
+                                ${teamMeta ? `
+                                    <span class="font-sans font-semibold text-[13px] uppercase tracking-[0.16em] text-white/60 truncate">
+                                        ${teamMeta}
+                                    </span>
+                                ` : ''}
+                                ${leadGap > 0 ? `
+                                    <span class="inline-flex items-center gap-[6px] px-[12px] py-[4px] rounded-full bg-[#065F46]/65 border border-[#34D399]/45 font-display font-bold text-[13px] tracking-[0.04em] text-[#A7F3D0] tabular-nums whitespace-nowrap">
+                                        <svg class="w-[13px] h-[13px]" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18"/>
+                                        </svg>
+                                        +₹${formatPlainNumber(leadGap)} AHEAD OF #2
+                                    </span>
+                                ` : ''}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CENTER-RIGHT: BLR -> THAILAND Destination Locked Badge (280px) -->
+                    <div class="w-[270px] h-[136px] rounded-[18px] bg-white/[0.04] border border-[#F5D278]/28 px-[22px] flex flex-col justify-center shrink-0">
+                        <div class="flex items-center justify-between font-display font-extrabold text-[15px] tracking-[0.1em]">
+                            <span class="text-white/80">BLR</span>
+                            <svg class="w-[22px] h-[22px] text-[#F5D278]" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" transform="rotate(90 12 12)"/>
+                            </svg>
+                            <span class="text-[#F5D278]">THAILAND</span>
+                        </div>
+                        <div class="w-full h-[6px] rounded-full bg-gradient-to-r from-[#C98E29] via-[#F5D278] to-[#FFF8E3] my-[14px] shadow-[0_0_16px_rgba(245,210,120,0.45)]"></div>
+                        <div class="flex items-center justify-between text-[11px] font-sans font-bold uppercase tracking-[0.16em]">
+                            <span class="text-white/60">POLE POSITION</span>
+                            <span class="text-[#6EE7B7]">100%</span>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT: Monumental Champion Revenue (440px) -->
+                    <div class="w-[440px] flex flex-col items-end justify-center shrink-0">
+                        <span class="font-display font-bold text-[12.5px] uppercase tracking-[0.24em] text-[#F5D278]">
+                            #1 CURRENT REVENUE
+                        </span>
+                        <div class="font-display font-black text-[68px] leading-[1.0] tracking-[-0.025em] text-gold-foil tabular-nums numeric-counter whitespace-nowrap mt-[6px]"
+                             data-target-value="${leader.sales}">
+                            ${formatRupees(0)}
+                        </div>
+                    </div>
+                </article>
+            `;
+        }
+
+        const LANE_THEMES = {
             2: {
-                width: 'w-[336px]',
-                height: 'h-[678px]',
-                portraitH: 'h-[378px]',
-                pillarClass: 'pillar-rank-2',
-                delay: '0.14s',
-                rankBadge: 'bg-[#BAE6FD] text-[#071624]',
-                nameSize: 'text-[27px]',
-                revSize: 'text-[40px]',
-                revClass: 'text-white',
-                barGrad: 'linear-gradient(90deg, #38BDF8 0%, #BAE6FD 100%)',
-                accentText: 'text-[#BAE6FD]',
-                fallbackBg: 'linear-gradient(155deg, #133146 0%, #081724 100%)',
-                monogramClass: 'text-[#BAE6FD]/70',
-                monogramSize: 'text-[88px]'
+                cardClass: 'race-lane-p2',
+                borderLeft: '#38BDF8',
+                rankColor: 'text-[#7DD3FC]',
+                ringGrad: 'from-[#E0F2FE] via-[#38BDF8] to-[#0284C7]',
+                barGrad: 'linear-gradient(90deg, #0284C7 0%, #38BDF8 65%, #BAE6FD 100%)',
+                jetColor: '#E0F2FE',
+                gapBg: 'bg-[#0C4A6E]/65 border-[#38BDF8]/40 text-[#BAE6FD]',
+                tagHtml: `<span class="px-[9px] py-[2px] rounded-full bg-[#38BDF8]/20 border border-[#38BDF8]/40 text-[#7DD3FC] font-display font-bold text-[10px] uppercase tracking-[0.14em] whitespace-nowrap">NEXT IN LINE</span>`,
+                fallbackBg: 'linear-gradient(145deg, #103752 0%, #071928 100%)',
+                monogramClass: 'text-[#7DD3FC]'
             },
             3: {
-                width: 'w-[336px]',
-                height: 'h-[678px]',
-                portraitH: 'h-[378px]',
-                pillarClass: 'pillar-rank-3',
-                delay: '0.20s',
-                rankBadge: 'bg-[#FDBA74] text-[#1C0F05]',
-                nameSize: 'text-[27px]',
-                revSize: 'text-[40px]',
-                revClass: 'text-white',
-                barGrad: 'linear-gradient(90deg, #EA580C 0%, #FDBA74 100%)',
-                accentText: 'text-[#FDBA74]',
-                fallbackBg: 'linear-gradient(155deg, #2B2420 0%, #0C151F 100%)',
-                monogramClass: 'text-[#FDBA74]/70',
-                monogramSize: 'text-[88px]'
+                cardClass: 'race-lane-card',
+                borderLeft: '#FB923C',
+                rankColor: 'text-[#FDBA74]',
+                ringGrad: 'from-[#FFEDD5] via-[#FB923C] to-[#C2410C]',
+                barGrad: 'linear-gradient(90deg, #C2410C 0%, #FB923C 65%, #FED7AA 100%)',
+                jetColor: '#FFEDD5',
+                gapBg: 'bg-[#7C2D12]/55 border-[#FB923C]/35 text-[#FED7AA]',
+                tagHtml: '',
+                fallbackBg: 'linear-gradient(145deg, #3B241A 0%, #101924 100%)',
+                monogramClass: 'text-[#FDBA74]'
             },
             4: {
-                width: 'w-[298px]',
-                height: 'h-[580px]',
-                portraitH: 'h-[310px]',
-                pillarClass: 'pillar-rank-outer',
-                delay: '0.28s',
-                rankBadge: 'bg-white/15 text-white border border-white/25',
-                nameSize: 'text-[23px]',
-                revSize: 'text-[34px]',
-                revClass: 'text-white/95',
-                barGrad: 'linear-gradient(90deg, #64748B 0%, #CBD5E1 100%)',
-                accentText: 'text-[#CBD5E1]',
-                fallbackBg: 'linear-gradient(155deg, #152536 0%, #07121C 100%)',
-                monogramClass: 'text-white/55',
-                monogramSize: 'text-[76px]'
+                cardClass: 'race-lane-card',
+                borderLeft: '#34D399',
+                rankColor: 'text-[#6EE7B7]',
+                ringGrad: 'from-[#D1FAE5] via-[#34D399] to-[#047857]',
+                barGrad: 'linear-gradient(90deg, #047857 0%, #34D399 65%, #A7F3D0 100%)',
+                jetColor: '#D1FAE5',
+                gapBg: 'bg-[#064E3B]/55 border-[#34D399]/35 text-[#A7F3D0]',
+                tagHtml: '',
+                fallbackBg: 'linear-gradient(145deg, #0D3A33 0%, #071722 100%)',
+                monogramClass: 'text-[#6EE7B7]'
             },
             5: {
-                width: 'w-[298px]',
-                height: 'h-[580px]',
-                portraitH: 'h-[310px]',
-                pillarClass: 'pillar-rank-outer',
-                delay: '0.34s',
-                rankBadge: 'bg-white/15 text-white border border-white/25',
-                nameSize: 'text-[23px]',
-                revSize: 'text-[34px]',
-                revClass: 'text-white/95',
-                barGrad: 'linear-gradient(90deg, #64748B 0%, #CBD5E1 100%)',
-                accentText: 'text-[#CBD5E1]',
-                fallbackBg: 'linear-gradient(155deg, #152536 0%, #07121C 100%)',
-                monogramClass: 'text-white/55',
-                monogramSize: 'text-[76px]'
+                cardClass: 'race-lane-card',
+                borderLeft: '#A78BFA',
+                rankColor: 'text-[#C4B5FD]',
+                ringGrad: 'from-[#EDE9FE] via-[#A78BFA] to-[#6D28D9]',
+                barGrad: 'linear-gradient(90deg, #6D28D9 0%, #A78BFA 65%, #DDD6FE 100%)',
+                jetColor: '#EDE9FE',
+                gapBg: 'bg-[#4C1D95]/55 border-[#A78BFA]/35 text-[#DDD6FE]',
+                tagHtml: '',
+                fallbackBg: 'linear-gradient(145deg, #2B204B 0%, #0A1624 100%)',
+                monogramClass: 'text-[#C4B5FD]'
             }
         };
 
-        function buildPodiumPillar(employee, rank, leaderSales, runnerUpSales) {
-            const spec = PODIUM_SPECS[rank] || PODIUM_SPECS[5];
+        function buildFlightLane(employee, rank, leaderSales) {
+            const theme = LANE_THEMES[rank] || LANE_THEMES[5];
             const rankStr = String(rank).padStart(2, '0');
-            const isLeader = rank === 1;
+            const delay = `${(rank - 1) * 0.08}s`;
 
             if (!employee) {
                 return `
-                    <article class="${spec.width} ${spec.height} rounded-t-[26px] rounded-b-[14px] ${spec.pillarClass} flex items-center justify-center shrink-0 anim-pillar"
-                             style="animation-delay: ${spec.delay};">
+                    <article class="w-full h-[132px] rounded-[20px] ${theme.cardClass} px-[28px] flex items-center justify-center shrink-0 anim-slide-in"
+                             style="border-left: 5px solid ${theme.borderLeft}; animation-delay: ${delay};">
                         <span class="font-display font-bold text-[15px] uppercase tracking-[0.26em] text-white/30">
-                            #${rankStr} OPEN
+                            LANE #${rankStr} OPEN
                         </span>
                     </article>
                 `;
@@ -1214,99 +1202,99 @@
             if (employee.rm) teamParts.push(`RM ${escapeHtml(employee.rm)}`);
             const teamMeta = teamParts.join(' • ');
 
-            const pctOfLeader = maxSalesBenchmark > 0
-                ? Math.min(100, Math.max(8, (employee.sales / maxSalesBenchmark) * 100))
-                : 8;
-
-            const leadGap = isLeader && runnerUpSales !== null
-                ? Math.max(0, employee.sales - runnerUpSales)
-                : 0;
-            const chaseGap = !isLeader
-                ? Math.max(0, leaderSales - employee.sales)
-                : 0;
+            const rawPct = maxSalesBenchmark > 0 ? (employee.sales / maxSalesBenchmark) * 100 : 0;
+            const displayPct = Math.min(99, Math.max(1, Math.round(rawPct)));
+            // Keep jet cleanly visible between 12% and 95% on the horizontal runway
+            const runwayPct = Math.min(95, Math.max(12, rawPct));
+            const chaseGap = Math.max(0, leaderSales - employee.sales);
 
             return `
-                <article class="${spec.width} ${spec.height} rounded-t-[26px] rounded-b-[14px] ${spec.pillarClass} flex flex-col overflow-hidden relative shrink-0 anim-pillar"
-                         style="animation-delay: ${spec.delay};">
+                <article class="w-full h-[132px] rounded-[20px] ${theme.cardClass} px-[28px] flex items-center gap-[28px] relative overflow-hidden shrink-0 anim-slide-in"
+                         style="border-left: 5px solid ${theme.borderLeft}; animation-delay: ${delay};">
 
-                    <!-- UPPER STUDIO PORTRAIT FRAME (Unclipped Head & Eyes, Seamless Bottom Feather) -->
-                    <div class="w-full ${spec.portraitH} relative overflow-hidden shrink-0 bg-[#0A1A28]">
-                        ${buildStudioPortrait(
-                            employee,
-                            spec.fallbackBg,
-                            spec.monogramClass,
-                            spec.monogramSize
-                        )}
+                    <!-- LEFT PROFILE ZONE (490px Exact) -->
+                    <div class="w-[490px] flex items-center gap-[20px] shrink-0 min-w-0">
+                        <span class="w-[54px] font-display font-black text-[40px] leading-none tracking-[-0.03em] ${theme.rankColor} tabular-nums shrink-0">
+                            ${rankStr}
+                        </span>
 
-                        <!-- Seamless Velvet Feather Into Pedestal -->
-                        <div class="absolute inset-x-0 bottom-0 h-[126px] z-20 pointer-events-none"
-                             style="background: linear-gradient(180deg, rgba(7,15,24,0) 0%, rgba(7,15,24,0.72) 56%, rgba(7,15,24,0.98) 100%);"></div>
+                        <!-- Circular Studio Portrait (92x92) -->
+                        <div class="w-[92px] h-[92px] rounded-full p-[3px] bg-gradient-to-br ${theme.ringGrad} shrink-0 shadow-[0_8px_20px_rgba(0,0,0,0.48)]">
+                            <div class="w-full h-full rounded-full overflow-hidden relative bg-[#0A1E30]">
+                                ${buildCircularPortrait(
+                                    employee,
+                                    theme.fallbackBg,
+                                    theme.monogramClass,
+                                    'text-[32px]'
+                                )}
+                            </div>
+                        </div>
 
-                        <!-- Clean Floating Rank Crest (Top-Left, Away From Center Face) -->
-                        <div class="absolute top-[16px] left-[16px] z-30 flex items-center gap-[8px]">
-                            <div class="inline-flex items-center gap-[7px] ${isLeader ? 'px-[15px] py-[7px]' : 'px-[12px] py-[5px]'} rounded-full ${spec.rankBadge} font-display font-extrabold ${isLeader ? 'text-[13px]' : 'text-[12.5px]'} tracking-[0.1em] shadow-[0_8px_20px_rgba(0,0,0,0.45)]">
-                                ${isLeader ? `
-                                    <svg class="w-[14px] h-[14px]" viewBox="0 0 24 24" fill="currentColor">
-                                        <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/>
-                                    </svg>
-                                    <span>#01 • THAILAND LEADER</span>
-                                ` : `#${rankStr}`}
+                        <div class="flex flex-col justify-center min-w-0 flex-1">
+                            <div class="flex items-center gap-[10px]">
+                                <h3 class="font-display font-bold text-[26px] leading-[1.12] tracking-[-0.015em] text-white truncate"
+                                    title="${escapeHtml(employee.name)}">
+                                    ${escapeHtml(employee.name)}
+                                </h3>
+                            </div>
+                            <div class="flex items-center gap-[10px] mt-[6px]">
+                                ${theme.tagHtml}
+                                ${teamMeta ? `
+                                    <span class="font-sans font-semibold text-[11.5px] uppercase tracking-[0.14em] text-white/55 truncate">
+                                        ${teamMeta}
+                                    </span>
+                                ` : ''}
                             </div>
                         </div>
                     </div>
 
-                    <!-- LOWER VELVET PEDESTAL: PURE ESSENTIAL HIERARCHY (NAME -> REVENUE -> GAP) -->
-                    <div class="flex-1 ${isLeader ? 'px-[28px] pt-[6px] pb-[26px]' : 'px-[22px] pt-[4px] pb-[22px]'} flex flex-col justify-between items-center text-center relative z-30 bg-[#070F18]/90">
+                    <!-- CENTER LIVE BLR -> THAILAND FLIGHT PURSUIT TRACK (840px Exact) -->
+                    <div class="w-[840px] h-full flex flex-col justify-center relative shrink-0 pr-[16px]">
+                        <!-- Continuous Golden Finish Line on Right Edge -->
+                        <div class="absolute right-0 top-[14px] bottom-[14px] w-[2px] border-r-[2px] border-dashed border-[#F5D278]/65 pointer-events-none"></div>
 
-                        <!-- Performer Name & Team -->
-                        <div class="w-full">
-                            <h2 class="font-display font-bold ${spec.nameSize} leading-[1.1] tracking-[-0.015em] text-white line-clamp-2"
-                                title="${escapeHtml(employee.name)}">
-                                ${escapeHtml(employee.name)}
-                            </h2>
-                            ${teamMeta ? `
-                                <p class="font-sans font-semibold text-[11px] uppercase tracking-[0.16em] text-white/50 mt-[6px] truncate">
-                                    ${teamMeta}
-                                </p>
-                            ` : `<div class="h-[14px]"></div>`}
+                        <!-- Runway Milestone Ticks -->
+                        <div class="flex items-center justify-between text-[10.5px] font-display font-bold uppercase tracking-[0.16em] text-white/40 mb-[10px]">
+                            <span>0%</span>
+                            <span>25%</span>
+                            <span>50%</span>
+                            <span>75%</span>
+                            <span class="text-[#F5D278]/90">100% (#1)</span>
                         </div>
 
-                        <!-- Monumental Tabular Revenue -->
-                        <div class="w-full my-[6px]">
-                            <div class="font-display font-extrabold ${spec.revSize} leading-[1.02] tracking-[-0.02em] ${spec.revClass} tabular-nums numeric-counter whitespace-nowrap"
-                                 data-target-value="${employee.sales}">
-                                ${formatRupees(0)}
+                        <!-- Live Flight Rail & Moving Jet -->
+                        <div class="runway-rail">
+                            <div class="runway-fill"
+                                 style="background: ${theme.barGrad};"
+                                 data-target-width="${runwayPct.toFixed(1)}%">
+                                <!-- Sleek Jet Icon Riding at Contender's Exact Revenue Progress -->
+                                <div class="runway-jet">
+                                    <svg width="28" height="28" viewBox="0 0 24 24" fill="${theme.jetColor}">
+                                        <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" transform="rotate(90 12 12)"/>
+                                    </svg>
+                                </div>
                             </div>
                         </div>
 
-                        <!-- Bottom Motivation Cue: Lead Margin on #1, Exact Gap & Hairline Pace on #2-#5 -->
-                        <div class="w-full">
-                            ${isLeader ? `
-                                <div class="w-full h-[1px] bg-gradient-to-r from-transparent via-[#F2CE74]/45 to-transparent mb-[16px]"></div>
-                                ${leadGap > 0 ? `
-                                    <div class="inline-flex items-center justify-center gap-[8px] px-[20px] py-[8px] rounded-full bg-[#064E3B]/55 border border-[#34D399]/40">
-                                        <svg class="w-[14px] h-[14px] text-[#6EE7B7]" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18"/>
-                                        </svg>
-                                        <span class="font-display font-bold text-[14px] tracking-[0.04em] text-[#A7F3D0] tabular-nums whitespace-nowrap">
-                                            +₹${formatPlainNumber(leadGap)} LEAD
-                                        </span>
-                                    </div>
-                                ` : `
-                                    <span class="font-display font-bold text-[12.5px] uppercase tracking-[0.2em] text-[#F2CE74]">
-                                        HOLDING THE THAILAND TRIP
-                                    </span>
-                                `}
-                            ` : `
-                                <div class="w-full h-[4px] rounded-full bg-white/10 overflow-hidden mb-[12px]">
-                                    <div class="pace-fill h-full rounded-full"
-                                         style="width: 0%; background: ${spec.barGrad}; transition: width 1.15s cubic-bezier(0.22, 1, 0.36, 1);"
-                                         data-target-width="${pctOfLeader.toFixed(1)}%"></div>
-                                </div>
-                                <div class="font-sans font-bold text-[12.5px] tracking-[0.04em] ${spec.accentText} tabular-nums whitespace-nowrap">
-                                    ₹${formatPlainNumber(chaseGap)} to #1
-                                </div>
-                            `}
+                        <!-- Sub-Track Pace Readout -->
+                        <div class="flex items-center justify-between mt-[10px]">
+                            <span class="font-sans font-semibold text-[11.5px] text-white/55">
+                                <span class="text-white font-bold tabular-nums">${displayPct}%</span> of #1 pace
+                            </span>
+                            <span class="font-sans font-semibold text-[11px] uppercase tracking-[0.14em] text-white/45">
+                                ${100 - displayPct}% remaining to overtake
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT REVENUE & OVERTAKE GAP ZONE (374px Exact) -->
+                    <div class="w-[374px] flex flex-col items-end justify-center shrink-0">
+                        <div class="font-display font-extrabold text-[40px] leading-[1.04] tracking-[-0.02em] text-white tabular-nums numeric-counter whitespace-nowrap"
+                             data-target-value="${employee.sales}">
+                            ${formatRupees(0)}
+                        </div>
+                        <div class="inline-flex items-center gap-[6px] mt-[8px] px-[13px] py-[4px] rounded-full border font-display font-bold text-[12.5px] tracking-[0.04em] tabular-nums whitespace-nowrap ${theme.gapBg}">
+                            <span>Need ₹${formatPlainNumber(chaseGap)} for #1</span>
                         </div>
                     </div>
                 </article>
@@ -1322,9 +1310,9 @@
 
             if (runnerUp) {
                 const gap = Math.max(0, leader.sales - runnerUp.sales);
-                headlineEl.innerHTML = `<span class="text-[#F2CE74] font-semibold">${escapeHtml(leader.name)}</span> holds #1 for Thailand  •  <span class="text-white font-semibold">${escapeHtml(runnerUp.name)}</span> trails by <span class="text-[#BAE6FD] font-semibold tabular-nums">₹${formatPlainNumber(gap)}</span>`;
+                headlineEl.innerHTML = `<span class="text-[#F5D278] font-semibold">${escapeHtml(leader.name)}</span> holds #1 for Thailand  •  <span class="text-white font-semibold">${escapeHtml(runnerUp.name)}</span> needs <span class="text-[#7DD3FC] font-semibold tabular-nums">₹${formatPlainNumber(gap)}</span> to overtake`;
             } else {
-                headlineEl.innerHTML = `<span class="text-[#F2CE74] font-semibold">${escapeHtml(leader.name)}</span> currently holds #1 for the Thailand trip`;
+                headlineEl.innerHTML = `<span class="text-[#F5D278] font-semibold">${escapeHtml(leader.name)}</span> currently holds #1 for the Thailand trip`;
             }
         }
 
@@ -1344,35 +1332,39 @@
             }
             previousLeaderName = leader.name;
 
-            // Animate Prominent Top 5 Overall Combined Revenue
+            // Animate Top 5 Combined Total Revenue
             const top5Total = data.reduce((sum, emp) => sum + (emp.sales || 0), 0);
             const totalRevEl = document.getElementById('top5-total-revenue');
             if (totalRevEl) {
                 animateValue(totalRevEl, 0, top5Total, 1400);
             }
 
-            // Render Sculptural 5-Pillar Championship Podium in Visual Order: #4 | #2 | #1 | #3 | #5
-            const stageEl = document.getElementById('podium-stage');
-            if (stageEl) {
-                const displayOrder = [4, 2, 1, 3, 5];
-                const runnerUpSales = runnerUp ? runnerUp.sales : null;
-                stageEl.innerHTML = displayOrder
-                    .map(rank => buildPodiumPillar(data[rank - 1], rank, leader.sales, runnerUpSales))
+            // Render #1 Pole-Position Banner
+            const leaderBannerEl = document.getElementById('leader-banner');
+            if (leaderBannerEl) {
+                leaderBannerEl.innerHTML = buildLeaderBanner(leader, runnerUp);
+            }
+
+            // Render Ranks #2 - #5 Live Flight Pursuit Lanes
+            const lanesEl = document.getElementById('race-lanes-container');
+            if (lanesEl) {
+                lanesEl.innerHTML = [2, 3, 4, 5]
+                    .map(rank => buildFlightLane(data[rank - 1], rank, leader.sales))
                     .join('');
             }
 
             updateRaceHeadline(data);
 
-            // Animate Tabular Revenue Counters & Pace Hairlines
+            // Animate Tabular Counters & Glide Contender Jets Across the Runway
             setTimeout(() => {
                 document.querySelectorAll('.numeric-counter').forEach((counter) => {
                     const targetVal = parseFloat(counter.getAttribute('data-target-value') || '0');
                     animateValue(counter, 0, targetVal, 1400);
                 });
-                document.querySelectorAll('.pace-fill').forEach((bar, idx) => {
+                document.querySelectorAll('.runway-fill').forEach((bar, idx) => {
                     setTimeout(() => {
-                        bar.style.width = bar.getAttribute('data-target-width') || '0%';
-                    }, 90 + idx * 75);
+                        bar.style.width = bar.getAttribute('data-target-width') || '12%';
+                    }, 120 + idx * 90);
                 });
             }, 60);
 
@@ -1387,14 +1379,14 @@
             try {
                 const top5 = await fetchAndMergeData();
                 renderLeaderboard(top5);
-                if (syncEl) syncEl.innerText = 'SYNCED';
+                if (syncEl) syncEl.innerText = 'LIVE SYNCED';
             } catch (err) {
                 console.error('Dashboard Sync Error:', err);
-                if (syncEl) syncEl.innerText = 'RETRYING';
+                if (syncEl) syncEl.innerText = 'RECONNECTING';
                 if (loader && !loader.classList.contains('hidden')) {
                     loader.innerHTML = `
                         <div class="text-center px-8">
-                            <div class="font-display font-bold text-[18px] uppercase tracking-[0.18em] text-[#F2CE74]">Reconnecting to Live Standings</div>
+                            <div class="font-display font-bold text-[18px] uppercase tracking-[0.18em] text-[#F5D278]">Reconnecting to Live Standings</div>
                             <div class="font-sans text-[13px] text-white/70 mt-2">${escapeHtml(err.message)}</div>
                         </div>
                     `;
@@ -1403,7 +1395,7 @@
         }
 
         // =========================================================================
-        // 8. BOOT SEQUENCE & SMART TV INTERACTION CONTROLS
+        // 7. BOOT SEQUENCE & SMART TV INTERACTION CONTROLS
         // =========================================================================
         document.addEventListener('DOMContentLoaded', () => {
             fitStageToViewport();
@@ -1412,12 +1404,11 @@
 
             startCalmOceanPhotoUnderlay();
             initHourlyOceanVideoScheduler();
-            startOpenSkyFlight();
 
             updateDashboard();
             setInterval(updateDashboard, REFRESH_INTERVAL_MS);
 
-            // Preview Next Ocean Scene (Auto-Alternates Every 1 Hour Automatically)
+            // Switch Ocean Scene Manually (Auto-Alternates Every 1 Hour Automatically)
             const modeBtn = document.getElementById('backdrop-mode-btn');
             if (modeBtn) {
                 modeBtn.addEventListener('click', (e) => {
