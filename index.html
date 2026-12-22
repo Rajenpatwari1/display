@@ -251,6 +251,106 @@
             z-index: 35;
         }
 
+        /* =====================================================================
+           3B. UNIQUE LUXURY BROADCAST ACCENTS (GPU-ONLY, ZERO TV BLUR LAG)
+               - Diagonal champagne-gold shimmer sweep across Rank #1 & Total Revenue
+               - Subtle radiant golden spotlight pulsing behind the #1 Champion
+               - Faint giant translucent rank watermark behind each pillar's revenue
+               - Living aurora shimmer inside the progress bars
+           ===================================================================== */
+        .shimmer-card {
+            position: relative;
+            overflow: hidden;
+        }
+        .shimmer-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(115deg, rgba(255, 255, 255, 0) 32%, rgba(255, 248, 214, 0.22) 50%, rgba(255, 255, 255, 0) 68%);
+            transform: translate3d(-120%, 0, 0);
+            animation: cardShimmerSweep 6.5s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 36;
+        }
+        @keyframes cardShimmerSweep {
+            0%, 62% { transform: translate3d(-120%, 0, 0); }
+            100%    { transform: translate3d(120%, 0, 0); }
+        }
+
+        @keyframes championBeaconPulse {
+            0%, 100% {
+                box-shadow:
+                    0 34px 80px -10px rgba(0, 0, 0, 0.78),
+                    0 0 88px -6px rgba(251, 207, 94, 0.48),
+                    inset 0 2px 0 rgba(255, 255, 255, 0.72);
+            }
+            50% {
+                box-shadow:
+                    0 34px 84px -8px rgba(0, 0, 0, 0.80),
+                    0 0 112px 2px rgba(253, 224, 71, 0.68),
+                    inset 0 2px 0 rgba(255, 255, 255, 0.90);
+            }
+        }
+        .pillar-rank-1 {
+            animation: pillarRise 0.72s cubic-bezier(0.16, 1, 0.3, 1) backwards, championBeaconPulse 4.6s ease-in-out 0.8s infinite;
+        }
+
+        .champion-aura {
+            position: absolute;
+            left: 50%;
+            top: 46%;
+            width: 680px;
+            height: 780px;
+            transform: translate3d(-50%, -50%, 0);
+            background: conic-gradient(from 0deg at 50% 50%, rgba(253, 230, 138, 0) 0deg, rgba(253, 230, 138, 0.16) 28deg, rgba(253, 230, 138, 0) 64deg, rgba(255, 255, 255, 0.10) 140deg, rgba(253, 230, 138, 0) 185deg, rgba(251, 191, 36, 0.14) 275deg, rgba(253, 230, 138, 0) 320deg);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.75;
+            animation: slowAuraSpin 26s linear infinite;
+            will-change: transform;
+        }
+        @keyframes slowAuraSpin {
+            from { transform: translate3d(-50%, -50%, 0) rotate(0deg); }
+            to   { transform: translate3d(-50%, -50%, 0) rotate(360deg); }
+        }
+
+        .rank-watermark {
+            position: absolute;
+            right: 10px;
+            bottom: 42px;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 900;
+            line-height: 0.8;
+            letter-spacing: -0.05em;
+            color: rgba(255, 255, 255, 0.045);
+            pointer-events: none;
+            user-select: none;
+            z-index: 1;
+        }
+
+        @keyframes barGlowFlow {
+            0%   { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+        .pace-fill-live {
+            background-size: 200% 100% !important;
+            animation: barGlowFlow 3.4s linear infinite;
+        }
+
+        .portrait-corner-accent {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 22px;
+            height: 22px;
+            border-top: 2px solid rgba(253, 230, 138, 0.75);
+            border-right: 2px solid rgba(253, 230, 138, 0.75);
+            border-top-right-radius: 8px;
+            z-index: 30;
+            pointer-events: none;
+        }
+
         /* Extra-Large Studio Portrait Framing (Unclipped Heads & Clear Faces From Afar) */
         .portrait-img {
             width: 100%;
@@ -339,8 +439,8 @@
             position: absolute;
             left: 0;
             bottom: 5px;
-            width: 120px;
-            height: 42px;
+            width: 176px;
+            height: 44px;
             pointer-events: none;
             will-change: transform;
             transform: translate3d(0, 0, 0);
@@ -501,7 +601,7 @@
 
             <!-- RIGHT: Cohesive Crimson-Gold Top 5 Total Revenue + Countdown (698px) -->
             <div class="w-[698px] flex items-center justify-end gap-[22px] shrink-0">
-                <div class="top-revenue-plate px-[24px] py-[8px] rounded-[16px] flex flex-col items-end relative overflow-hidden">
+                <div class="top-revenue-plate shimmer-card px-[24px] py-[8px] rounded-[16px] flex flex-col items-end relative overflow-hidden">
                     <div class="flex items-center gap-[7px]">
                         <svg class="w-[14px] h-[14px] text-[#FFE48F]" viewBox="0 0 24 24" fill="currentColor">
                             <path d="M12 2l2.6 5.9 6.4.7-4.8 4.2 1.4 6.2L12 15.8 6.4 19l1.4-6.2L3 8.6l6.4-.7L12 2z"/>
@@ -544,80 +644,94 @@
                 </p>
             </div>
 
+            <!-- Subtle Rotating Golden Spotlight Behind Center #1 Champion -->
+            <div class="champion-aura"></div>
+
             <!-- 5-Pillar Stepped Podium Container -->
-            <div id="podium-stage" class="w-full h-full flex items-end justify-center gap-[20px] relative z-10 pb-[2px]">
+            <div id="podium-stage" class="w-full h-full flex items-end justify-center gap-[20px] relative z-10 pb-[4px]">
                 <!-- Dynamically populated in broadcast order: #4 | #2 | #1 | #3 | #5 -->
             </div>
         </main>
 
-        <!-- =====================================================================
-             BAND 2.5: BOTTOM SANTA CLAUS PROMENADE (CRUISING BACK & FORTH UNDER PERFORMERS)
-             Height: 46px Exact
-             ===================================================================== -->
+        <!-- Bottom Roaming Santa Claus Promenade (Height: 46px Exact) -->
         <div id="santa-promenade-track">
             <div class="promenade-road-line"></div>
-
-            <!-- Festive Left & Right Holiday Pine Markers -->
-            <div class="absolute left-[10px] bottom-[8px] flex items-center gap-[6px] opacity-85 pointer-events-none">
-                <svg width="20" height="24" viewBox="0 0 24 28" fill="none">
-                    <path d="M12 2L5 12H9L4 20H10V26H14V20H20L15 12H19L12 2Z" fill="#10B981" stroke="#FDE68A" stroke-width="1.2"/>
-                    <circle cx="12" cy="3" r="2" fill="#FFE48F"/>
-                </svg>
-            </div>
-            <div class="absolute right-[10px] bottom-[8px] flex items-center gap-[6px] opacity-85 pointer-events-none">
-                <svg width="20" height="24" viewBox="0 0 24 28" fill="none">
-                    <path d="M12 2L5 12H9L4 20H10V26H14V20H20L15 12H19L12 2Z" fill="#10B981" stroke="#FDE68A" stroke-width="1.2"/>
-                    <circle cx="12" cy="3" r="2" fill="#FFE48F"/>
-                </svg>
-            </div>
-
-            <!-- Roaming Santa Claus in His Festive Gift-Packed Christmas Sleigh-Car -->
+            <!-- Roaming Santa Claus in His Classic Sleigh Pulled by Reindeer -->
             <div id="stage-roaming-santa">
-                <svg width="120" height="42" viewBox="0 0 132 46" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <!-- Glowing Stardust Trail -->
-                    <circle cx="6" cy="28" r="2.6" fill="#FFE48F" opacity="0.85"/>
-                    <circle cx="14" cy="20" r="2" fill="#FFFFFF" opacity="0.9"/>
-                    <circle cx="20" cy="33" r="1.8" fill="#FDE68A" opacity="0.75"/>
-                    <path d="M25 14L26.2 17L29.2 17.3L26.9 19.2L27.7 22.1L25 20.5L22.3 22.1L23.1 19.2L20.8 17.3L23.8 17L25 14Z" fill="#FFE48F" opacity="0.9"/>
-                    <!-- Bright Headlight Beam -->
-                    <path d="M114 25 L132 17 L132 34 Z" fill="#FEF08A" opacity="0.45"/>
-                    <!-- Overflowing Gift Boxes & Mini Christmas Tree in Trunk -->
-                    <rect x="30" y="13" width="14" height="13" rx="2.2" fill="#10B981" stroke="#FDE68A" stroke-width="1.4"/>
-                    <path d="M37 13 V26 M30 19.5 H44" stroke="#FFE48F" stroke-width="1.8"/>
-                    <rect x="42" y="10" width="13" height="16" rx="2.2" fill="#F59E0B" stroke="#FFFBEB" stroke-width="1.3"/>
-                    <path d="M48.5 10 V26 M42 18 H55" stroke="#DC2626" stroke-width="1.8"/>
-                    <rect x="53" y="15" width="10" height="11" rx="2" fill="#3B82F6" stroke="#FDE68A" stroke-width="1.2"/>
-                    <path d="M58 15 V26 M53 20.5 H63" stroke="#FFFFFF" stroke-width="1.5"/>
-                    <!-- Jolly Santa Claus Waving From the Driver Seat -->
-                    <path d="M72 18 L66 10" stroke="#DC2626" stroke-width="4.2" stroke-linecap="round"/>
-                    <circle cx="65.2" cy="9.2" r="2.6" fill="#FFFFFF"/>
-                    <circle cx="77" cy="21" r="7" fill="#DC2626"/>
-                    <circle cx="78" cy="12.5" r="5.5" fill="#FDE2C4"/>
+                <svg width="176" height="44" viewBox="0 0 198 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Glowing Golden Stardust Trail -->
+                    <circle cx="6" cy="30" r="2.2" fill="#FFE48F" opacity="0.85"/>
+                    <circle cx="14" cy="22" r="1.8" fill="#FFFFFF" opacity="0.9"/>
+                    <circle cx="20" cy="34" r="1.5" fill="#FDE68A" opacity="0.75"/>
+                    <path d="M24 16L25.1 18.6L27.9 18.9L25.8 20.6L26.5 23.3L24 21.9L21.5 23.3L22.2 20.6L20.1 18.9L22.9 18.6L24 16Z" fill="#FFE48F" opacity="0.9"/>
+
+                    <!-- Gift Sack & Wrapped Presents Inside the Sleigh -->
+                    <path d="M32 23 C31 15 38 11 45 14 C49 16 48 22 47 25 H33 Z" fill="#B91C1C" stroke="#FDE68A" stroke-width="1.2"/>
+                    <rect x="44" y="16" width="10" height="10" rx="1.8" fill="#10B981" stroke="#FDE68A" stroke-width="1.1"/>
+                    <path d="M49 16 V26 M44 21 H54" stroke="#FFE48F" stroke-width="1.4"/>
+                    <rect x="52" y="18" width="8" height="8" rx="1.6" fill="#F59E0B" stroke="#FFFBEB" stroke-width="1"/>
+
+                    <!-- Jolly Santa Claus Waving From the Sleigh -->
+                    <path d="M62 21 L56 12" stroke="#DC2626" stroke-width="3.8" stroke-linecap="round"/>
+                    <circle cx="55.2" cy="11.2" r="2.3" fill="#FFFFFF"/>
+                    <circle cx="67" cy="23" r="6.2" fill="#DC2626"/>
+                    <circle cx="68" cy="15" r="4.8" fill="#FDE2C4"/>
                     <!-- Fluffy White Beard & Rosy Cheek -->
-                    <path d="M73.5 14.2 C73.5 20 83 20 84 14.8 C81.5 14 76 14 73.5 14.2 Z" fill="#FFFFFF"/>
-                    <circle cx="80.5" cy="13" r="1.1" fill="#FB7185"/>
+                    <path d="M64 16.5 C64 21.5 72.5 21.5 73.2 17 C71 16.2 66.2 16.2 64 16.5 Z" fill="#FFFFFF"/>
+                    <circle cx="70.2" cy="15.3" r="1" fill="#FB7185"/>
                     <!-- Santa Hat -->
-                    <path d="M72 9.8 C73.8 3.8 81.5 3.5 83.8 9 Z" fill="#DC2626"/>
-                    <path d="M72.2 9.4 C68.5 7.8 66.2 10.5 66.2 12.6" stroke="#DC2626" stroke-width="3.4" stroke-linecap="round"/>
-                    <circle cx="65.6" cy="13" r="2.4" fill="#FFFFFF"/>
-                    <rect x="72" y="8" width="12.2" height="2.8" rx="1.4" fill="#FFFFFF"/>
-                    <!-- Steering Wheel & Frosted Windshield -->
-                    <path d="M87 22 L90.5 16.5" stroke="#FDE68A" stroke-width="2" stroke-linecap="round"/>
-                    <path d="M90 23 L95.5 12.5" stroke="#E0F2FE" stroke-width="2.5" stroke-linecap="round"/>
-                    <!-- Classic Vintage Red & Gold Christmas Car Chassis -->
-                    <path d="M28 28 C28 24 31.5 22.5 37 22.5 H92 L104 23.5 C110.5 24 115 26.8 115 31 V33.5 C115 35.6 113.4 37 111.2 37 H32 C29.5 37 28 35.4 28 33 V28 Z" fill="#DC2626" stroke="#FDE68A" stroke-width="1.8"/>
-                    <!-- Gold Trim Stripe & Holly Accent -->
-                    <path d="M30.5 29.8 H113" stroke="#FFE48F" stroke-width="2.2" stroke-linecap="round"/>
-                    <circle cx="72" cy="29.8" r="2.1" fill="#10B981"/>
-                    <circle cx="76" cy="29.8" r="2.1" fill="#10B981"/>
-                    <circle cx="74" cy="29.8" r="1.5" fill="#FEF08A"/>
-                    <!-- Glowing Headlight -->
-                    <ellipse cx="114.2" cy="28" rx="2.3" ry="3.1" fill="#FFFBEB"/>
-                    <!-- Festive Whitewall & Gold Wheels -->
-                    <circle cx="46" cy="37.2" r="7.2" fill="#0F172A" stroke="#FFFFFF" stroke-width="2"/>
-                    <circle cx="46" cy="37.2" r="3.1" fill="#F7CE5B"/>
-                    <circle cx="98" cy="37.2" r="7.2" fill="#0F172A" stroke="#FFFFFF" stroke-width="2"/>
-                    <circle cx="98" cy="37.2" r="3.1" fill="#F7CE5B"/>
+                    <path d="M62.8 12.2 C64.2 6.8 71 6.6 73 11.6 Z" fill="#DC2626"/>
+                    <path d="M63 11.8 C59.8 10.5 57.8 12.8 57.8 14.6" stroke="#DC2626" stroke-width="3" stroke-linecap="round"/>
+                    <circle cx="57.2" cy="15" r="2.1" fill="#FFFFFF"/>
+                    <rect x="62.8" y="10.8" width="10.6" height="2.4" rx="1.2" fill="#FFFFFF"/>
+
+                    <!-- Classic Curved Red & Gold Santa Sleigh -->
+                    <path d="M29 22 C33 21 37 23 41 25 H74 C79 25 83 22 86 18 C88 18 89.5 20.5 87.5 25 C84.5 31 79 34 71 34 H36 C31 34 27 29 29 22 Z" fill="#DC2626" stroke="#FFE48F" stroke-width="1.6"/>
+                    <path d="M32 28.5 H81" stroke="#FFE48F" stroke-width="1.7" stroke-linecap="round"/>
+                    <!-- Golden Sleigh Runners -->
+                    <path d="M28 40 C31 43 37 43 41 40 H79 C85 40 90 37 92 32.5" stroke="#FFE48F" stroke-width="2.4" stroke-linecap="round"/>
+                    <path d="M41 34 V40 M69 34 V40" stroke="#FFE48F" stroke-width="2"/>
+
+                    <!-- Golden Reins Connecting Sleigh to Both Reindeer -->
+                    <path d="M77 21 C94 23 112 22 132 22 C148 22 162 21 174 20" stroke="#FFE48F" stroke-width="1.4" stroke-dasharray="3 2" fill="none"/>
+
+                    <!-- Rear Reindeer -->
+                    <g transform="translate(102, 0)">
+                        <!-- Legs -->
+                        <path d="M12 31 L7 40 M16 31 L14 41 M25 31 L29 40 M28 31 L34 39" stroke="#78350F" stroke-width="2.4" stroke-linecap="round"/>
+                        <!-- Body & Neck -->
+                        <ellipse cx="20" cy="27" rx="11" ry="5.5" fill="#92400E" stroke="#FDE68A" stroke-width="0.9"/>
+                        <path d="M27 25 L32 16 L36 18 L31 27 Z" fill="#92400E"/>
+                        <!-- Head -->
+                        <ellipse cx="36" cy="16.5" rx="5.2" ry="3.4" fill="#92400E"/>
+                        <circle cx="40.5" cy="16.2" r="1.4" fill="#3B1D0A"/>
+                        <circle cx="36.2" cy="15.4" r="0.8" fill="#1F2937"/>
+                        <!-- Festive Collar -->
+                        <path d="M28 21.5 L34 22.8" stroke="#DC2626" stroke-width="2.4" stroke-linecap="round"/>
+                        <circle cx="33.5" cy="24" r="1.5" fill="#FFE48F"/>
+                        <!-- Antlers -->
+                        <path d="M33 13.5 L30 7 M30.8 10 L27.5 9 M35 13 L35.5 6.5 M35.3 9.5 L38.5 8.5" stroke="#FEF3C7" stroke-width="1.4" stroke-linecap="round"/>
+                    </g>
+
+                    <!-- Lead Reindeer (Rudolph With Glowing Red Nose) -->
+                    <g transform="translate(146, 0)">
+                        <!-- Legs -->
+                        <path d="M12 30 L6 39 M16 30 L14 40 M25 30 L30 39 M28 30 L36 37" stroke="#78350F" stroke-width="2.4" stroke-linecap="round"/>
+                        <!-- Body & Neck -->
+                        <ellipse cx="20" cy="26" rx="11.2" ry="5.6" fill="#A16207" stroke="#FFE48F" stroke-width="1"/>
+                        <path d="M27 24 L32 15 L36 17 L31 26 Z" fill="#A16207"/>
+                        <!-- Head -->
+                        <ellipse cx="36.5" cy="15.5" rx="5.4" ry="3.5" fill="#A16207"/>
+                        <circle cx="36.5" cy="14.4" r="0.85" fill="#1F2937"/>
+                        <!-- Glowing Red Nose -->
+                        <circle cx="42" cy="15.5" r="3.4" fill="#EF4444" opacity="0.45"/>
+                        <circle cx="42" cy="15.5" r="2.1" fill="#EF4444"/>
+                        <!-- Festive Collar -->
+                        <path d="M28 20.5 L34 21.8" stroke="#DC2626" stroke-width="2.5" stroke-linecap="round"/>
+                        <circle cx="33.5" cy="23" r="1.6" fill="#FFE48F"/>
+                        <!-- Antlers -->
+                        <path d="M33 12.5 L29.5 6 M30.6 9 L27 8 M35.5 12 L36 5.5 M35.8 8.5 L39.2 7.5" stroke="#FEF3C7" stroke-width="1.5" stroke-linecap="round"/>
+                    </g>
                 </svg>
             </div>
         </div>
@@ -929,11 +1043,11 @@
                     const bPos = bRight ? bEase : (1 - bEase);
 
                     const trackW = bottomTrack.offsetWidth || 1848;
-                    const santaW = 120;
+                    const santaW = 176;
                     const minX = 44;
                     const maxX = Math.max(minX, trackW - santaW - 44);
                     const x = minX + bPos * (maxX - minX);
-                    const bobY = Math.sin(ts * 0.009) * 2.0;
+                    const bobY = Math.sin(ts * 0.009) * 2.2;
                     const bFlip = bRight ? 1 : -1;
 
                     bottomSanta.style.transform = `translate3d(${x.toFixed(1)}px, ${bobY.toFixed(1)}px, 0) scaleX(${bFlip})`;
@@ -1139,10 +1253,20 @@
         const SHEET_NAME_PHOTOS = 'Employee Photo';
         const SHEET_NAME_SALES = 'Sheet2';
         const REFRESH_INTERVAL_MS = 20000;
+        const SHEET_FETCH_TIMEOUT_MS = 15000;
+        const PHOTO_CACHE_TTL_MS = 10 * 60 * 1000;
+        const CACHE_STORAGE_KEY = 'thailand_leaderboard_last_top5_v1';
 
         let previousDataHash = '';
         let previousLeaderName = '';
         let maxSalesBenchmark = 1;
+        let isDashboardSyncing = false;
+        let jsonpCallbackSeq = 0;
+        let cachedPhotoLookup = {
+            exact: new Map(),
+            firstName: new Map(),
+            updatedAt: 0
+        };
         const loader = document.getElementById('loader');
 
         function escapeHtml(str) {
@@ -1286,27 +1410,143 @@
             `;
         }
 
-        async function fetchAndMergeData() {
+        // Cross-browser equivalent of Promise.any (safe on older Smart TV browsers)
+        function raceToFirstSuccess(promises) {
+            return new Promise((resolve, reject) => {
+                const errors = [];
+                let remaining = promises.length;
+                if (remaining === 0) {
+                    reject(new Error('No data transport available'));
+                    return;
+                }
+                promises.forEach((p, idx) => {
+                    Promise.resolve(p).then(
+                        (val) => resolve(val),
+                        (err) => {
+                            errors[idx] = err;
+                            remaining -= 1;
+                            if (remaining === 0) {
+                                reject(errors[0] || new Error('Unable to reach Google Sheets'));
+                            }
+                        }
+                    );
+                });
+            });
+        }
+
+        // Transport A: Direct GViz CSV fetch with AbortController timeout
+        async function fetchSheetViaCSV(sheetName, timeoutMs) {
             const cb = Date.now();
-            const photosUrl = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(SHEET_NAME_PHOTOS)}&z=${cb}`;
-            const salesUrl = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(SHEET_NAME_SALES)}&z=${cb}`;
+            const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(sheetName)}&z=${cb}`;
+            const hasAbort = typeof AbortController !== 'undefined';
+            const controller = hasAbort ? new AbortController() : null;
+            let timerId = null;
 
-            const fetchTimeout = new Promise((_, reject) =>
-                setTimeout(() => reject(new Error('Network timeout while fetching standings')), 10000)
-            );
+            const timeoutPromise = new Promise((_, reject) => {
+                timerId = setTimeout(() => {
+                    if (controller) {
+                        try { controller.abort(); } catch (e) {}
+                    }
+                    reject(new Error(`CSV request timed out for ${sheetName}`));
+                }, timeoutMs);
+            });
 
-            const [photosRes, salesRes] = await Promise.race([
-                Promise.all([fetch(photosUrl), fetch(salesUrl)]),
-                fetchTimeout
-            ]);
+            try {
+                const fetchOpts = {
+                    cache: 'no-store',
+                    credentials: 'omit',
+                    redirect: 'follow'
+                };
+                if (controller) fetchOpts.signal = controller.signal;
 
-            if (!photosRes.ok || !salesRes.ok) {
-                throw new Error('Unable to access live Google Sheet feed.');
+                const res = await Promise.race([fetch(url, fetchOpts), timeoutPromise]);
+                if (!res || !res.ok) {
+                    throw new Error(`HTTP ${res ? res.status : 'error'} fetching ${sheetName}`);
+                }
+                const text = await res.text();
+                const trimmed = (text || '').trim();
+                if (!trimmed || trimmed.startsWith('<!DOCTYPE') || trimmed.startsWith('<html')) {
+                    throw new Error(`Invalid CSV response for ${sheetName}`);
+                }
+                return parseCSV(text);
+            } finally {
+                if (timerId) clearTimeout(timerId);
             }
+        }
 
-            const photosRaw = parseCSV(await photosRes.text());
-            const salesRaw = parseCSV(await salesRes.text());
+        // Transport B: Google Sheets GViz JSONP (<script> tag) — bypasses CORS/sandbox stalls
+        function fetchSheetViaJSONP(sheetName, timeoutMs) {
+            return new Promise((resolve, reject) => {
+                const cbName = `__thailandSheetCb_${Date.now()}_${++jsonpCallbackSeq}`;
+                const script = document.createElement('script');
+                let settled = false;
 
+                const cleanup = () => {
+                    if (timerId) clearTimeout(timerId);
+                    try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+                    if (script && script.parentNode) {
+                        script.parentNode.removeChild(script);
+                    }
+                };
+
+                const finish = (err, rows) => {
+                    if (settled) return;
+                    settled = true;
+                    cleanup();
+                    if (err) reject(err);
+                    else resolve(rows);
+                };
+
+                const timerId = setTimeout(() => {
+                    finish(new Error(`JSONP request timed out for ${sheetName}`));
+                }, timeoutMs);
+
+                window[cbName] = (resp) => {
+                    try {
+                        if (!resp || resp.status === 'error' || !resp.table) {
+                            finish(new Error(`Google Sheets returned an error for ${sheetName}`));
+                            return;
+                        }
+                        const rows = [];
+                        if (Array.isArray(resp.table.cols) && resp.table.cols.length > 0) {
+                            const headerRow = resp.table.cols.map(col => (col && col.label ? String(col.label) : ''));
+                            if (headerRow.some(Boolean)) rows.push(headerRow);
+                        }
+                        if (Array.isArray(resp.table.rows)) {
+                            resp.table.rows.forEach((r) => {
+                                if (!r || !Array.isArray(r.c)) return;
+                                rows.push(r.c.map((cell) => {
+                                    if (!cell) return '';
+                                    if (cell.v !== null && cell.v !== undefined) return String(cell.v);
+                                    if (cell.f !== null && cell.f !== undefined) return String(cell.f);
+                                    return '';
+                                }));
+                            });
+                        }
+                        finish(null, rows);
+                    } catch (parseErr) {
+                        finish(parseErr);
+                    }
+                };
+
+                script.async = true;
+                script.referrerPolicy = 'no-referrer';
+                script.onerror = () => finish(new Error(`Unable to load ${sheetName} via JSONP`));
+                script.src = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json;responseHandler:${cbName}&sheet=${encodeURIComponent(sheetName)}&z=${Date.now()}`;
+                document.head.appendChild(script);
+            });
+        }
+
+        // Races CSV fetch and JSONP script transport so whichever responds first wins immediately
+        function fetchSheetRows(sheetName) {
+            return raceToFirstSuccess([
+                fetchSheetViaCSV(sheetName, SHEET_FETCH_TIMEOUT_MS),
+                fetchSheetViaJSONP(sheetName, SHEET_FETCH_TIMEOUT_MS)
+            ]);
+        }
+
+        function updatePhotoCacheFromRows(photosRaw) {
+            if (!Array.isArray(photosRaw) || photosRaw.length === 0) return;
             const exactPhotoMap = new Map();
             const firstNamePhotoMap = new Map();
 
@@ -1325,6 +1565,51 @@
                 }
             });
 
+            if (exactPhotoMap.size > 0) {
+                cachedPhotoLookup = {
+                    exact: exactPhotoMap,
+                    firstName: firstNamePhotoMap,
+                    updatedAt: Date.now()
+                };
+            }
+        }
+
+        function saveCachedStandings(top5) {
+            try {
+                if (Array.isArray(top5) && top5.length > 0) {
+                    localStorage.setItem(CACHE_STORAGE_KEY, JSON.stringify(top5));
+                }
+            } catch (e) {}
+        }
+
+        function loadCachedStandings() {
+            try {
+                const raw = localStorage.getItem(CACHE_STORAGE_KEY);
+                if (!raw) return null;
+                const parsed = JSON.parse(raw);
+                return Array.isArray(parsed) && parsed.length > 0 ? parsed : null;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        async function fetchAndMergeData() {
+            const needPhotosRefresh =
+                cachedPhotoLookup.exact.size === 0 ||
+                (Date.now() - cachedPhotoLookup.updatedAt) > PHOTO_CACHE_TTL_MS;
+
+            // Sales standings are required; photo sheet runs independently & never blocks sales
+            const salesPromise = fetchSheetRows(SHEET_NAME_SALES);
+            const photosPromise = needPhotosRefresh
+                ? fetchSheetRows(SHEET_NAME_PHOTOS).catch(() => null)
+                : Promise.resolve(null);
+
+            const [salesRaw, photosRaw] = await Promise.all([salesPromise, photosPromise]);
+
+            if (photosRaw) {
+                updatePhotoCacheFromRows(photosRaw);
+            }
+
             const mergedData = [];
             salesRaw.forEach((row) => {
                 const name = (row[0] || '').toString().trim();
@@ -1342,15 +1627,20 @@
                     const searchNameLower = name.toLowerCase();
                     const searchFirstName = searchNameLower.split(/\s+/)[0];
                     const photoSources =
-                        exactPhotoMap.get(searchNameLower) ||
-                        firstNamePhotoMap.get(searchFirstName) ||
+                        cachedPhotoLookup.exact.get(searchNameLower) ||
+                        cachedPhotoLookup.firstName.get(searchFirstName) ||
                         [];
                     mergedData.push({ name, sales: achieved, tl, rm, photoSources });
                 }
             });
 
             mergedData.sort((a, b) => b.sales - a.sales);
-            return mergedData.slice(0, 5);
+            const top5 = mergedData.slice(0, 5);
+            if (top5.length === 0) {
+                throw new Error('No valid sales rows found in Sheet2.');
+            }
+            saveCachedStandings(top5);
+            return top5;
         }
 
         // =========================================================================
@@ -1498,7 +1788,7 @@
                 : 0;
 
             return `
-                <article class="${spec.width} ${spec.height} rounded-t-[26px] rounded-b-[16px] ${spec.pillarClass} flex flex-col overflow-hidden relative shrink-0 anim-pillar"
+                <article class="${spec.width} ${spec.height} rounded-t-[26px] rounded-b-[16px] ${spec.pillarClass} ${isLeader ? 'shimmer-card' : ''} flex flex-col overflow-hidden relative shrink-0 anim-pillar"
                          style="animation-delay: ${spec.delay};">
 
                     <!-- Subtle Frosted Snow Rim Across Top Edge -->
@@ -1506,6 +1796,7 @@
 
                     <!-- UPPER EXTRA-LARGE STUDIO PORTRAIT FRAME -->
                     <div class="w-full ${spec.portraitH} relative overflow-hidden shrink-0 bg-[#1B070B]">
+                        <div class="portrait-corner-accent"></div>
                         ${buildStudioPortrait(
                             employee,
                             spec.fallbackBg,
@@ -1538,8 +1829,11 @@
                     <div class="flex-1 ${isLeader ? 'px-[24px] pt-[4px] pb-[20px]' : 'px-[18px] pt-[4px] pb-[18px]'} flex flex-col justify-between items-center text-center relative z-30"
                          style="background: ${spec.pedestalBg};">
 
+                        <!-- Faint Editorial Rank Watermark -->
+                        <span class="rank-watermark ${isLeader ? 'text-[148px]' : 'text-[118px]'}">${rankStr}</span>
+
                         <!-- Performer Name & Team -->
-                        <div class="w-full">
+                        <div class="w-full relative z-10">
                             <h2 class="font-display font-extrabold ${spec.nameSize} leading-[1.08] tracking-[-0.015em] text-white line-clamp-2 drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]"
                                 title="${escapeHtml(employee.name)}">
                                 ${escapeHtml(employee.name)}
@@ -1552,7 +1846,7 @@
                         </div>
 
                         <!-- BIG Afar-Readable Tabular Revenue -->
-                        <div class="w-full my-[4px]">
+                        <div class="w-full my-[4px] relative z-10">
                             <div class="font-display font-black ${spec.revSize} leading-[1.02] tracking-[-0.02em] ${spec.revClass} tabular-nums numeric-counter whitespace-nowrap"
                                  data-target-value="${employee.sales}">
                                 ${formatRupees(0)}
@@ -1560,7 +1854,7 @@
                         </div>
 
                         <!-- Festive Christmas Airplane Progress Bar (BLR ━━━✈ BKK) + High-Visibility Lead/Gap Pill -->
-                        <div class="w-full flex flex-col items-center gap-[11px]">
+                        <div class="w-full flex flex-col items-center gap-[11px] relative z-10">
 
                             <div class="w-full flex items-center gap-[8px]">
                                 <span class="font-display font-bold text-[10.5px] tracking-[0.12em] text-white/80 shrink-0">BLR</span>
@@ -1573,7 +1867,7 @@
                                     </div>
 
                                     <!-- Animated Revenue Bar With Mini Christmas Airplane At Leading Tip -->
-                                    <div class="pace-fill h-full rounded-full relative"
+                                    <div class="pace-fill pace-fill-live h-full rounded-full relative"
                                          style="width: 0%; background: ${spec.barGrad}; box-shadow: ${spec.barGlow}; transition: width 1.25s cubic-bezier(0.22, 1, 0.36, 1);"
                                          data-target-width="${pctOfLeader.toFixed(1)}%">
                                         <div class="bar-xmas-plane">
@@ -1700,22 +1994,43 @@
         }
 
         async function updateDashboard() {
+            if (isDashboardSyncing) return;
+            isDashboardSyncing = true;
             const syncEl = document.getElementById('sync-status');
+
             try {
                 const top5 = await fetchAndMergeData();
                 renderLeaderboard(top5);
                 if (syncEl) syncEl.innerText = 'SYNCED';
             } catch (err) {
-                console.error('Dashboard Sync Error:', err);
+                console.warn('Dashboard Sync Retry:', err && err.message ? err.message : err);
+
+                // If initial live sync fails temporarily, restore last verified standings if available
+                if (!previousDataHash) {
+                    const cachedTop5 = loadCachedStandings();
+                    if (cachedTop5) {
+                        renderLeaderboard(cachedTop5);
+                        if (syncEl) syncEl.innerText = 'CACHED • RETRYING';
+                        return;
+                    }
+                }
+
                 if (syncEl) syncEl.innerText = 'RETRYING';
                 if (loader && !loader.classList.contains('hidden')) {
                     loader.innerHTML = `
-                        <div class="text-center px-8">
-                            <div class="font-display font-bold text-[18px] uppercase tracking-[0.18em] text-[#FFE48F]">Reconnecting to Live Standings</div>
-                            <div class="font-sans text-[13px] text-white/75 mt-2">${escapeHtml(err.message)}</div>
+                        <div class="text-center px-8 max-w-[540px]">
+                            <div class="font-display font-bold text-[19px] uppercase tracking-[0.18em] text-[#FFE48F]">Reconnecting to Live Standings</div>
+                            <div class="font-sans text-[13.5px] text-white/80 mt-2">Waiting for Google Sheets response. Retrying automatically every 20 seconds.</div>
+                            <button type="button"
+                                    onclick="updateDashboard()"
+                                    class="mt-5 px-6 py-2.5 rounded-full badge-gold-1 font-display font-extrabold text-[13px] uppercase tracking-[0.14em] cursor-pointer">
+                                Retry Now
+                            </button>
                         </div>
                     `;
                 }
+            } finally {
+                isDashboardSyncing = false;
             }
         }
 
