@@ -450,7 +450,7 @@
         /* =====================================================================
            5. DEC 25TH SCHEDULED FULL-SCREEN DANCING SANTA VIDEO OVERLAY
               - Hides the leaderboard completely while active
-              - Triggers every 20 minutes (9:00–11:00 AM) for 1 minute
+              - Triggers every 20 minutes (9:00–11:00 AM) for 3 minutes
               - Automatically stays invisible after December 25, 2026
            ===================================================================== */
         #dec25-santa-overlay {
@@ -541,7 +541,7 @@
     <!-- ON-DEMAND HOLIDAY CONFETTI CANVAS (0% CPU WHEN IDLE) -->
     <canvas id="confetti-canvas" class="hidden fixed inset-0 z-50 pointer-events-none w-full h-full"></canvas>
 
-    <!-- DEC 25TH SCHEDULED FULL-SCREEN DANCING SANTA VIDEO (9:00 AM – 11:00 AM, EVERY 20 MIN FOR 1 MIN) -->
+    <!-- DEC 25TH SCHEDULED FULL-SCREEN DANCING SANTA VIDEO (9:00 AM – 11:00 AM, EVERY 20 MIN FOR 3 MIN) -->
     <div id="dec25-santa-overlay" aria-hidden="true">
         <video id="dec25-santa-video"
                loop
@@ -866,7 +866,7 @@
 
                 <!-- Discreet TV Operator Controls (Nearly invisible unless hovered) -->
                 <div class="flex items-center gap-[6px] ml-[6px] opacity-40 hover:opacity-100 transition-opacity">
-                    <button id="preview-santa-btn" title="Preview Dancing Santa (Auto-runs Dec 25, 9:00–11:00 AM every 20 min for 1 min)"
+                    <button id="preview-santa-btn" title="Preview Dancing Santa (Auto-runs Dec 25, 9:00–11:00 AM every 20 min for 3 min)"
                             class="w-[26px] h-[26px] rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-[#FFE48F] cursor-pointer">
                         <svg class="w-[13px] h-[13px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
@@ -2149,7 +2149,7 @@
         // =========================================================================
         // Dec 25, 2026 Scheduled Dancing Santa Controller
         // - Active ONLY on December 25, 2026 between 09:00 AM and 11:00 AM local time
-        // - Appears every 20 minutes (minute % 20 < 1 => dances for 1 minute, then vanishes)
+        // - Appears every 20 minutes (minute % 20 < 3 => dances for 3 minutes, then vanishes)
         // - Smart TV optimized: pauses background ocean video to free the hardware decoder
         let previewSantaUntil = 0;
         let santaIsCustomLocal = false;
@@ -2258,7 +2258,7 @@
             const windowStart = 9 * 60;  // 09:00 AM
             const windowEnd = 11 * 60;   // 11:00 AM
             const inTimeWindow = totalMinutes >= windowStart && totalMinutes < windowEnd;
-            const inDanceSlice = (now.getMinutes() % 20) < 1; // 1 minute on, 19 minutes off
+            const inDanceSlice = (now.getMinutes() % 20) < 3; // 3 minutes on, 17 minutes off
 
             setVisible(inTimeWindow && inDanceSlice);
         }
