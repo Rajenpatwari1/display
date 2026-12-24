@@ -544,13 +544,12 @@
     <!-- DEC 25TH SCHEDULED FULL-SCREEN DANCING SANTA VIDEO (9:00 AM – 11:00 AM, EVERY 20 MIN FOR 1 MIN) -->
     <div id="dec25-santa-overlay" aria-hidden="true">
         <video id="dec25-santa-video"
-               src="https://www.pexels.com/download/video/6212636/"
                loop
                muted
                playsinline
-               preload="auto">
-            <source src="https://www.pexels.com/download/video/6212636/" type="video/mp4">
-            <source src="https://www.pexels.com/download/video/6021315/" type="video/mp4">
+               webkit-playsinline
+               preload="none"
+               crossorigin="anonymous">
         </video>
         <div class="santa-merry-overlay">
             <div class="santa-merry-title">Merry Christmas</div>
@@ -2151,12 +2150,59 @@
         // Dec 25, 2026 Scheduled Dancing Santa Controller
         // - Active ONLY on December 25, 2026 between 09:00 AM and 11:00 AM local time
         // - Appears every 20 minutes (minute % 20 < 1 => dances for 1 minute, then vanishes)
-        // - After December 25, 2026 it remains permanently hidden by default
+        // - Smart TV optimized: pauses background ocean video to free the hardware decoder
         let previewSantaUntil = 0;
+        let santaIsCustomLocal = false;
+        const SANTA_VIDEO_SOURCES = [
+            'https://www.pexels.com/download/video/6212636/',
+            'https://www.pexels.com/download/video/6021315/',
+            'https://assets.mixkit.co/videos/28301/28301-720.mp4'
+        ];
+        let santaSourceIdx = 0;
+
+        function loadAndPlaySantaVideo(video, fallback) {
+            if (!video) return;
+            enforceStrictMute(video);
+
+            if (santaIsCustomLocal && video.dataset.objectUrl) {
+                video.style.display = 'block';
+                if (fallback) fallback.style.display = 'none';
+                video.currentTime = 0;
+                video.play().catch(() => {});
+                return;
+            }
+
+            if (santaSourceIdx >= SANTA_VIDEO_SOURCES.length) {
+                video.style.display = 'none';
+                if (fallback) fallback.style.display = 'flex';
+                return;
+            }
+
+            const nextUrl = SANTA_VIDEO_SOURCES[santaSourceIdx];
+            video.style.display = 'block';
+            if (fallback) fallback.style.display = 'none';
+
+            video.onerror = () => {
+                santaSourceIdx += 1;
+                loadAndPlaySantaVideo(video, fallback);
+            };
+            video.oncanplay = () => {
+                video.play().catch(() => {});
+            };
+
+            if (video.src !== nextUrl) {
+                video.src = nextUrl;
+                video.load();
+            } else {
+                video.currentTime = 0;
+            }
+            video.play().catch(() => {});
+        }
 
         function updateDec25DancingSanta() {
             const overlay = document.getElementById('dec25-santa-overlay');
             const video = document.getElementById('dec25-santa-video');
+            const oceanVideo = document.getElementById('soothing-ocean-video');
             const fallback = document.getElementById('dec25-santa-fallback');
             if (!overlay) return;
 
@@ -2165,22 +2211,29 @@
                     if (!overlay.classList.contains('is-visible')) {
                         overlay.classList.add('is-visible');
                         document.body.classList.add('santa-takeover');
-                        const hasSrc = Boolean(video && (video.currentSrc || video.getAttribute('src')));
-                        if (video && hasSrc) {
-                            video.style.display = 'block';
-                            if (fallback) fallback.style.display = 'none';
-                            video.currentTime = 0;
-                            video.play().catch(() => {});
-                        } else {
-                            if (video) video.style.display = 'none';
-                            if (fallback) fallback.style.display = 'flex';
+                        // Free Smart TV hardware video decoder by pausing the ocean backdrop
+                        if (oceanVideo && !oceanVideo.paused) {
+                            try { oceanVideo.pause(); } catch (e) {}
                         }
+                        santaSourceIdx = 0;
+                        loadAndPlaySantaVideo(video, fallback);
                     }
                 } else {
                     if (overlay.classList.contains('is-visible')) {
                         overlay.classList.remove('is-visible');
                         document.body.classList.remove('santa-takeover');
-                        if (video) video.pause();
+                        if (video) {
+                            try { video.pause(); } catch (e) {}
+                            // Release remote video buffer on low-RAM Smart TVs
+                            if (!santaIsCustomLocal) {
+                                video.removeAttribute('src');
+                                video.load();
+                            }
+                        }
+                        // Resume ocean backdrop smoothly
+                        if (oceanVideo && oceanVideo.src && oceanVideo.paused) {
+                            oceanVideo.play().catch(() => {});
+                        }
                     }
                 }
             };
@@ -2257,6 +2310,7 @@
                     }
                     const objectUrl = URL.createObjectURL(file);
                     video.dataset.objectUrl = objectUrl;
+                    santaIsCustomLocal = true;
                     video.src = objectUrl;
                     video.style.display = 'block';
                     if (fallback) fallback.style.display = 'none';
