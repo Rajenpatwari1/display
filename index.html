@@ -461,7 +461,7 @@
             align-items: center;
             justify-content: center;
             pointer-events: none;
-            background: #07131E;
+            background: radial-gradient(circle at center, #7F1D1D 0%, #2B070C 58%, #07131E 100%);
             opacity: 0;
             transition: opacity 0.6s ease;
             overflow: hidden;
@@ -471,8 +471,10 @@
             opacity: 1;
         }
         #dec25-santa-video {
-            width: 100vw;
-            height: 100vh;
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
             object-fit: cover;
             object-position: center center;
             display: block;
@@ -541,15 +543,14 @@
     <!-- ON-DEMAND HOLIDAY CONFETTI CANVAS (0% CPU WHEN IDLE) -->
     <canvas id="confetti-canvas" class="hidden fixed inset-0 z-50 pointer-events-none w-full h-full"></canvas>
 
-    <!-- DEC 25TH SCHEDULED FULL-SCREEN DANCING SANTA VIDEO (9:00 AM – 11:00 AM, EVERY 20 MIN FOR 3 MIN) -->
+    <!-- DEC 25TH SCHEDULED FULL-SCREEN DANCING SANTA VIDEO (10:00 AM – 2:00 PM EVERY 20 MIN FOR 3 MIN | 2:00 PM – 11:00 PM FIXED) -->
     <div id="dec25-santa-overlay" aria-hidden="true">
         <video id="dec25-santa-video"
                loop
                muted
                playsinline
                webkit-playsinline
-               preload="none"
-               crossorigin="anonymous">
+               preload="none">
         </video>
         <div class="santa-merry-overlay">
             <div class="santa-merry-title">Merry Christmas</div>
@@ -866,7 +867,7 @@
 
                 <!-- Discreet TV Operator Controls (Nearly invisible unless hovered) -->
                 <div class="flex items-center gap-[6px] ml-[6px] opacity-40 hover:opacity-100 transition-opacity">
-                    <button id="preview-santa-btn" title="Preview Dancing Santa (Auto-runs Dec 25, 9:00–11:00 AM every 20 min for 3 min)"
+                    <button id="preview-santa-btn" title="Preview Dancing Santa (Auto-runs Dec 25: 10:00 AM–2:00 PM every 20 min for 3 min, then 2:00–11:00 PM fixed)"
                             class="w-[26px] h-[26px] rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-[#FFE48F] cursor-pointer">
                         <svg class="w-[13px] h-[13px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
@@ -2148,11 +2149,14 @@
         // 8. BOOT SEQUENCE & SMART TV INTERACTION CONTROLS
         // =========================================================================
         // Dec 25, 2026 Scheduled Dancing Santa Controller
-        // - Active ONLY on December 25, 2026 between 09:00 AM and 11:00 AM local time
-        // - Appears every 20 minutes (minute % 20 < 3 => dances for 3 minutes, then vanishes)
+        // - Active ONLY on December 25, 2026 between 10:00 AM and 11:00 PM local time
+        // - 10:00 AM – 02:00 PM: Appears every 20 minutes for 3 minutes
+        // - 02:00 PM – 11:00 PM: Stays on continuously (fixed), leaderboard hidden
+        // - After 11:00 PM (and Dec 26+): Permanently disabled; leaderboard runs normally
         // - Smart TV optimized: pauses background ocean video to free the hardware decoder
         let previewSantaUntil = 0;
         let santaIsCustomLocal = false;
+        let santaScheduleIntervalId = null;
         const SANTA_VIDEO_SOURCES = [
             'https://www.pexels.com/download/video/6212636/',
             'https://www.pexels.com/download/video/6021315/',
@@ -2249,18 +2253,40 @@
                 now.getMonth() === 11 &&
                 now.getDate() === 25;
 
+            const isAfterCutoff =
+                now.getFullYear() > 2026 ||
+                (now.getFullYear() === 2026 && now.getMonth() === 11 && now.getDate() > 25) ||
+                (isDec25_2026 && now.getHours() >= 23);
+
+            // After 11:00 PM on Dec 25, 2026 (or any day after): permanently discontinue
+            if (isAfterCutoff) {
+                setVisible(false);
+                if (santaScheduleIntervalId) {
+                    clearInterval(santaScheduleIntervalId);
+                    santaScheduleIntervalId = null;
+                }
+                const pBtn = document.getElementById('preview-santa-btn');
+                const uBtn = document.getElementById('local-santa-btn');
+                if (pBtn) pBtn.style.display = 'none';
+                if (uBtn) uBtn.style.display = 'none';
+                return;
+            }
+
             if (!isDec25_2026) {
                 setVisible(false);
                 return;
             }
 
             const totalMinutes = now.getHours() * 60 + now.getMinutes();
-            const windowStart = 9 * 60;  // 09:00 AM
-            const windowEnd = 11 * 60;   // 11:00 AM
-            const inTimeWindow = totalMinutes >= windowStart && totalMinutes < windowEnd;
-            const inDanceSlice = (now.getMinutes() % 20) < 3; // 3 minutes on, 17 minutes off
+            const intervalStart = 10 * 60;  // 10:00 AM
+            const fixedStart    = 14 * 60;  // 02:00 PM
+            const windowEnd     = 23 * 60;  // 11:00 PM
 
-            setVisible(inTimeWindow && inDanceSlice);
+            const inIntervalWindow = totalMinutes >= intervalStart && totalMinutes < fixedStart;
+            const inDanceSlice = (now.getMinutes() % 20) < 3; // 3 minutes on, 17 minutes off
+            const inFixedWindow = totalMinutes >= fixedStart && totalMinutes < windowEnd;
+
+            setVisible((inIntervalWindow && inDanceSlice) || inFixedWindow);
         }
 
         document.addEventListener('DOMContentLoaded', () => {
@@ -2268,17 +2294,18 @@
             updateClockAndCountdown();
             setInterval(updateClockAndCountdown, 1000);
 
-            updateDec25DancingSanta();
-            setInterval(updateDec25DancingSanta, 1000);
-
+            // Start Ocean Backdrop, Holiday Animations & Live Google Sheets Leaderboard
             startCalmOceanPhotoUnderlay();
             initHourlyOceanVideoScheduler();
             startHolidayStageAnimations();
-
             updateDashboard();
             setInterval(updateDashboard, REFRESH_INTERVAL_MS);
 
-            // Manual Preview Button for Dancing Santa (15 seconds)
+            // Start Dec 25th Dancing Santa Schedule
+            updateDec25DancingSanta();
+            santaScheduleIntervalId = setInterval(updateDec25DancingSanta, 1000);
+
+            // Preview Dancing Santa Button (plays for 15 seconds, click again to stop)
             const previewSantaBtn = document.getElementById('preview-santa-btn');
             if (previewSantaBtn) {
                 previewSantaBtn.addEventListener('click', (e) => {
